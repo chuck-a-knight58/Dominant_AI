@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KINK_SPACE Rating Form</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a sticky progress bar over one column; phases hold topics, each topic opens with its gate question, and kinks are rated with one-click pill buttons. */
+:root {
+  --bg: #f6f4f5; --surface: #ffffff; --sunk: #ece8ea; --fg: #1e191c; --muted: #675e64; --line: #d9d2d6;
+  --accent: #8a1c3b; --accent-soft: #f3dde4;
+  --remote: #23688a; --self: #a86b12; --inperson: #8b7f87;
+  --must: #8a1c3b; --like: #b5476a; --try: #23688a; --meh: #7a6e76; --soft: #a86b12; --hard: #b23a1e;
+  --f-display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #151114; --surface: #1e191c; --sunk: #262025; --fg: #efe9ec; --muted: #a89da4; --line: #3a3237;
+  --accent: #e0637f; --accent-soft: #3a1f28; --remote: #63b3d8; --self: #e2a84c; --inperson: #8d8088;
+  --must: #e0637f; --like: #d98aa2; --try: #63b3d8; --meh: #9a8e96; --soft: #e2a84c; --hard: #f07a5a; color-scheme: dark; } }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-bottom: 5rem; }
+.wrap { max-width: 900px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--f-display); margin: 0; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+h2 { font-size: 1.3rem; }
+p { margin: 0; max-width: 65ch; }
+.muted { color: var(--muted); }
+.eyebrow { font: 500 0.72rem/1 var(--f-mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+header.intro { padding-block: 2.5rem 1.5rem; display: grid; gap: 1rem; }
+pre.verse { margin: 0; font: italic 1rem/1.6 var(--f-display); color: var(--muted); white-space: pre; overflow-x: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.85rem; }
+.legend b { font-weight: 600; }
+
+.bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+  padding-block: 0.6rem; padding-top: calc(0.6rem + env(safe-area-inset-top, 0px)); display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; }
+.bar .prog { flex: 1 1 220px; display: grid; gap: 0.3rem; min-width: 0; }
+.bar .meter { height: 6px; background: var(--sunk); border-radius: 3px; overflow: hidden; }
+.bar .meter i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .2s; }
+.bar .txt { font: 0.8rem var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.ready { font: 500 0.75rem/1 var(--f-mono); padding: 0.35rem 0.55rem; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.ready.yes { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.btn { border: 1px solid var(--accent); background: var(--accent); color: #fff; padding: 0.5rem 0.9rem; border-radius: 8px; cursor: pointer; font-weight: 600; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.saved { font-size: 0.8rem; color: var(--muted); width: 100%; }
+
+.phase { padding-top: 2rem; display: grid; gap: 0.6rem; }
+.phase-head { display: grid; gap: 0.25rem; }
+.cat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.cat-top { padding: 0.9rem 1rem; display: grid; gap: 0.6rem; }
+.cat-title { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; flex-wrap: wrap; }
+.cat-title .count { font: 0.78rem var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.cat.done .cat-title .count { color: var(--accent); }
+.gate-q { font-style: italic; }
+.gate { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.choice { position: relative; }
+.choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.choice span { display: inline-block; padding: 0.4rem 0.75rem; border: 1px solid var(--line); border-radius: 8px; font-size: 0.88rem; background: var(--surface); }
+.choice input:checked + span { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.choice input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gate-note { font-size: 0.85rem; color: var(--muted); }
+
+.items { border-top: 1px solid var(--line); }
+.fill { padding: 0.7rem 1rem; background: var(--sunk); display: grid; gap: 0.4rem; font-size: 0.85rem; }
+.item { padding: 0.8rem 1rem; border-top: 1px solid var(--line); display: grid; gap: 0.45rem; }
+.item:first-child { border-top: 0; }
+.item.withheld { opacity: 0.55; }
+.item-head { display: flex; justify-content: space-between; gap: 0.75rem; align-items: baseline; flex-wrap: wrap; }
+.item-name { font-weight: 600; }
+.pill { font: 500 0.66rem/1 var(--f-mono); padding: 0.25rem 0.4rem; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+.pill.remote { color: var(--remote); } .pill.self { color: var(--self); } .pill.in_person { color: var(--inperson); border-style: dashed; }
+.desc { font-size: 0.85rem; color: var(--muted); }
+.caution { font-size: 0.85rem; color: var(--hard); }
+.caution::before { content: "⚠ "; }
+.wh { font-size: 0.85rem; color: var(--muted); font-style: italic; }
+.row { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.5rem; align-items: center; }
+.row .lab { font-size: 0.8rem; color: var(--muted); }
+.rates { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.rate span { padding: 0.32rem 0.55rem; font-size: 0.8rem; border-radius: 6px; }
+.rate.must_have input:checked + span { background: var(--must); border-color: var(--must); color: #fff; }
+.rate.like input:checked + span { background: var(--like); border-color: var(--like); color: #fff; }
+.rate.interested input:checked + span { background: var(--try); border-color: var(--try); color: #fff; }
+.rate.indifferent input:checked + span { background: var(--meh); border-color: var(--meh); color: #fff; }
+.rate.soft_limit input:checked + span { background: var(--soft); border-color: var(--soft); color: #fff; }
+.rate.hard_limit input:checked + span { background: var(--hard); border-color: var(--hard); color: #fff; }
+.tools { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
+.link { background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; font-size: 0.82rem; }
+.later-on { font: 500 0.75rem var(--f-mono); color: var(--self); }
+textarea { width: 100%; min-height: 2.4rem; padding: 0.45rem 0.6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); resize: vertical; }
+@media (max-width: 560px) { .row { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; } }
+@media (prefers-reduced-motion: reduce) { .bar .meter i { transition: none; } }
+footer { padding-top: 2.5rem; display: grid; gap: 0.75rem; }
+</style>
+</head>
+<body>
+<div class="bar" role="region" aria-label="Progress">
+  <div class="prog"><div class="meter" aria-hidden="true"><i id="meter"></i></div><span class="txt" id="progtxt"></span></div>
+  <span class="ready" id="ready"></span>
+  <button type="button" class="btn" id="save">Save answers</button>
+  <span class="saved" id="savednote" aria-live="polite"></span>
+</div>
+
+<div class="wrap">
+  <header class="intro">
+    <pre class="verse" id="verse"></pre>
+    <span class="eyebrow" id="eyebrow"></span>
+    <h1 id="hello"></h1>
+    <p id="introtext"></p>
+    <div class="legend" id="legend"></div>
+  </header>
+  <main id="main"></main>
+  <footer>
+    <h2>When you're done for now</h2>
+    <p class="muted">Your answers stay in this browser as you go, even if you close the page. Press <b>Save answers</b> to download a file, then give it to your DOM so it can be added to your KINK_SPACE. You can come back and continue at any time.</p>
+    <div class="tools"><button type="button" class="btn" id="save2">Save answers</button><button type="button" class="btn ghost" id="copy">Copy answers instead</button></div>
+    <textarea id="copybox" hidden readonly aria-label="Answers to copy"></textarea>
+  </footer>
+</div>
+
+<script>
+const D = /*__DATA__*/null;
+const STORE = "kink_space_form:" + D.space_file + ":" + D.state_stamp;
+const LABELS = Object.fromEntries(D.scale.map(s => [s.key, s.label]));
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const $ = id => document.getElementById(id);
+
+// ---- state: {gates:{cat:"yes"|"no"|"later"}, items:{id:{receiving,giving,later,note}}}
+let S = { gates: {}, items: {} };
+for (const [cid, st] of Object.entries(D.state.cats)) {
+  if (st === "complete" || st === "in_progress") S.gates[cid] = "yes";
+  else if (st === "declined") S.gates[cid] = "no";
+  else if (st === "deferred") S.gates[cid] = "later";
+}
+for (const [iid, r] of Object.entries(D.state.ratings)) S.items[iid] = { ...r };
+for (const iid of D.state.deferred_items) (S.items[iid] ??= {}).later = true;
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE) || "null");
+  if (saved && saved.catalog_version === D.catalog_version) S = saved.state;
+} catch (e) { /* storage unavailable: start from the KINK_SPACE */ }
+function persist() {
+  try { localStorage.setItem(STORE, JSON.stringify({ catalog_version: D.catalog_version, state: S })); } catch (e) {}
+}
+
+// ---- header
+$("verse").textContent = D.verse;
+$("eyebrow").textContent = `KINK_SPACE · ${D.dom.name}`;
+$("hello").textContent = `${D.sub.call_sub}, let's fill in your KINK_SPACE.`;
+$("introtext").innerHTML = `Go at your own pace. Each topic starts with one question: is it something you want to explore at all? Answer <b>Yes</b> to see its list, <b>Not for me</b> to skip the whole topic, or <b>Later</b> to come back to it. Anything you leave blank or mark <b>Later</b> stays off-limits until you answer it. Items ${esc(D.dom.honorific)} has set aside for your safety are greyed out.`;
+$("legend").innerHTML = D.scale.map(s => `<span><b>${esc(s.label)}</b>: ${esc(s.meaning)}</span>`).join("");
+
+// ---- helpers
+const askable = it => !D.withheld[it.id];
+function answered(it) {
+  const a = S.items[it.id] || {};
+  if (a.later) return true;
+  if (it.ask === "both") return !!a.receiving;   // giving can come from "set all"
+  return !!a.receiving;
+}
+function catProgress(cid) {
+  const items = D.categories[cid].items.filter(askable);
+  return { done: items.filter(answered).length, total: items.length };
+}
+function updateProgress() {
+  let done = 0, total = 0, gates = 0;
+  for (const cid of Object.keys(D.categories)) {
+    const g = S.gates[cid];
+    if (g) gates++;
+    if (g === "yes") { const p = catProgress(cid); done += p.done; total += p.total; }
+  }
+  const nCats = Object.keys(D.categories).length;
+  $("meter").style.width = `${(100 * gates / nCats).toFixed(1)}%`;
+  $("progtxt").textContent = `${gates} of ${nCats} topics answered · ${done} of ${total} kinks rated in open topics`;
+  const phase1 = D.plan[0].categories;
+  const ready = phase1.every(cid => S.gates[cid] === "no" ||
+    (S.gates[cid] === "yes" && catProgress(cid).done === catProgress(cid).total));
+  $("ready").textContent = ready ? "Ready for a first scene" : "First scene: finish Phase 1";
+  $("ready").classList.toggle("yes", ready);
+  for (const cid of Object.keys(D.categories)) {
+    const el = document.querySelector(`.cat[data-id="${cid}"]`); if (!el) continue;
+    const p = catProgress(cid), g = S.gates[cid];
+    el.querySelector(".count").textContent =
+      g === "yes" ? `${p.done}/${p.total} rated` : g === "no" ? "skipped" : g === "later" ? "later" : "not answered";
+    el.classList.toggle("done", g === "no" || (g === "yes" && p.done === p.total));
+  }
+}
+
+function ratePills(name, current, group) {
+  return `<div class="rates" role="radiogroup" aria-label="${esc(group)}">` + D.scale.map(s =>
+    `<label class="choice rate ${s.key}"><input type="radio" name="${name}" value="${s.key}"${current === s.key ? " checked" : ""}><span>${esc(s.label)}</span></label>`
+  ).join("") + `</div>`;
+}
+
+function itemHTML(it) {
+  const a = S.items[it.id] || {};
+  const modeLabel = { remote: "Remote", self: "Self", in_person: "In person" }[it.mode];
+  let body;
+  if (D.withheld[it.id]) {
+    body = `<p class="wh">Set aside by ${esc(D.dom.honorific)} for your safety: ${esc(D.withheld[it.id])} Ask if you'd like to talk about it.</p>`;
+  } else {
+    const rows = [];
+    const youLab = it.ask === "once" ? "Your rating" : "For you";
+    rows.push(`<div class="row"><span class="lab">${youLab}</span>${ratePills(`r:${it.id}`, a.receiving, youLab + ": " + it.name)}</div>`);
+    if (it.ask === "both") rows.push(`<div class="row"><span class="lab">You doing it</span>${ratePills(`g:${it.id}`, a.giving, "You doing it: " + it.name)}</div>`);
+    body = rows.join("") + `<div class="tools">
+      <button type="button" class="link" data-later="${it.id}">${a.later ? "Undo later" : "Later"}</button>
+      ${a.later ? '<span class="later-on">Marked for later</span>' : ""}
+      <button type="button" class="link" data-note="${it.id}">${a.note ? "Edit note" : "Add a note"}</button></div>
+      <textarea data-notebox="${it.id}" ${a.note ? "" : "hidden"} placeholder="Anything I should know: limits, body areas, how hard, only when…" aria-label="Note for ${esc(it.name)}">${esc(a.note || "")}</textarea>`;
+  }
+  return `<div class="item${D.withheld[it.id] ? " withheld" : ""}" data-item="${it.id}">
+    <div class="item-head"><span class="item-name">${esc(it.name)}</span><span class="pill ${it.mode}">${modeLabel}${it.ask === "receiving" ? " · for you only" : ""}</span></div>
+    ${it.desc ? `<p class="desc">${esc(it.desc)}</p>` : ""}${it.caution && !D.withheld[it.id] ? `<p class="caution">${esc(it.caution)}</p>` : ""}
+    ${body}</div>`;
+}
+
+function renderItems(cid) {
+  const box = document.querySelector(`.cat[data-id="${cid}"] .items`);
+  if (S.gates[cid] !== "yes") { box.hidden = true; box.innerHTML = ""; return; }
+  const c = D.categories[cid];
+  const hasBoth = c.items.some(it => it.ask === "both" && askable(it));
+  box.hidden = false;
+  box.innerHTML = (hasBoth ? `<div class="fill"><span><b>You doing these</b> (to or for ${esc(D.dom.honorific)}): one answer for every "You doing it" row still blank in this topic.</span>
+      <div class="rates">${D.scale.map(s => `<button type="button" class="choice rate ${s.key}" data-fill="${cid}" data-val="${s.key}" style="border:0;background:none;padding:0"><span>${esc(s.label)}</span></button>`).join("")}</div></div>` : "")
+    + c.items.map(itemHTML).join("");
+}
+
+function render() {
+  $("main").innerHTML = D.plan.map(ph => `
+    <section class="phase" aria-label="${esc(ph.name)}">
+      <div class="phase-head"><span class="eyebrow">${esc(ph.name)}</span><p class="muted">${esc(ph.goal)}</p></div>
+      ${ph.categories.map(cid => {
+        const c = D.categories[cid], g = S.gates[cid];
+        return `<div class="cat" data-id="${cid}">
+          <div class="cat-top">
+            <div class="cat-title"><h2>${esc(c.name)}</h2><span class="count"></span></div>
+            <p class="gate-q">${esc(c.gate)}</p>
+            <div class="gate" role="radiogroup" aria-label="${esc(c.name)}: explore this topic?">
+              ${[["yes", "Yes"], ["no", "Not for me"], ["later", "Later"]].map(([v, l]) =>
+                `<label class="choice"><input type="radio" name="gate:${cid}" value="${v}"${g === v ? " checked" : ""}><span>${l}</span></label>`).join("")}
+            </div>
+          </div>
+          <div class="items" hidden></div>
+        </div>`;
+      }).join("")}
+    </section>`).join("");
+  for (const cid of Object.keys(D.categories)) renderItems(cid);
+  updateProgress();
+}
+
+// ---- events
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.type !== "radio") return;
+  const [kind, id] = t.name.split(/:(.*)/s);
+  if (kind === "gate") { S.gates[id] = t.value; renderItems(id); }
+  else {
+    const a = (S.items[id] ??= {});
+    a[kind === "r" ? "receiving" : "giving"] = t.value;
+    if (a.later) { a.later = false; refreshItem(id); }
+  }
+  persist(); updateProgress();
+});
+document.addEventListener("input", e => {
+  const id = e.target.dataset?.notebox; if (!id) return;
+  (S.items[id] ??= {}).note = e.target.value; persist();
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.later) {
+    const a = (S.items[b.dataset.later] ??= {}); a.later = !a.later;
+    if (a.later) { delete a.receiving; delete a.giving; }
+    refreshItem(b.dataset.later); persist(); updateProgress();
+  } else if (b.dataset.note) {
+    const box = document.querySelector(`[data-notebox="${CSS.escape(b.dataset.note)}"]`); box.hidden = false; box.focus();
+  } else if (b.dataset.fill) {
+    for (const it of D.categories[b.dataset.fill].items) {
+      const a = (S.items[it.id] ??= {});
+      if (it.ask === "both" && askable(it) && !a.giving && !a.later) a.giving = b.dataset.val;
+    }
+    renderItems(b.dataset.fill); persist(); updateProgress();
+  }
+});
+function refreshItem(id) {
+  const el = document.querySelector(`[data-item="${CSS.escape(id)}"]`); if (!el) return;
+  const cid = id.split(".")[0], it = D.categories[cid].items.find(x => x.id === id);
+  el.outerHTML = itemHTML(it);
+}
+
+// ---- export
+function answersJSON() {
+  return JSON.stringify({ format: "kink_space_answers", version: 1, space_file: D.space_file,
+    catalog_version: D.catalog_version, saved_at: new Date().toISOString(), gates: S.gates, items: S.items }, null, 2);
+}
+function download() {
+  const blob = new Blob([answersJSON()], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = D.space_file.replace(/\.json$/, "") + "_answers.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  $("savednote").textContent = `Downloaded ${a.download}. Give that file to your DOM.`;
+}
+$("save").addEventListener("click", download);
+$("save2").addEventListener("click", download);
+$("copy").addEventListener("click", async () => {
+  const box = $("copybox"); box.value = answersJSON(); box.hidden = false;
+  try { await navigator.clipboard.writeText(box.value); $("savednote").textContent = "Answers copied. Paste them to your DOM."; }
+  catch (e) { box.select(); $("savednote").textContent = "Select the text below and copy it."; }
+});
+
+render();
+</script>
+</body>
+</html>

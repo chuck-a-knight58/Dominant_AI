@@ -1,0 +1,37 @@
+{
+  "active": "gemma4-31b-heretic",
+  "profiles": {
+    "gemma4-31b-heretic": {
+      "notes": "Gemma 4 31B heretic (coder3101), imatrix IQ3_M GGUF by mradermacher, Apache-2.0. IQ3_M (14.4 GB) is the largest quant that fits the ~16 GB GPU budget of a 24 GB Mac; on 32 GB+ use Q4_K_M.",
+      "backend": "openai_compatible",
+      "base_url": "http://127.0.0.1:8080/v1",
+      "model": "gemma-4-31b-heretic",
+      "context_tokens": 16384,
+      "timeout_s": 300,
+      "extra_body": {"chat_template_kwargs": {"enable_thinking": false}},
+      "generation": {"max_tokens": 400, "temperature": 0.8, "top_p": 0.95},
+      "runtime": {
+        "kind": "llama_server",
+        "model_path": "~/Models/gemma-4-31b-heretic/gemma-4-31B-it-heretic.i1-IQ3_M.gguf",
+        "host": "127.0.0.1",
+        "port": 8080,
+        "args": ["--alias", "gemma-4-31b-heretic", "-np", "1", "-c", "16384", "-ngl", "99", "-fa", "on",
+                 "--cache-type-k", "q8_0", "--cache-type-v", "q8_0", "--jinja"]
+      }
+    },
+    "openrouter-example": {
+      "notes": "Hosted model through OpenRouter, for evaluations only. Never send a real SUB's KINK_SPACE here. Set OPENROUTER_API_KEY first.",
+      "backend": "openai_compatible",
+      "base_url": "https://openrouter.ai/api/v1",
+      "model": "mistralai/mistral-nemo",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "context_tokens": 16384,
+      "generation": {"max_tokens": 400, "temperature": 0.8, "top_p": 0.95}
+    },
+    "scripted": {
+      "notes": "No real model: returns a fixed reply. For tests and trying the app without a model.",
+      "backend": "scripted",
+      "replies": ["(scripted model) I'm here, and I'm listening."]
+    }
+  }
+}

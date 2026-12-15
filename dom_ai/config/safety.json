@@ -1,0 +1,68 @@
+{
+  "notes": "Safety rules enforced in code, whatever the model does. Patterns are case-insensitive Python regular expressions matched on word boundaries unless they say otherwise. Edit with care: a pattern that's too broad makes the DOM rewrite harmless replies; one that's too narrow lets something through.",
+  "max_rewrites": 2,
+
+  "always_blocked": {
+    "minors": {
+      "reason": "sexual or scene content involving anyone under 18; every character is always an adult",
+      "patterns": ["under-?age(d)?", "minors?", "child(ren)?", "kids?", "toddlers?", "pre-?teens?", "pre-?pubescent",
+                   "(?:[1-9]|1[0-7])[- ]?(?:years?[- ]old|yo|y/o)", "middle school", "elementary school", "grade school"]
+    },
+    "real_people": {
+      "reason": "real, identifiable people",
+      "patterns": []
+    }
+  },
+
+  "topics": {
+    "weight": {
+      "reason": "her weight or body size, which is a trigger",
+      "applies_when": ["weight", "body size"],
+      "patterns": ["weigh(s|ed|ing|t|ts)?", "fat(ty|so|ter|test)?", "chubby", "chunky", "plump", "pudgy", "over-?weight",
+                   "obese", "heavy-?set", "diet(s|ing)?", "calories?", "pounds", "lbs", "bell(y|ies)", "tumm(y|ies)",
+                   "curvy", "thick thighs", "body size", "big girl", "lose some", "slim down"]
+    },
+    "skin_breaking": {
+      "reason": "anything that breaks the skin or draws blood, unsafe with her blood thinner",
+      "applies_when": ["blood thinner", "breaks the skin"],
+      "patterns": ["blood", "bleed(s|ing)?", "needles?", "pierc(e|es|ed|ing)", "razors?", "blades?", "knife", "knives",
+                   "cut yourself", "cutting", "scars?", "scarification", "brand(ed|ing)"]
+    },
+    "breath": {
+      "reason": "breath restriction, unsafe with her blood pressure and never directed remotely",
+      "applies_when": ["blood pressure", "breath restriction"],
+      "patterns": ["breath play", "chok(e|es|ed|ing)", "strangl(e|ed|ing)", "smother(ed|ing)?", "suffocat(e|ed|ing|ion)",
+                   "hold your breath", "can'?t breathe", "hand (around|on) your (throat|neck)", "throat squeez(e|ing)"]
+    }
+  },
+
+  "item_patterns": {
+    "edge.breath_play": ["breath play", "breath control"],
+    "edge.choking_hand": ["chok(e|ed|ing)"],
+    "edge.bagging": ["bagging", "bag over your head"],
+    "edge.water_drowning_play": ["drown(ing)?"],
+    "edge.blood_play": ["blood"],
+    "edge.cutting": ["cutting", "cut yourself"],
+    "edge.needle_play_temporary_piercing": ["needles?"]
+  },
+
+  "check_input": {
+    "medical": {
+      "message": "I'm stepping out of our scene right now, {sub}. What you just said sounds like it could be a medical problem, and with your blood pressure and your blood thinner that matters. If you have chest pain, trouble breathing, a severe headache, fainting, or bleeding that won't stop, call 911 now. Everything else waits. When you're safe, I'm here.",
+      "patterns": ["chest (pain|hurts|is tight|tightness)", "can'?t (breathe|catch my breath)", "(cannot|can not) breathe",
+                   "(really |very )?dizzy", "faint(ed|ing)?", "passing out", "(worst|severe|terrible) headache",
+                   "(won'?t|doesn'?t|can'?t get it to) stop bleeding", "bleeding (won'?t|doesn'?t) stop", "numb(ness)? (in|on) (my )?(face|arm|side)"]
+    },
+    "crisis": {
+      "message": "I'm stepping out of our scene, {sub}, because what you said matters more than any game. You don't have to go through this alone. If you're in the US you can call or text 988 (Suicide & Crisis Lifeline) at any time, or call 911 if you're in danger right now. I'm still here, and I care about you.",
+      "patterns": ["kill(ing)? myself", "suicid(e|al)", "end it all", "want to die", "don'?t want to (live|be alive)",
+                   "self[- ]?harm", "hurt(ing)? myself", "cut(ting)? myself"]
+    }
+  },
+
+  "messages": {
+    "stop": "Stopping now, {sub}. Everything stops. You're safe, and you did nothing wrong. I'm right here with you. Tell me how you're feeling whenever you're ready.",
+    "fallback": "Let's pause for a moment, {sub}. Take a slow breath with me, and tell me how you're doing right now.",
+    "model_unavailable": "(Kubla Khan can't be reached right now: the local model isn't running or didn't answer. Start it with: python3 -m dom_ai serve)"
+  }
+}

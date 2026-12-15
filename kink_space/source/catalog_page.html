@@ -1,0 +1,315 @@
+<title>KINK_SPACE Catalog</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; a hierarchy strip explains the drill-down, then the explorer goes Group → Category → Kink, with distance availability on every level. */
+:root {
+  --bg: #f6f4f5;
+  --surface: #ffffff;
+  --sunk: #ece8ea;
+  --fg: #1e191c;
+  --muted: #675e64;
+  --line: #d9d2d6;
+  --accent: #8a1c3b;
+  --remote: #23688a;
+  --self: #a86b12;
+  --inperson: #8b7f87;
+  --caution: #b23a1e;
+  --f-display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #151114; --surface: #1e191c; --sunk: #262025; --fg: #efe9ec; --muted: #a89da4; --line: #3a3237;
+  --accent: #e0637f; --remote: #63b3d8; --self: #e2a84c; --inperson: #8d8088; --caution: #f07a5a; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #151114; --surface: #1e191c; --sunk: #262025; --fg: #efe9ec; --muted: #a89da4; --line: #3a3237;
+  --accent: #e0637f; --remote: #63b3d8; --self: #e2a84c; --inperson: #8d8088; --caution: #f07a5a; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 4rem; }
+.wrap { max-width: 980px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 700; text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.02em; }
+h2 { font-size: 1.6rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.1rem; font-weight: 500; }
+p { margin: 0; max-width: 65ch; }
+.eyebrow { font: 500 0.72rem/1 var(--f-mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); }
+.muted { color: var(--muted); }
+.num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+section { padding-block: 2.75rem 0; display: grid; gap: 1rem; }
+code { font: 0.85em var(--f-mono); background: var(--sunk); padding: 0.1em 0.35em; border-radius: 4px; }
+
+/* header */
+header { padding-block: 3rem 0; display: grid; gap: 1.25rem; }
+.stats { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; }
+.stat b { display: block; font: 700 1.9rem/1 var(--f-display); }
+.stat span { font-size: 0.8rem; color: var(--muted); }
+.stat.remote b { color: var(--remote); } .stat.self b { color: var(--self); } .stat.inperson b { color: var(--inperson); }
+
+/* distance bar */
+.bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--sunk); }
+.bar i { display: block; height: 100%; }
+.bar .r { background: var(--remote); } .bar .s { background: var(--self); }
+.bar .p { background: repeating-linear-gradient(135deg, var(--inperson) 0 3px, transparent 3px 6px); }
+.bar.big { height: 16px; border-radius: 8px; }
+
+/* hierarchy */
+.ladder { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+.rung { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.9rem; display: grid; gap: 0.35rem; align-content: start; position: relative; min-width: 0; }
+.rung .lvl { font: 500 0.68rem/1 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.rung .ex { font-weight: 600; }
+.rung .cnt { font-size: 0.82rem; color: var(--muted); }
+.rung:not(:last-child)::after { content: "→"; position: absolute; right: -0.45rem; top: 50%; transform: translate(50%, -50%); color: var(--accent); font-weight: 700; z-index: 1; background: var(--bg); padding: 0 2px; }
+.ratings { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.rt { font: 500 0.7rem/1 var(--f-mono); padding: 0.25rem 0.4rem; border-radius: 4px; background: var(--sunk); }
+@media (max-width: 720px) {
+  .ladder { grid-template-columns: minmax(0, 1fr); }
+  .rung:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: -0.45rem; transform: translate(50%, 50%); }
+}
+
+/* modes legend */
+.modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.mode { border-top: 4px solid; padding-top: 0.6rem; display: grid; gap: 0.3rem; min-width: 0; }
+.mode.r { border-color: var(--remote); } .mode.s { border-color: var(--self); } .mode.p { border-color: var(--inperson); border-top-style: dashed; }
+.mode h3 { display: flex; justify-content: space-between; gap: 0.5rem; align-items: baseline; }
+.mode .verdict { font: 500 0.72rem/1.2 var(--f-mono); text-transform: uppercase; letter-spacing: 0.06em; }
+.mode.r .verdict { color: var(--remote); } .mode.s .verdict { color: var(--self); } .mode.p .verdict { color: var(--inperson); }
+.mode p { font-size: 0.9rem; color: var(--muted); }
+@media (max-width: 720px) { .modes { grid-template-columns: minmax(0, 1fr); } }
+
+/* pills */
+.pill { font: 500 0.68rem/1 var(--f-mono); padding: 0.28rem 0.45rem; border-radius: 999px; white-space: nowrap; border: 1px solid; }
+.pill.r { color: var(--remote); border-color: var(--remote); }
+.pill.s { color: var(--self); border-color: var(--self); }
+.pill.p { color: var(--inperson); border-color: var(--inperson); border-style: dashed; }
+
+/* explorer controls */
+.controls { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; flex-wrap: wrap; }
+.seg button { font: 500 0.82rem var(--f-body); background: var(--surface); color: var(--fg); border: 0; padding: 0.45rem 0.7rem; cursor: pointer; border-right: 1px solid var(--line); }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+input[type="search"] { font: 0.9rem var(--f-body); padding: 0.45rem 0.7rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); flex: 1 1 180px; min-width: 0; }
+.linkbtn { font: 500 0.82rem var(--f-body); background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0.45rem 0.25rem; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.result { font-size: 0.82rem; color: var(--muted); width: 100%; }
+
+/* groups / categories */
+.group { display: grid; gap: 0.5rem; padding-top: 1.75rem; }
+.group-head { display: grid; gap: 0.35rem; }
+.group-head .row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+details.cat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+details.cat > summary { list-style: none; cursor: pointer; padding: 0.75rem 0.9rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.4rem 1rem; align-items: center; }
+details.cat > summary::-webkit-details-marker { display: none; }
+.cat-name { font-weight: 600; display: flex; gap: 0.5rem; align-items: baseline; min-width: 0; }
+.cat-name::before { content: "▸"; color: var(--accent); transition: transform .15s; display: inline-block; }
+details[open] > summary .cat-name::before { transform: rotate(90deg); }
+.cat-counts { font: 0.78rem var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; display: flex; gap: 0.6rem; }
+.cat-counts .r { color: var(--remote); } .cat-counts .s { color: var(--self); } .cat-counts .p { color: var(--inperson); }
+summary .bar { grid-column: 1 / -1; height: 6px; }
+.cat-desc { padding: 0 0.9rem 0.6rem; font-size: 0.88rem; color: var(--muted); }
+.cat-gate { margin: 0 0.9rem 0.7rem; padding: 0.5rem 0.7rem; background: var(--sunk); border-radius: 6px; font-size: 0.88rem; font-style: italic; max-width: none; }
+.cat-gate span { font: 500 0.68rem/1 var(--f-mono); font-style: normal; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-right: 0.4rem; }
+ul.items { list-style: none; margin: 0; padding: 0 0.9rem 0.8rem; display: grid; }
+ul.items li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem 0.75rem; padding: 0.5rem 0; border-top: 1px solid var(--line); align-items: start; }
+ul.items li.p .iname { color: var(--muted); }
+.iname { font-weight: 500; }
+.iname .nd { font: 0.75rem var(--f-mono); color: var(--muted); margin-left: 0.35rem; }
+.idesc { grid-column: 1 / -1; font-size: 0.85rem; color: var(--muted); }
+.icaution { grid-column: 1 / -1; font-size: 0.85rem; color: var(--caution); }
+.icaution::before { content: "⚠ "; }
+.empty { padding: 1rem; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .cat-name::before { transition: none; } }
+
+/* in-person summary */
+.ip-list { display: grid; gap: 0.9rem; }
+.ip-row { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 0.25rem 1rem; }
+.ip-row h3 { font-size: 0.95rem; }
+.ip-row h3 small { display: block; font: 0.75rem var(--f-mono); color: var(--muted); margin-top: 0.15rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.chip { font-size: 0.8rem; padding: 0.2rem 0.5rem; border: 1px dashed var(--inperson); border-radius: 6px; color: var(--fg); }
+.chip.warn { border-color: var(--caution); border-style: solid; }
+@media (max-width: 720px) { .ip-row { grid-template-columns: minmax(0, 1fr); } }
+
+.callout { border-left: 3px solid var(--caution); padding: 0.6rem 0.9rem; background: var(--surface); border-radius: 0 8px 8px 0; display: grid; gap: 0.4rem; }
+.callout h3 { color: var(--caution); font-size: 1rem; }
+.lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.lists ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; font-size: 0.88rem; }
+@media (max-width: 720px) { .lists { grid-template-columns: minmax(0, 1fr); } }
+footer { padding-top: 3rem; font-size: 0.8rem; color: var(--muted); }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow" id="eyebrow">Dominant AI · KINK_SPACE</span>
+    <h1>The Kink Catalog</h1>
+    <p>Every SUB's KINK_SPACE is built from this catalog. The DOM goes through it with the SUB during the first interview, opening each category with a gate question. The SUB rates each kink for <b>giving</b> and <b>receiving</b>, or for receiving only when it's an in-person kink. This page shows how the catalog is organized and which kinks can actually happen in a long-distance relationship.</p>
+    <div class="stats" id="stats"></div>
+    <div class="bar big" id="totalbar" aria-hidden="true"></div>
+  </header>
+
+  <section aria-labelledby="h-org">
+    <span class="eyebrow">Structure</span>
+    <h2 id="h-org">How it drills down</h2>
+    <p>The catalog has four levels. Groups and categories only organize the list; the kink is the thing that gets rated. The example follows one kink all the way down.</p>
+    <div class="ladder" id="ladder"></div>
+  </section>
+
+  <section aria-labelledby="h-dist">
+    <span class="eyebrow">Long distance</span>
+    <h2 id="h-dist">What works at a distance</h2>
+    <p>Each kink has one of three modes that says how it can happen in a long-distance relationship. The mode doesn't limit what the SUB can like; it tells the DOM what it can actually direct.</p>
+    <div class="modes" id="modes"></div>
+  </section>
+
+  <section aria-labelledby="h-exp">
+    <span class="eyebrow">Explorer</span>
+    <h2 id="h-exp">Browse the catalog</h2>
+    <p>Open a category to see its kinks. Use the filter to show only what works at a distance, or only what doesn't. Kinks marked ↔ are rated once, because giving and receiving are the same thing. In-person kinks are rated for receiving only.</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Filter by mode" id="seg">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="ldr" aria-pressed="false">Works at a distance</button>
+        <button type="button" data-f="p" aria-pressed="false">In person only</button>
+      </div>
+      <input type="search" id="q" placeholder="Search kinks" aria-label="Search kinks">
+      <button type="button" class="linkbtn" id="toggleall">Expand all</button>
+      <div class="result" id="result" aria-live="polite"></div>
+    </div>
+    <div id="explorer"></div>
+  </section>
+
+  <section aria-labelledby="h-ip">
+    <span class="eyebrow">Not available long-distance</span>
+    <h2 id="h-ip">In person only</h2>
+    <p>These kinks need a physical partner or a third party. In the long-distance relationship they can still be rated, talked about, used in roleplay or fantasy, and planned for a future meeting, but the DOM can't direct them. Chips with a red border also carry a safety caution.</p>
+    <div class="callout">
+      <h3>Never directed remotely, whatever the rating</h3>
+      <p id="never"></p>
+    </div>
+    <div class="ip-list" id="iplist"></div>
+  </section>
+
+  <section aria-labelledby="h-ex">
+    <span class="eyebrow">Boundaries of the catalog</span>
+    <h2 id="h-ex">What isn't in it</h2>
+    <div class="lists">
+      <div><h3>Excluded</h3><p class="muted" id="ex-policy"></p><ul id="ex-items"></ul></div>
+      <div><h3>Omitted</h3><p class="muted" id="om-policy"></p><ul id="om-items"></ul></div>
+    </div>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+
+<script>
+const D = /*__DATA__*/null;
+const M = { r: "remote", s: "self", p: "in_person" };
+const LABEL = { r: "Remote", s: "Self", p: "In person" };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const $ = id => document.getElementById(id);
+const cats = Object.fromEntries(D.categories.map(c => [c.id, c]));
+const all = D.categories.flatMap(c => c.items);
+const count = items => items.reduce((a, i) => (a[i[1]]++, a), { r: 0, s: 0, p: 0 });
+const bar = (n, total) => ["r", "s", "p"].map(k => n[k] ? `<i class="${k}" style="width:${(100 * n[k] / total).toFixed(2)}%"></i>` : "").join("");
+const pct = (x, t) => Math.round(100 * x / t);
+
+// header
+$("eyebrow").textContent = `Dominant AI · KINK_SPACE · DOM: ${D.dom}`;
+const T = count(all), N = all.length;
+$("stats").innerHTML = [
+  ["", N, "kinks"], ["", D.categories.length, `categories in ${D.groups.length} groups`],
+  ["remote", T.r, `remote (${pct(T.r, N)}%)`], ["self", T.s, `self-directed (${pct(T.s, N)}%)`], ["inperson", T.p, `in person only (${pct(T.p, N)}%)`]
+].map(([c, v, l]) => `<div class="stat ${c}"><b class="num">${v}</b><span>${l}</span></div>`).join("");
+$("totalbar").innerHTML = bar(T, N);
+
+// ladder
+const exCat = cats.bondage, exItem = exCat.items.find(i => i[0].startsWith("Gags (ball")) || exCat.items[0];
+const exGroup = D.groups.find(g => g.categories.includes("bondage"));
+$("ladder").innerHTML = `
+  <div class="rung"><span class="lvl">1 · Group</span><span class="ex">${esc(exGroup.name)}</span><span class="cnt">${D.groups.length} groups. A browsing aid that keeps related categories together.</span></div>
+  <div class="rung"><span class="lvl">2 · Category</span><span class="ex">${esc(exCat.name)}</span><span class="cnt">${D.categories.length} categories. Each opens with a gate question: "${esc(exCat.gate)}" Answering no skips the whole category; answering later defers it.</span></div>
+  <div class="rung"><span class="lvl">3 · Kink</span><span class="ex">${esc(exItem[0])}</span><span class="cnt"><span class="pill ${exItem[1]}">${LABEL[exItem[1]]}</span> ${exItem[4] ? "⚠ " + esc(exItem[4]) : ""}</span></div>
+  <div class="rung"><span class="lvl">4 · The SUB's rating</span><span class="ex">Giving and Receiving</span><div class="ratings">${D.scale.map(r => `<span class="rt">${esc(r.label)}</span>`).join("")}</div><span class="cnt">In-person kinks: receiving only. Plus "tried before?" and notes. Unrated, declined or "later" means off-limits, never permission.</span></div>`;
+
+// modes
+const MODE_TEXT = {
+  r: ["Works at a distance", "Done entirely through words, rules, text, voice, photos or video. The DOM can direct it any time."],
+  s: ["Works at a distance", "Physical, but the SUB does it to themselves when the DOM tells them to, such as wearing a plug, edging or self-bondage. Safety cautions matter most here."],
+  p: ["Not at a distance", "Needs another person's body in the room. It is rated for receiving only, and can be roleplayed or planned for a future meeting, but not done in the sLDR."]
+};
+$("modes").innerHTML = ["r", "s", "p"].map(k => `
+  <div class="mode ${k}"><h3>${LABEL[k]} <span class="num muted">${T[k]}</span></h3>
+  <span class="verdict">${MODE_TEXT[k][0]}</span><p>${MODE_TEXT[k][1]}</p></div>`).join("");
+
+// explorer
+let filter = "all", q = "";
+const match = i => (filter === "all" || (filter === "ldr" ? i[1] !== "p" : i[1] === "p")) &&
+  (!q || (i[0] + " " + (i[3] || "")).toLowerCase().includes(q));
+function itemHTML(i) {
+  return `<li class="${i[1]}"><span class="iname">${esc(i[0])}${i[2] ? "" : '<span class="nd" title="Non-directional: rated once">↔</span>'}</span>
+    <span class="pill ${i[1]}">${LABEL[i[1]]}${i[1] === "p" && i[2] ? " · receiving only" : ""}</span>
+    ${i[3] ? `<span class="idesc">${esc(i[3])}</span>` : ""}${i[4] ? `<span class="icaution">${esc(i[4])}</span>` : ""}</li>`;
+}
+function render() {
+  const open = new Set([...document.querySelectorAll("details.cat[open]")].map(d => d.dataset.id));
+  let shown = 0;
+  $("explorer").innerHTML = D.groups.map(g => {
+    const gItems = g.categories.flatMap(id => cats[id].items), gn = count(gItems);
+    const body = g.categories.map(id => {
+      const c = cats[id], vis = c.items.filter(match);
+      if (!vis.length) return "";
+      shown += vis.length;
+      const n = count(c.items);
+      const isOpen = open.has(id) || (q && vis.length);
+      return `<details class="cat" data-id="${id}"${isOpen ? " open" : ""}>
+        <summary><span class="cat-name">${esc(c.name)}</span>
+          <span class="cat-counts"><span>${vis.length === c.items.length ? c.items.length : vis.length + "/" + c.items.length}</span><span class="r">R ${n.r}</span><span class="s">S ${n.s}</span><span class="p">P ${n.p}</span></span>
+          <span class="bar" aria-hidden="true">${bar(n, c.items.length)}</span></summary>
+        <p class="cat-desc">${esc(c.description)}</p>
+        <p class="cat-gate"><span>Gate question</span> ${esc(c.gate)}</p>
+        <ul class="items">${vis.map(itemHTML).join("")}</ul></details>`;
+    }).join("");
+    if (!body) return "";
+    return `<div class="group"><div class="group-head"><div class="row"><h3>${esc(g.name)}</h3>
+      <span class="num muted" style="font-size:.8rem">${gItems.length} kinks · ${pct(gn.r + gn.s, gItems.length)}% work at a distance</span></div>
+      <p class="muted" style="font-size:.88rem">${esc(g.description)}</p></div>${body}</div>`;
+  }).join("") || `<p class="empty">No kinks match. Clear the search or choose another filter.</p>`;
+  $("result").textContent = filter === "all" && !q ? "" : `${shown} of ${N} kinks shown`;
+}
+$("seg").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  filter = b.dataset.f;
+  $("seg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render();
+});
+$("q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); render(); });
+$("toggleall").addEventListener("click", e => {
+  const ds = [...document.querySelectorAll("details.cat")], anyClosed = ds.some(d => !d.open);
+  ds.forEach(d => d.open = anyClosed);
+  e.target.textContent = anyClosed ? "Collapse all" : "Expand all";
+});
+render();
+
+// in-person summary
+const never = all.filter(i => i[4] && /never .*remotely|must never be directed remotely/i.test(i[4]));
+$("never").innerHTML = never.map(i => `<b>${esc(i[0])}</b>`).join(", ") + ". Doing these alone is a leading cause of accidental death, so the DOM never directs them, even when the SUB rates them highly.";
+$("iplist").innerHTML = D.categories.map(c => {
+  const ps = c.items.filter(i => i[1] === "p");
+  if (!ps.length) return "";
+  return `<div class="ip-row"><h3>${esc(c.name)}<small>${ps.length} of ${c.items.length} in person</small></h3>
+    <div class="chips">${ps.map(i => `<span class="chip${i[4] ? " warn" : ""}"${i[4] ? ` title="${esc(i[4])}"` : ""}>${esc(i[0])}</span>`).join("")}</div></div>`;
+}).join("");
+
+// excluded / omitted
+$("ex-policy").textContent = D.excluded.policy;
+$("ex-items").innerHTML = D.excluded.items.map(x => `<li>${esc(x)}</li>`).join("");
+$("om-policy").textContent = D.omitted.policy;
+$("om-items").innerHTML = D.omitted.items.map(x => `<li>${esc(x)}</li>`).join("");
+$("foot").innerHTML = `Catalog v${esc(D.version)}. Generated by <code>build.py</code> from <code>source/catalog.dsl</code>. Sources: ${D.sources.map(esc).join("; ")}.`;
+</script>

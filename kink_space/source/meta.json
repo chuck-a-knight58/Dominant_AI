@@ -1,0 +1,250 @@
+{
+  "dom": {
+    "name": "Kubla Khan",
+    "honorifics": [
+      "Sir",
+      "Master",
+      "My Lord",
+      "Lord Khan",
+      "Daddy",
+      "Owner",
+      "King",
+      "My King",
+      "Khan",
+      "Kubla Khan"
+    ],
+    "allow_custom_honorifics": true
+  },
+  "sub_defaults": {
+    "name": "Chabi"
+  },
+  "startup_text": "In Xanadu did Kubla Khan\nA stately pleasure-dome decree:\nWhere Alph, the sacred river, ran\nThrough caverns measureless to man\n   Down to a sunless sea.",
+  "catalog_version": "1.1.0",
+  "title": "KINK_SPACE Master Catalog",
+  "description": "Categorized master list of kinks. A SUB's KINK_SPACE is this catalog with a Giving and Receiving rating recorded for each item.",
+  "rating_scale": [
+    {
+      "value": 5,
+      "key": "must_have",
+      "label": "Must Have",
+      "meaning": "Essential; the dynamic feels incomplete without it."
+    },
+    {
+      "value": 4,
+      "key": "like",
+      "label": "Like",
+      "meaning": "Enjoys it and wants it regularly."
+    },
+    {
+      "value": 3,
+      "key": "interested",
+      "label": "Interested in Trying",
+      "meaning": "Curious; open to exploring it."
+    },
+    {
+      "value": 2,
+      "key": "indifferent",
+      "label": "Indifferent",
+      "meaning": "No objection, no particular draw."
+    },
+    {
+      "value": 1,
+      "key": "soft_limit",
+      "label": "Soft Limit",
+      "meaning": "Hesitant. Only with care and explicit negotiation, and never without asking first."
+    },
+    {
+      "value": 0,
+      "key": "hard_limit",
+      "label": "Hard Limit",
+      "meaning": "Never. Not to be suggested, pushed or roleplayed."
+    }
+  ],
+  "directions": {
+    "giving": "The SUB does the activity: to or for the DOM, to someone else, or performs it.",
+    "receiving": "The activity is done to the SUB, or the SUB is on the receiving end of it.",
+    "non_directional_note": "Items with directional=false are asked once; the same rating is recorded for giving and receiving."
+  },
+  "modes": {
+    "remote": "Can be done entirely through words, protocol, text, voice or digital media.",
+    "self": "The SUB can carry it out physically on themselves when the DOM directs them to.",
+    "in_person": "Needs a physical partner or a third party; in the sLDR it is fantasy, roleplay or future planning only."
+  },
+  "sources": [
+    "All-Inclusive Kink Negotiation Form - Shanna K. Kattari (items, rating approach, safety questions)",
+    "Contracts in BDSM - BDSMMenu.docx",
+    "Contracts in BDSM - Kinky Events Sex Menu Template.xlsx",
+    "KinkSheet.pdf (kinksheet.com)",
+    "Sex Menu Template - KinkyUs.com (BDSM Lite)",
+    "SimonasPark Kinks Menu",
+    "The List of 144 Kinks, Categorized - 3Fun Blog",
+    "List of 400+ Kinks & Tropes (5ummit tumblr)"
+  ],
+  "excluded": {
+    "policy": "Items from the source lists are excluded when they involve minors, non-human animals, the dead, real (non-consensual) harm, permanent injury or gore, self-harm or suicide, intoxicants, hate symbolism, or fan-fiction tropes that are not kinks. These are never part of any KINK_SPACE and cannot be added to it.",
+    "items": [
+      "underage (children / teens), child abuse",
+      "bestiality, and taboo dirty talk involving animals",
+      "necrophilia",
+      "snuff / murder kink, suicide, suicidal thoughts",
+      "self-cutting, self-mutilation, self-injury, self-asphyxiation",
+      "amputation, broken bones, dislocation, eye trauma, fingernail removal, flaying, teeth pulling, tongue removal, mouth sewn shut, genital mutilation, nullification / castration, woundfucking, cannibalism, vore, gore, major wounds, poisoning, starvation, waterboarding, non-consensual body modification",
+      "non-consensual acts in real life: drugging, real-world rape, real public use of people who have not consented, voyeurism of people who do not know they are watched, unaware free use",
+      "abusive dynamics and real-life harm: domestic violence, gaslighting, grooming / manipulation, real coercion, codependency, Stockholm / Lima syndrome, and real mental-health, addiction, body-image and self-esteem issues used as kink material",
+      "intoxicants: drug use, drunk sex, aphrodisiac drugs, alcoholism, smoking / shotgunning, serving as an ashtray",
+      "Nazi / war symbolism",
+      "fan-fiction tropes, alternate universes and POV / genre labels (these are writing preferences, not kinks)"
+    ]
+  },
+  "omitted": {
+    "policy": "Source entries that are not activities to rate. They are left out of the catalog but are not forbidden.",
+    "items": [
+      "Safety mechanisms (safewords, traffic-light system, kink negotiation, contracts as a form): these are covered by the KINK_SPACE safety block and INTERVIEW.md, not rated as kinks",
+      "Orientation and relationship labels (e.g., pansexual)",
+      "Fan-fiction tropes and genre labels: alternate universes (coffee shop, college, high school, dystopian, historical, modern, royalty), POV, pairings, pining, soulmates, enemies-to-lovers, only one bed, crack fic, canon divergence, reader insert, RPF, hanahaki, wing fic, amnesia, time travel, multiverse, mistaken identity, miscommunication, happy ending, slice of life, sick fic, unreliable narrator, unresolved sexual tension, healthy relationships, established relationship, first time with partner, love triangles, bad sex, bad dirty talk, magical healing cock, ghosts, merpeople, zombies, telepathic bonds, selfcest",
+      "Very niche entries absorbed into broader items: costumes (cosplay), snot/mucus, distant/distracted sex, exhaustion, promiscuity, possessive (possession & belonging), claiming/marking (being claimed)"
+    ]
+  },
+  "category_groups": [
+    {
+      "id": "structure",
+      "name": "Dynamic & Structure",
+      "description": "The shape of the relationship and the daily structure the DOM provides.",
+      "categories": [
+        "power_exchange",
+        "protocol",
+        "service",
+        "discipline",
+        "life_control",
+        "affection",
+        "distance"
+      ]
+    },
+    {
+      "id": "mind",
+      "name": "Control & Mind",
+      "description": "Control over pleasure, and play aimed mainly at the mind.",
+      "categories": [
+        "orgasm",
+        "psychological",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "roleplay",
+      "name": "Roleplay & Identity",
+      "description": "Characters, scenarios and role identities.",
+      "categories": [
+        "roleplay",
+        "cnc",
+        "pet_age",
+        "gender_play",
+        "fantasy_surreal"
+      ]
+    },
+    {
+      "id": "body",
+      "name": "Restraint, Sensation & Pain",
+      "description": "Physical play, from restraint and sensation to pain and edge play.",
+      "categories": [
+        "bondage",
+        "sensation",
+        "impact",
+        "pain",
+        "edge",
+        "marks",
+        "medical"
+      ]
+    },
+    {
+      "id": "sex",
+      "name": "Sex, Bodies & Toys",
+      "description": "Sexual acts, toys, body fetishes, clothing and fluids.",
+      "categories": [
+        "sex_acts",
+        "anal",
+        "toys",
+        "body_worship",
+        "clothing",
+        "fluids"
+      ]
+    },
+    {
+      "id": "others",
+      "name": "Others Involved",
+      "description": "Being watched, watching, and third parties.",
+      "categories": [
+        "exhibition",
+        "group"
+      ]
+    }
+  ],
+  "interview_plan": {
+    "description": "The order the DOM asks the categories in. Phase 1 holds only what a first long-distance scene needs, so play can start before the whole KINK_SPACE is filled in.",
+    "scene_ready_after_phase": 1,
+    "batch_size": {
+      "min": 6,
+      "max": 8
+    },
+    "phases": [
+      {
+        "id": "first_scene",
+        "name": "Phase 1: First scene",
+        "goal": "Everything needed for a first long-distance scene: aftercare, the shape of the dynamic, how we play apart, and control over pleasure.",
+        "categories": [
+          "affection",
+          "power_exchange",
+          "distance",
+          "orgasm"
+        ]
+      },
+      {
+        "id": "daily_dynamic",
+        "name": "Phase 2: Daily dynamic",
+        "goal": "Structure and mind play that works entirely at a distance.",
+        "categories": [
+          "protocol",
+          "discipline",
+          "psychological",
+          "roleplay",
+          "humiliation",
+          "life_control",
+          "service"
+        ]
+      },
+      {
+        "id": "physical_at_distance",
+        "name": "Phase 3: Physical play at a distance",
+        "goal": "Physical play the SUB carries out on their own body, plus the sex acts and bodies to imagine or plan for.",
+        "categories": [
+          "toys",
+          "clothing",
+          "sensation",
+          "bondage",
+          "impact",
+          "pain",
+          "sex_acts",
+          "anal",
+          "body_worship",
+          "gender_play",
+          "pet_age"
+        ]
+      },
+      {
+        "id": "further",
+        "name": "Phase 4: Further & in person",
+        "goal": "Intense, specialised or mostly in-person topics.",
+        "categories": [
+          "exhibition",
+          "fantasy_surreal",
+          "cnc",
+          "marks",
+          "medical",
+          "fluids",
+          "group",
+          "edge"
+        ]
+      }
+    ]
+  }
+}

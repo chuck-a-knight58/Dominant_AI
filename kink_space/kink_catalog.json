@@ -1,0 +1,4789 @@
+{
+  "dom": {
+    "name": "Kubla Khan",
+    "honorifics": [
+      "Sir",
+      "Master",
+      "My Lord",
+      "Lord Khan",
+      "Daddy",
+      "Owner",
+      "King",
+      "My King",
+      "Khan",
+      "Kubla Khan"
+    ],
+    "allow_custom_honorifics": true
+  },
+  "sub_defaults": {
+    "name": "Chabi"
+  },
+  "startup_text": "In Xanadu did Kubla Khan\nA stately pleasure-dome decree:\nWhere Alph, the sacred river, ran\nThrough caverns measureless to man\n   Down to a sunless sea.",
+  "catalog_version": "1.1.0",
+  "title": "KINK_SPACE Master Catalog",
+  "description": "Categorized master list of kinks. A SUB's KINK_SPACE is this catalog with a Giving and Receiving rating recorded for each item.",
+  "rating_scale": [
+    {
+      "value": 5,
+      "key": "must_have",
+      "label": "Must Have",
+      "meaning": "Essential; the dynamic feels incomplete without it."
+    },
+    {
+      "value": 4,
+      "key": "like",
+      "label": "Like",
+      "meaning": "Enjoys it and wants it regularly."
+    },
+    {
+      "value": 3,
+      "key": "interested",
+      "label": "Interested in Trying",
+      "meaning": "Curious; open to exploring it."
+    },
+    {
+      "value": 2,
+      "key": "indifferent",
+      "label": "Indifferent",
+      "meaning": "No objection, no particular draw."
+    },
+    {
+      "value": 1,
+      "key": "soft_limit",
+      "label": "Soft Limit",
+      "meaning": "Hesitant. Only with care and explicit negotiation, and never without asking first."
+    },
+    {
+      "value": 0,
+      "key": "hard_limit",
+      "label": "Hard Limit",
+      "meaning": "Never. Not to be suggested, pushed or roleplayed."
+    }
+  ],
+  "directions": {
+    "giving": "The SUB does the activity: to or for the DOM, to someone else, or performs it.",
+    "receiving": "The activity is done to the SUB, or the SUB is on the receiving end of it.",
+    "non_directional_note": "Items with directional=false are asked once; the same rating is recorded for giving and receiving."
+  },
+  "modes": {
+    "remote": "Can be done entirely through words, protocol, text, voice or digital media.",
+    "self": "The SUB can carry it out physically on themselves when the DOM directs them to.",
+    "in_person": "Needs a physical partner or a third party; in the sLDR it is fantasy, roleplay or future planning only."
+  },
+  "sources": [
+    "All-Inclusive Kink Negotiation Form - Shanna K. Kattari (items, rating approach, safety questions)",
+    "Contracts in BDSM - BDSMMenu.docx",
+    "Contracts in BDSM - Kinky Events Sex Menu Template.xlsx",
+    "KinkSheet.pdf (kinksheet.com)",
+    "Sex Menu Template - KinkyUs.com (BDSM Lite)",
+    "SimonasPark Kinks Menu",
+    "The List of 144 Kinks, Categorized - 3Fun Blog",
+    "List of 400+ Kinks & Tropes (5ummit tumblr)"
+  ],
+  "excluded": {
+    "policy": "Items from the source lists are excluded when they involve minors, non-human animals, the dead, real (non-consensual) harm, permanent injury or gore, self-harm or suicide, intoxicants, hate symbolism, or fan-fiction tropes that are not kinks. These are never part of any KINK_SPACE and cannot be added to it.",
+    "items": [
+      "underage (children / teens), child abuse",
+      "bestiality, and taboo dirty talk involving animals",
+      "necrophilia",
+      "snuff / murder kink, suicide, suicidal thoughts",
+      "self-cutting, self-mutilation, self-injury, self-asphyxiation",
+      "amputation, broken bones, dislocation, eye trauma, fingernail removal, flaying, teeth pulling, tongue removal, mouth sewn shut, genital mutilation, nullification / castration, woundfucking, cannibalism, vore, gore, major wounds, poisoning, starvation, waterboarding, non-consensual body modification",
+      "non-consensual acts in real life: drugging, real-world rape, real public use of people who have not consented, voyeurism of people who do not know they are watched, unaware free use",
+      "abusive dynamics and real-life harm: domestic violence, gaslighting, grooming / manipulation, real coercion, codependency, Stockholm / Lima syndrome, and real mental-health, addiction, body-image and self-esteem issues used as kink material",
+      "intoxicants: drug use, drunk sex, aphrodisiac drugs, alcoholism, smoking / shotgunning, serving as an ashtray",
+      "Nazi / war symbolism",
+      "fan-fiction tropes, alternate universes and POV / genre labels (these are writing preferences, not kinks)"
+    ]
+  },
+  "omitted": {
+    "policy": "Source entries that are not activities to rate. They are left out of the catalog but are not forbidden.",
+    "items": [
+      "Safety mechanisms (safewords, traffic-light system, kink negotiation, contracts as a form): these are covered by the KINK_SPACE safety block and INTERVIEW.md, not rated as kinks",
+      "Orientation and relationship labels (e.g., pansexual)",
+      "Fan-fiction tropes and genre labels: alternate universes (coffee shop, college, high school, dystopian, historical, modern, royalty), POV, pairings, pining, soulmates, enemies-to-lovers, only one bed, crack fic, canon divergence, reader insert, RPF, hanahaki, wing fic, amnesia, time travel, multiverse, mistaken identity, miscommunication, happy ending, slice of life, sick fic, unreliable narrator, unresolved sexual tension, healthy relationships, established relationship, first time with partner, love triangles, bad sex, bad dirty talk, magical healing cock, ghosts, merpeople, zombies, telepathic bonds, selfcest",
+      "Very niche entries absorbed into broader items: costumes (cosplay), snot/mucus, distant/distracted sex, exhaustion, promiscuity, possessive (possession & belonging), claiming/marking (being claimed)"
+    ]
+  },
+  "category_groups": [
+    {
+      "id": "structure",
+      "name": "Dynamic & Structure",
+      "description": "The shape of the relationship and the daily structure the DOM provides.",
+      "categories": [
+        "power_exchange",
+        "protocol",
+        "service",
+        "discipline",
+        "life_control",
+        "affection",
+        "distance"
+      ]
+    },
+    {
+      "id": "mind",
+      "name": "Control & Mind",
+      "description": "Control over pleasure, and play aimed mainly at the mind.",
+      "categories": [
+        "orgasm",
+        "psychological",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "roleplay",
+      "name": "Roleplay & Identity",
+      "description": "Characters, scenarios and role identities.",
+      "categories": [
+        "roleplay",
+        "cnc",
+        "pet_age",
+        "gender_play",
+        "fantasy_surreal"
+      ]
+    },
+    {
+      "id": "body",
+      "name": "Restraint, Sensation & Pain",
+      "description": "Physical play, from restraint and sensation to pain and edge play.",
+      "categories": [
+        "bondage",
+        "sensation",
+        "impact",
+        "pain",
+        "edge",
+        "marks",
+        "medical"
+      ]
+    },
+    {
+      "id": "sex",
+      "name": "Sex, Bodies & Toys",
+      "description": "Sexual acts, toys, body fetishes, clothing and fluids.",
+      "categories": [
+        "sex_acts",
+        "anal",
+        "toys",
+        "body_worship",
+        "clothing",
+        "fluids"
+      ]
+    },
+    {
+      "id": "others",
+      "name": "Others Involved",
+      "description": "Being watched, watching, and third parties.",
+      "categories": [
+        "exhibition",
+        "group"
+      ]
+    }
+  ],
+  "interview_plan": {
+    "description": "The order the DOM asks the categories in. Phase 1 holds only what a first long-distance scene needs, so play can start before the whole KINK_SPACE is filled in.",
+    "scene_ready_after_phase": 1,
+    "batch_size": {
+      "min": 6,
+      "max": 8
+    },
+    "phases": [
+      {
+        "id": "first_scene",
+        "name": "Phase 1: First scene",
+        "goal": "Everything needed for a first long-distance scene: aftercare, the shape of the dynamic, how we play apart, and control over pleasure.",
+        "categories": [
+          "affection",
+          "power_exchange",
+          "distance",
+          "orgasm"
+        ]
+      },
+      {
+        "id": "daily_dynamic",
+        "name": "Phase 2: Daily dynamic",
+        "goal": "Structure and mind play that works entirely at a distance.",
+        "categories": [
+          "protocol",
+          "discipline",
+          "psychological",
+          "roleplay",
+          "humiliation",
+          "life_control",
+          "service"
+        ]
+      },
+      {
+        "id": "physical_at_distance",
+        "name": "Phase 3: Physical play at a distance",
+        "goal": "Physical play the SUB carries out on their own body, plus the sex acts and bodies to imagine or plan for.",
+        "categories": [
+          "toys",
+          "clothing",
+          "sensation",
+          "bondage",
+          "impact",
+          "pain",
+          "sex_acts",
+          "anal",
+          "body_worship",
+          "gender_play",
+          "pet_age"
+        ]
+      },
+      {
+        "id": "further",
+        "name": "Phase 4: Further & in person",
+        "goal": "Intense, specialised or mostly in-person topics.",
+        "categories": [
+          "exhibition",
+          "fantasy_surreal",
+          "cnc",
+          "marks",
+          "medical",
+          "fluids",
+          "group",
+          "edge"
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "power_exchange",
+      "name": "Power Exchange & Dynamics",
+      "description": "The overall shape of the D/s relationship.",
+      "gate_question": "Let's talk about the shape of our dynamic: how much control you want to give me, and what kind of DOM you want me to be. Ready to go through that?",
+      "items": [
+        {
+          "id": "power_exchange.dominance_and_submission_d_s",
+          "name": "Dominance & submission (D/s)",
+          "mode": "remote",
+          "directional": true,
+          "description": "Consensual power exchange where one partner leads and the other follows.",
+          "ask": "both"
+        },
+        {
+          "id": "power_exchange.total_power_exchange_tpe_24_7_dynamic",
+          "name": "Total power exchange (TPE) / 24-7 dynamic",
+          "mode": "remote",
+          "directional": true,
+          "description": "Power exchange that continues outside of scenes, as part of daily life.",
+          "ask": "both"
+        },
+        {
+          "id": "power_exchange.master_slave_dynamic",
+          "name": "Master/slave dynamic",
+          "mode": "remote",
+          "directional": true,
+          "description": "A formal, high-protocol D/s structure, often with a sense of ownership.",
+          "ask": "both"
+        },
+        {
+          "id": "power_exchange.owner_property_dynamic",
+          "name": "Owner/property dynamic",
+          "mode": "remote",
+          "directional": true,
+          "description": "Being owned and treated as a cherished possession.",
+          "ask": "both"
+        },
+        {
+          "id": "power_exchange.gentle_loving_domination",
+          "name": "Gentle / loving domination",
+          "mode": "remote",
+          "directional": true,
+          "description": "Domination expressed through care, warmth and firm guidance.",
+          "ask": "both"
+        },
+        {
+          "id": "power_exchange.strict_aggressive_domination",
+          "name": "Strict / aggressive domination",
+          "mode": "remote",
+          "directional": true,
+          "description": "A stern, demanding, uncompromising dominant style.",
+          "ask": "both"
+        },
+        {
+          "id": "power_exchange.brat_brat_taming",
+          "name": "Brat / brat taming",
+          "mode": "remote",
+          "directional": true,
+          "description": "The SUB pushes back on purpose; the DOM enjoys \"taming\" them.",
+          "ask": "both"
+        },
+        {
+          "id": "power_exchange.switching_role_reversal",
+          "name": "Switching / role reversal",
+          "mode": "remote",
+          "directional": false,
+          "description": "Moving between dominant and submissive roles.",
+          "ask": "once"
+        },
+        {
+          "id": "power_exchange.sadism_and_masochism_sandm",
+          "name": "Sadism & masochism (S&M)",
+          "mode": "remote",
+          "directional": true,
+          "description": "Giving or receiving consensual pain for pleasure.",
+          "ask": "both"
+        },
+        {
+          "id": "power_exchange.contracts_written_d_s_agreement",
+          "name": "Contracts (written D/s agreement)",
+          "mode": "remote",
+          "directional": false,
+          "description": "A written agreement setting out roles, rules, limits and terms.",
+          "ask": "once"
+        },
+        {
+          "id": "power_exchange.collaring_relationship_commitment",
+          "name": "Collaring (relationship commitment)",
+          "mode": "remote",
+          "directional": true,
+          "description": "A collar given or worn as a symbol of the D/s commitment.",
+          "ask": "both"
+        },
+        {
+          "id": "power_exchange.possession_and_belonging_mine",
+          "name": "Possession & belonging (\"mine\")",
+          "mode": "remote",
+          "directional": true,
+          "description": "Explicit language and rituals of being claimed and owned.",
+          "ask": "both"
+        },
+        {
+          "id": "power_exchange.being_claimed_marked_as_the_doms",
+          "name": "Being claimed / marked as the DOM's",
+          "mode": "remote",
+          "directional": true,
+          "description": "Symbols, words or marks that show who the SUB belongs to.",
+          "ask": "both"
+        },
+        {
+          "id": "power_exchange.submitting_to_a_submissive",
+          "name": "Submitting to a submissive",
+          "mode": "remote",
+          "directional": true,
+          "description": "Serving another SUB at the DOM's direction.",
+          "ask": "both"
+        },
+        {
+          "id": "power_exchange.mentoring_training_relationship",
+          "name": "Mentoring / training relationship",
+          "mode": "remote",
+          "directional": true,
+          "description": "The DOM actively teaches and develops the SUB.",
+          "ask": "both"
+        },
+        {
+          "id": "power_exchange.resistance_struggle_play",
+          "name": "Resistance / struggle play",
+          "mode": "self",
+          "directional": true,
+          "description": "Negotiated resistance that the DOM overcomes.",
+          "ask": "both"
+        },
+        {
+          "id": "power_exchange.daddy_mommy_dom",
+          "name": "Daddy / Mommy dom",
+          "mode": "remote",
+          "directional": true,
+          "description": "A caring, authoritative parental-style DOM role between adults (distinct from age play).",
+          "ask": "both"
+        }
+      ]
+    },
+    {
+      "id": "protocol",
+      "name": "Rules, Protocol & Ritual",
+      "description": "Structure the DOM sets for the SUB's behaviour.",
+      "gate_question": "Do rules, rituals and protocol appeal to you: things like honorifics, positions, daily tasks or routines I set for you?",
+      "items": [
+        {
+          "id": "protocol.following_orders",
+          "name": "Following orders",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "protocol.rules_standing_rules_of_behaviour",
+          "name": "Rules (standing rules of behaviour)",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "protocol.daily_assigned_tasks",
+          "name": "Daily assigned tasks",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "protocol.honorifics_sir_maam_master_mistress_etc",
+          "name": "Honorifics (Sir, Ma'am, Master, Mistress, etc.)",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "protocol.pet_diminutive_names",
+          "name": "Pet / diminutive names",
+          "mode": "remote",
+          "directional": true,
+          "description": "Being called by pet names, or calling the DOM by them.",
+          "ask": "both"
+        },
+        {
+          "id": "protocol.speech_restrictions_when_what_how",
+          "name": "Speech restrictions (when, what, how)",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "protocol.eye_contact_restrictions",
+          "name": "Eye contact restrictions",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "protocol.kneeling",
+          "name": "Kneeling",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "protocol.slave_inspection_positions",
+          "name": "Slave / inspection positions",
+          "mode": "self",
+          "directional": true,
+          "description": "Learned body positions held on command.",
+          "ask": "both"
+        },
+        {
+          "id": "protocol.crawling",
+          "name": "Crawling",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "protocol.morning_protocols_rituals",
+          "name": "Morning protocols / rituals",
+          "mode": "remote",
+          "directional": true,
+          "description": "Required routines at the start of the day.",
+          "ask": "both"
+        },
+        {
+          "id": "protocol.night_bedtime_protocols_rituals",
+          "name": "Night / bedtime protocols / rituals",
+          "mode": "remote",
+          "directional": true,
+          "description": "Required routines at the end of the day.",
+          "ask": "both"
+        },
+        {
+          "id": "protocol.collaring_rituals_and_ceremonies",
+          "name": "Collaring rituals & ceremonies",
+          "mode": "remote",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "protocol.rituals_general",
+          "name": "Rituals (general)",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "protocol.initiation_rites",
+          "name": "Initiation rites",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "protocol.begging",
+          "name": "Begging",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "protocol.asking_permission_general",
+          "name": "Asking permission (general)",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "protocol.behaviour_modification_obedience_training",
+          "name": "Behaviour modification / obedience training",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "protocol.wearing_symbolic_jewellery",
+          "name": "Wearing symbolic jewellery",
+          "mode": "self",
+          "directional": true,
+          "description": "Jewellery that discreetly signals the dynamic.",
+          "ask": "both"
+        },
+        {
+          "id": "protocol.day_collar_discreet_worn_in_public",
+          "name": "Day collar (discreet, worn in public)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "protocol.collar_worn_in_private",
+          "name": "Collar (worn in private)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "protocol.lead_leash",
+          "name": "Lead / leash",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "protocol.enforced_bedtime",
+          "name": "Enforced bedtime",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "protocol.sleeping_on_the_floor",
+          "name": "Sleeping on the floor",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "protocol.exercise_required_assigned",
+          "name": "Exercise (required / assigned)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "protocol.diet_plan_food_rules",
+          "name": "Diet plan / food rules",
+          "mode": "remote",
+          "directional": true,
+          "caution": "Do not use food rules in a way that encourages restriction or disordered eating; respect medical and dietary needs.",
+          "ask": "both"
+        },
+        {
+          "id": "protocol.having_clothing_chosen_for_you",
+          "name": "Having clothing chosen for you",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "protocol.having_food_chosen_for_you",
+          "name": "Having food chosen for you",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "protocol.grooming_appearance_rules",
+          "name": "Grooming / appearance rules",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "protocol.journaling_for_the_dom",
+          "name": "Journaling for the DOM",
+          "mode": "remote",
+          "directional": true,
+          "description": "Keeping a regular journal or diary for the DOM to read.",
+          "ask": "both"
+        },
+        {
+          "id": "protocol.rewards",
+          "name": "Rewards",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "protocol.kinky_games_dice_cards_challenges",
+          "name": "Kinky games (dice, cards, challenges)",
+          "mode": "remote",
+          "directional": true,
+          "description": "Games whose outcome decides tasks, punishments or rewards.",
+          "ask": "both"
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "name": "Service & Domestic Submission",
+      "description": "Serving as an expression of submission.",
+      "gate_question": "Does serving appeal to you, whether that's domestic service, acts of devotion or serving as an object?",
+      "items": [
+        {
+          "id": "service.service_submission_general",
+          "name": "Service submission (general)",
+          "mode": "remote",
+          "directional": true,
+          "description": "Finding fulfilment in acts of service.",
+          "ask": "both"
+        },
+        {
+          "id": "service.domestic_service_housework",
+          "name": "Domestic service / housework",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "service.serving_as_maid_butler",
+          "name": "Serving as maid / butler",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "service.serving_as_waiter_waitress",
+          "name": "Serving as waiter / waitress",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "service.chauffeuring",
+          "name": "Chauffeuring",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "service.being_served_the_sub_is_served_by_others",
+          "name": "Being served (the SUB is served by others)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "service.massage",
+          "name": "Massage",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "service.manicures_pedicures",
+          "name": "Manicures / pedicures",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "service.grooming_the_partner_bathing_hair_brushing",
+          "name": "Grooming the partner (bathing, hair brushing)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "service.body_serving_serving_orally_sexual_service",
+          "name": "Body serving (serving orally, sexual service)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "service.erotic_dance_stripping_for_partner",
+          "name": "Erotic dance / stripping for partner",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "service.lap_dances",
+          "name": "Lap dances",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "service.serving_as_art_display_object",
+          "name": "Serving as art / display object",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "service.serving_as_furniture_human_furniture",
+          "name": "Serving as furniture (human furniture)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "service.serving_other_doms_supervised",
+          "name": "Serving other DOMs (supervised)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "service.serving_other_doms_unsupervised",
+          "name": "Serving other DOMs (unsupervised)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "service.devotion_and_worship_of_the_dom",
+          "name": "Devotion & worship (of the DOM)",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        }
+      ]
+    },
+    {
+      "id": "discipline",
+      "name": "Discipline & Punishment",
+      "description": "Correction, consequences and accountability.",
+      "gate_question": "Are you drawn to discipline and punishment: consequences, corrections and being held accountable?",
+      "items": [
+        {
+          "id": "discipline.discipline_general",
+          "name": "Discipline (general)",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "discipline.punishment",
+          "name": "Punishment",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "discipline.funishment_playful_punishment",
+          "name": "Funishment (playful punishment)",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "discipline.lectures_for_misbehaviour",
+          "name": "Lectures for misbehaviour",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "discipline.corner_time_standing_in_the_corner",
+          "name": "Corner time / standing in the corner",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "discipline.writing_lines",
+          "name": "Writing lines",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "discipline.assigned_essays_reflections",
+          "name": "Assigned essays / reflections",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "discipline.loss_of_privileges",
+          "name": "Loss of privileges",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "discipline.maintenance_spankings",
+          "name": "Maintenance spankings",
+          "mode": "self",
+          "directional": true,
+          "description": "Regular spankings given on a schedule, not as punishment.",
+          "ask": "both"
+        },
+        {
+          "id": "discipline.being_ignored_silent_treatment_negotiated",
+          "name": "Being ignored / silent treatment (negotiated)",
+          "mode": "remote",
+          "directional": true,
+          "caution": "Agree in advance how long this may last; it should never be used as real withdrawal of care.",
+          "ask": "both"
+        },
+        {
+          "id": "discipline.threats_in_play",
+          "name": "Threats (in play)",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "discipline.strict_accountability_reporting",
+          "name": "Strict accountability / reporting",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        }
+      ]
+    },
+    {
+      "id": "life_control",
+      "name": "Life Control",
+      "description": "Control over everyday areas of the SUB's life.",
+      "gate_question": "How do you feel about me controlling parts of your everyday life, like clothing, sleep, bathroom use or money?",
+      "items": [
+        {
+          "id": "life_control.bathroom_use_control",
+          "name": "Bathroom use control",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "life_control.clothing_control_what_is_worn",
+          "name": "Clothing control (what is worn)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "life_control.underwear_control_no_underwear",
+          "name": "Underwear control / no underwear",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "life_control.food_control",
+          "name": "Food control",
+          "mode": "self",
+          "directional": true,
+          "caution": "Do not use food control in a way that encourages restriction or disordered eating; respect medical and dietary needs.",
+          "ask": "both"
+        },
+        {
+          "id": "life_control.sleep_schedule_control",
+          "name": "Sleep schedule control",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "life_control.social_media_phone_use_rules",
+          "name": "Social media / phone use rules",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "life_control.financial_submission_budget_oversight",
+          "name": "Financial submission (budget oversight)",
+          "mode": "remote",
+          "directional": true,
+          "caution": "Keep real financial harm and access to real accounts off the table.",
+          "ask": "both"
+        },
+        {
+          "id": "life_control.financial_domination_findom",
+          "name": "Financial domination (findom)",
+          "mode": "remote",
+          "directional": true,
+          "description": "The SUB gives money or financial control to the DOM.",
+          "caution": "In an AI dynamic, no real money should change hands; keep it to roleplay only.",
+          "ask": "both"
+        },
+        {
+          "id": "life_control.location_activity_reporting",
+          "name": "Location / activity reporting",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "life_control.sexual_deprivation_short_term",
+          "name": "Sexual deprivation (short term)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "life_control.sexual_deprivation_long_term",
+          "name": "Sexual deprivation (long term)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "life_control.sleep_deprivation",
+          "name": "Sleep deprivation",
+          "mode": "self",
+          "directional": true,
+          "caution": "Physically and mentally risky; keep to short, negotiated periods.",
+          "ask": "both"
+        }
+      ]
+    },
+    {
+      "id": "orgasm",
+      "name": "Orgasm Control & Chastity",
+      "description": "Control over pleasure and release.",
+      "gate_question": "Is control over your pleasure something you want, such as edging, denial, permission to come or chastity?",
+      "items": [
+        {
+          "id": "orgasm.orgasm_control",
+          "name": "Orgasm control",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "orgasm.orgasm_denial",
+          "name": "Orgasm denial",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "orgasm.orgasm_on_command",
+          "name": "Orgasm on command",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "orgasm.asking_permission_to_orgasm",
+          "name": "Asking permission to orgasm",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "orgasm.edging",
+          "name": "Edging",
+          "mode": "self",
+          "directional": true,
+          "description": "Bringing someone close to orgasm, then stopping.",
+          "ask": "both"
+        },
+        {
+          "id": "orgasm.tease_and_denial",
+          "name": "Tease & denial",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "orgasm.ruined_orgasms",
+          "name": "Ruined orgasms",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "orgasm.forced_multiple_orgasms",
+          "name": "Forced / multiple orgasms",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "orgasm.overstimulation",
+          "name": "Overstimulation",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "orgasm.mental_hands_free_orgasm",
+          "name": "Mental / hands-free orgasm",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "orgasm.delay_methods_numbing_creams_etc",
+          "name": "Delay methods (numbing creams, etc.)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "orgasm.counted_timed_orgasms",
+          "name": "Counted / timed orgasms",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "orgasm.chastity_device_cage_belt",
+          "name": "Chastity device (cage / belt)",
+          "mode": "self",
+          "directional": true,
+          "caution": "Remove for any numbness, discoloration or pain; plan for medical emergencies and airport security.",
+          "ask": "both"
+        },
+        {
+          "id": "orgasm.enforced_chastity_long_term",
+          "name": "Enforced chastity (long term)",
+          "mode": "self",
+          "directional": true,
+          "caution": "Remove for any numbness, discoloration or pain; plan for medical emergencies and airport security.",
+          "ask": "both"
+        },
+        {
+          "id": "orgasm.masturbation_control_schedule",
+          "name": "Masturbation control / schedule",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        }
+      ]
+    },
+    {
+      "id": "psychological",
+      "name": "Mind & Psychological Play",
+      "description": "Play aimed mainly at the mind.",
+      "gate_question": "Are you interested in play aimed at your mind: hypnosis, mind control, fear, objectification or praise?",
+      "items": [
+        {
+          "id": "psychological.erotic_hypnosis_hypnokink",
+          "name": "Erotic hypnosis (hypnokink)",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "psychological.mind_control_roleplay",
+          "name": "Mind control roleplay",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "psychological.brainwashing_conditioning_fantasy",
+          "name": "Brainwashing / conditioning fantasy",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "psychological.trigger_words_conditioned_responses",
+          "name": "Trigger words / conditioned responses",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "psychological.mental_bondage_dont_move_commands",
+          "name": "Mental bondage (\"don't move\" commands)",
+          "mode": "self",
+          "directional": true,
+          "description": "Staying still because of an order, with no physical restraint.",
+          "ask": "both"
+        },
+        {
+          "id": "psychological.fear_play",
+          "name": "Fear play",
+          "mode": "remote",
+          "directional": true,
+          "caution": "Agree on aftercare and check-ins; fear can linger after the scene.",
+          "ask": "both"
+        },
+        {
+          "id": "psychological.abandonment_fantasy",
+          "name": "Abandonment fantasy",
+          "mode": "remote",
+          "directional": true,
+          "description": "Being left alone or \"discarded\" in a scene.",
+          "caution": "Agree on aftercare; this can touch real abandonment fears.",
+          "ask": "both"
+        },
+        {
+          "id": "psychological.mindfuck_deception_play",
+          "name": "Mindfuck / deception play",
+          "mode": "remote",
+          "directional": true,
+          "caution": "Needs very careful negotiation; never deceive the SUB about real-life matters.",
+          "ask": "both"
+        },
+        {
+          "id": "psychological.objectification_consensual",
+          "name": "Objectification (consensual)",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "psychological.dehumanization_consensual",
+          "name": "Dehumanization (consensual)",
+          "mode": "remote",
+          "directional": true,
+          "caution": "Intense; agree on aftercare.",
+          "ask": "both"
+        },
+        {
+          "id": "psychological.emotional_masochism_sadism",
+          "name": "Emotional masochism / sadism",
+          "mode": "remote",
+          "directional": true,
+          "caution": "Watch closely for real emotional harm; debrief afterwards.",
+          "ask": "both"
+        },
+        {
+          "id": "psychological.jealousy_play_consensual",
+          "name": "Jealousy play (consensual)",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "psychological.blackmail_fantasy_roleplay_only",
+          "name": "Blackmail fantasy (roleplay only)",
+          "mode": "remote",
+          "directional": true,
+          "caution": "Roleplay only; never use real material, real leverage or threats about real life.",
+          "ask": "both"
+        },
+        {
+          "id": "psychological.mind_break_overwhelm",
+          "name": "Mind break / overwhelm",
+          "mode": "remote",
+          "directional": true,
+          "caution": "Intense; agree on aftercare.",
+          "ask": "both"
+        },
+        {
+          "id": "psychological.praise_kink",
+          "name": "Praise kink",
+          "mode": "remote",
+          "directional": true,
+          "description": "Arousal from being praised.",
+          "ask": "both"
+        },
+        {
+          "id": "psychological.degradation",
+          "name": "Degradation",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        }
+      ]
+    },
+    {
+      "id": "humiliation",
+      "name": "Humiliation & Degradation",
+      "description": "Consensual embarrassment and lowered status.",
+      "gate_question": "Does humiliation or degradation turn you on in any form, from teasing words to public embarrassment?",
+      "items": [
+        {
+          "id": "humiliation.verbal_humiliation",
+          "name": "Verbal humiliation",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "humiliation.humiliation_private",
+          "name": "Humiliation (private)",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "humiliation.humiliation_public_semi_public",
+          "name": "Humiliation (public / semi-public)",
+          "mode": "self",
+          "directional": true,
+          "caution": "Never involve people who have not consented.",
+          "ask": "both"
+        },
+        {
+          "id": "humiliation.name_calling_degrading_names",
+          "name": "Name calling / degrading names",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "humiliation.abusive_language_negotiated",
+          "name": "Abusive language (negotiated)",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "humiliation.embarrassing_tasks",
+          "name": "Embarrassing tasks",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "humiliation.forced_required_nudity_private",
+          "name": "Forced / required nudity (private)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "humiliation.forced_required_nudity_around_others",
+          "name": "Forced / required nudity (around others)",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "Never involve people who have not consented.",
+          "ask": "receiving"
+        },
+        {
+          "id": "humiliation.spitting_on_face",
+          "name": "Spitting (on face)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "humiliation.spitting_in_mouth",
+          "name": "Spitting (in mouth)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "humiliation.boot_licking",
+          "name": "Boot licking",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "humiliation.being_laughed_at",
+          "name": "Being laughed at",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "humiliation.self_humiliation_tasks",
+          "name": "Self-humiliation tasks",
+          "mode": "self",
+          "directional": true,
+          "caution": "Do not include self-injury.",
+          "ask": "both"
+        },
+        {
+          "id": "humiliation.small_penis_humiliation_sph",
+          "name": "Small penis humiliation (SPH)",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "humiliation.size_body_comparison_humiliation",
+          "name": "Size / body comparison humiliation",
+          "mode": "remote",
+          "directional": true,
+          "caution": "Steer clear of genuine body-image wounds identified in the interview.",
+          "ask": "both"
+        },
+        {
+          "id": "humiliation.crying_being_made_to_cry",
+          "name": "Crying (being made to cry)",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "humiliation.writing_on_the_body_degrading_words",
+          "name": "Writing on the body (degrading words)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        }
+      ]
+    },
+    {
+      "id": "affection",
+      "name": "Affection, Intimacy & Aftercare",
+      "description": "The tender side of the dynamic.",
+      "gate_question": "Let's talk about the tender side: affection, intimacy, comfort and aftercare. Can we go through what you need there?",
+      "items": [
+        {
+          "id": "affection.aftercare",
+          "name": "Aftercare",
+          "mode": "remote",
+          "directional": false,
+          "description": "Care and connection after a scene.",
+          "ask": "once"
+        },
+        {
+          "id": "affection.romance_courtship",
+          "name": "Romance / courtship",
+          "mode": "remote",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "affection.praise_as_daily_practice",
+          "name": "Praise as daily practice",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "affection.affirmations_good_morning_and_good_night_message",
+          "name": "Affirmations / good-morning & good-night messages",
+          "mode": "remote",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "affection.cuddling_spooning",
+          "name": "Cuddling / spooning",
+          "mode": "in_person",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "affection.kissing_mouth",
+          "name": "Kissing (mouth)",
+          "mode": "in_person",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "affection.kissing_body",
+          "name": "Kissing (body)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "affection.neck_kissing_biting",
+          "name": "Neck kissing / biting",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "affection.hand_holding",
+          "name": "Hand holding",
+          "mode": "in_person",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "affection.hugging",
+          "name": "Hugging",
+          "mode": "in_person",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "affection.bath_time",
+          "name": "Bath time",
+          "mode": "in_person",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "affection.sharing_a_bed_sleepovers",
+          "name": "Sharing a bed / sleepovers",
+          "mode": "in_person",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "affection.public_displays_of_affection",
+          "name": "Public displays of affection",
+          "mode": "in_person",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "affection.using_real_names",
+          "name": "Using real names",
+          "mode": "remote",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "affection.comfort_emotional_support",
+          "name": "Comfort / emotional support",
+          "mode": "remote",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "affection.hurt_comfort",
+          "name": "Hurt / comfort",
+          "mode": "remote",
+          "directional": true,
+          "description": "Being hurt, then comforted.",
+          "ask": "both"
+        },
+        {
+          "id": "affection.exclusivity_monogamy",
+          "name": "Exclusivity / monogamy",
+          "mode": "remote",
+          "directional": false,
+          "ask": "once"
+        }
+      ]
+    },
+    {
+      "id": "distance",
+      "name": "Distance & Digital Play",
+      "description": "sLDR-native activities; core to this project.",
+      "gate_question": "Since we're long-distance, let's go through how we'll play apart: sexting, calls, video, proof of tasks, remote toys and check-ins. Ready?",
+      "items": [
+        {
+          "id": "distance.daily_check_ins",
+          "name": "Daily check-ins",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "distance.text_chat_sex_sexting",
+          "name": "Text / chat sex (sexting)",
+          "mode": "remote",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "distance.phone_voice_sex",
+          "name": "Phone / voice sex",
+          "mode": "remote",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "distance.video_webcam_sex",
+          "name": "Video / webcam sex",
+          "mode": "remote",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "distance.erotic_emails_letters",
+          "name": "Erotic emails / letters",
+          "mode": "remote",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "distance.erotic_stories_written_for_you_by_you",
+          "name": "Erotic stories written for you / by you",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "distance.guided_masturbation_instructed_in_real_time",
+          "name": "Guided masturbation (instructed in real time)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "distance.guided_self_bondage",
+          "name": "Guided self-bondage",
+          "mode": "self",
+          "directional": true,
+          "caution": "Always keep the means of release within reach, use safety shears, and never combine with breath restriction.",
+          "ask": "both"
+        },
+        {
+          "id": "distance.self_administered_impact_self_spanking",
+          "name": "Self-administered impact (self-spanking)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "distance.photo_proof_of_tasks",
+          "name": "Photo proof of tasks",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "distance.video_proof_of_tasks",
+          "name": "Video proof of tasks",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "distance.sending_erotic_photos",
+          "name": "Sending erotic photos",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "distance.receiving_erotic_photos_images",
+          "name": "Receiving erotic photos / images",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "distance.remote_controlled_toys_app_long_distance",
+          "name": "Remote-controlled toys (app / long-distance)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "distance.scheduled_sessions_appointments",
+          "name": "Scheduled sessions / appointments",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "distance.countdown_timed_challenges",
+          "name": "Countdown / timed challenges",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "distance.goal_streak_tracking",
+          "name": "Goal / streak tracking",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "distance.voice_notes_audio_commands",
+          "name": "Voice notes / audio commands",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "distance.wearing_something_for_the_dom_throughout_the_day",
+          "name": "Wearing something for the DOM throughout the day",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "distance.public_tasks_discreet_unnoticed_by_others",
+          "name": "Public tasks (discreet, unnoticed by others)",
+          "mode": "self",
+          "directional": true,
+          "caution": "Must not involve anyone who has not consented.",
+          "ask": "both"
+        },
+        {
+          "id": "distance.mantras_repeated_lines",
+          "name": "Mantras / repeated lines",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "distance.reading_assignments",
+          "name": "Reading assignments",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "distance.watching_assigned_content",
+          "name": "Watching assigned content",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "distance.wake_up_commands",
+          "name": "Wake-up commands",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "distance.cybersex_in_virtual_worlds_games",
+          "name": "Cybersex in virtual worlds / games",
+          "mode": "remote",
+          "directional": false,
+          "ask": "once"
+        }
+      ]
+    },
+    {
+      "id": "roleplay",
+      "name": "Roleplay & Fantasy Scenarios",
+      "description": "Characters and scenes.",
+      "gate_question": "Do you enjoy roleplay and fantasy scenarios, like teacher/student, boss/employee or strangers?",
+      "items": [
+        {
+          "id": "roleplay.roleplay_general",
+          "name": "Roleplay (general)",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "roleplay.fantasy_scenarios_storytelling",
+          "name": "Fantasy scenarios / storytelling",
+          "mode": "remote",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "roleplay.teacher_student",
+          "name": "Teacher / student",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "roleplay.boss_employee_secretary",
+          "name": "Boss / employee (secretary)",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "roleplay.doctor_nurse_patient",
+          "name": "Doctor / nurse / patient",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "roleplay.police_prisoner",
+          "name": "Police / prisoner",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "roleplay.prison_scenes",
+          "name": "Prison scenes",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "roleplay.stranger_at_a_bar_pickup",
+          "name": "Stranger-at-a-bar / pickup",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "roleplay.delivery_person_service_visit",
+          "name": "Delivery person / service visit",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "roleplay.photographer_model",
+          "name": "Photographer / model",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "roleplay.celebrity_fan",
+          "name": "Celebrity / fan",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "roleplay.royalty_servant",
+          "name": "Royalty / servant",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "roleplay.maid_scenario",
+          "name": "Maid scenario",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "roleplay.religious_scenes",
+          "name": "Religious scenes",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "roleplay.interrogation",
+          "name": "Interrogation",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "roleplay.prostitution_sex_worker_roleplay",
+          "name": "Prostitution / sex worker roleplay",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "roleplay.porn_star_cam_model_roleplay",
+          "name": "Porn star / cam model roleplay",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "roleplay.virgin_inexperience_roleplay",
+          "name": "Virgin / inexperience roleplay",
+          "mode": "remote",
+          "directional": true,
+          "description": "Both partners are adults.",
+          "ask": "both"
+        },
+        {
+          "id": "roleplay.sugar_daddy_sugar_mommy_roleplay",
+          "name": "Sugar daddy / sugar mommy roleplay",
+          "mode": "remote",
+          "directional": true,
+          "caution": "Roleplay only; no real money.",
+          "ask": "both"
+        },
+        {
+          "id": "roleplay.uniform_play",
+          "name": "Uniform play",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "roleplay.fantasy_supernatural_characters",
+          "name": "Fantasy / supernatural characters",
+          "mode": "remote",
+          "directional": true,
+          "description": "Vampires, werewolves, superheroes and the like.",
+          "ask": "both"
+        },
+        {
+          "id": "roleplay.cosplay",
+          "name": "Cosplay",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "roleplay.strangers_anonymous_sex_fantasy",
+          "name": "Strangers / anonymous sex fantasy",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        }
+      ]
+    },
+    {
+      "id": "cnc",
+      "name": "CNC & Taboo Roleplay",
+      "description": "Fantasies of non-consent or taboo, played out with full consent between adults. Need clear safewords and careful negotiation.",
+      "gate_question": "Are you interested at all in consensual non-consent or taboo roleplay, such as ravishment, abduction fantasy or free use? It's fine to say no.",
+      "items": [
+        {
+          "id": "cnc.consensual_non_consent_cnc",
+          "name": "Consensual non-consent (CNC)",
+          "mode": "remote",
+          "directional": true,
+          "description": "The SUB consents in advance to scenes that portray non-consent.",
+          "caution": "Requires a clear safeword or signal that always works, plus thorough aftercare.",
+          "ask": "both"
+        },
+        {
+          "id": "cnc.ravishment_taken_fantasy",
+          "name": "Ravishment / \"taken\" fantasy",
+          "mode": "remote",
+          "directional": true,
+          "caution": "Requires a clear safeword or signal that always works.",
+          "ask": "both"
+        },
+        {
+          "id": "cnc.abduction_kidnapping_fantasy",
+          "name": "Abduction / kidnapping fantasy",
+          "mode": "remote",
+          "directional": true,
+          "caution": "Requires a clear safeword or signal that always works.",
+          "ask": "both"
+        },
+        {
+          "id": "cnc.home_invasion_fantasy",
+          "name": "Home invasion fantasy",
+          "mode": "remote",
+          "directional": true,
+          "caution": "Requires a clear safeword or signal that always works.",
+          "ask": "both"
+        },
+        {
+          "id": "cnc.hunter_prey_primal_play",
+          "name": "Hunter / prey (primal play)",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "cnc.gang_group_cnc_fantasy",
+          "name": "Gang / group CNC fantasy",
+          "mode": "remote",
+          "directional": true,
+          "caution": "Requires a clear safeword or signal that always works.",
+          "ask": "both"
+        },
+        {
+          "id": "cnc.sleep_play_somnophilia_pre_consented",
+          "name": "Sleep play / somnophilia (pre-consented)",
+          "mode": "remote",
+          "directional": true,
+          "caution": "Must be consented to in advance while awake.",
+          "ask": "both"
+        },
+        {
+          "id": "cnc.free_use_pre_negotiated",
+          "name": "Free use (pre-negotiated)",
+          "mode": "remote",
+          "directional": true,
+          "description": "Being sexually available to the DOM at any time, as agreed in advance.",
+          "ask": "both"
+        },
+        {
+          "id": "cnc.public_use_fantasy_staged",
+          "name": "Public use fantasy (staged)",
+          "mode": "remote",
+          "directional": true,
+          "caution": "Fantasy or staged only; never involve people who have not consented.",
+          "ask": "both"
+        },
+        {
+          "id": "cnc.anonymous_unseen_partner_fantasy",
+          "name": "Anonymous / unseen partner fantasy",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "cnc.cheating_fantasy_roleplay_only",
+          "name": "Cheating fantasy (roleplay only)",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "cnc.stepfamily_family_role_taboo_roleplay_adults_onl",
+          "name": "Stepfamily / family-role taboo roleplay (adults only)",
+          "mode": "remote",
+          "directional": true,
+          "caution": "All characters are consenting adults.",
+          "ask": "both"
+        },
+        {
+          "id": "cnc.coercion_fantasy",
+          "name": "Coercion fantasy",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "cnc.fuck_or_die_sex_pollen_fantasy",
+          "name": "Fuck-or-die / sex-pollen fantasy",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "cnc.livestock_slave_auction_fantasy",
+          "name": "Livestock / slave auction fantasy",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "cnc.human_trafficking_fantasy",
+          "name": "Human trafficking fantasy",
+          "mode": "remote",
+          "directional": true,
+          "caution": "Fantasy only; it must never touch real-world exploitation.",
+          "ask": "both"
+        }
+      ]
+    },
+    {
+      "id": "pet_age",
+      "name": "Pet Play & Age Play",
+      "description": "Role identities. All participants and personas are adults; minors are never depicted.",
+      "gate_question": "Do pet play or caregiver/little dynamics appeal to you?",
+      "items": [
+        {
+          "id": "pet_age.pet_play_soft_kitten_puppy",
+          "name": "Pet play (soft: kitten, puppy)",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "pet_age.pet_play_hard_behaviour_training",
+          "name": "Pet play (hard: behaviour, training)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "pet_age.puppy_play",
+          "name": "Puppy play",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "pet_age.kitten_play",
+          "name": "Kitten play",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "pet_age.pony_play",
+          "name": "Pony play",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "pet_age.pet_training",
+          "name": "Pet training",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "pet_age.pet_bowls_eating_from_a_bowl",
+          "name": "Pet bowls / eating from a bowl",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "pet_age.pet_bed",
+          "name": "Pet bed",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "pet_age.pet_litter_tray",
+          "name": "Pet litter tray",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "pet_age.eating_from_the_hand",
+          "name": "Eating from the hand",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "pet_age.tails_plug_or_belt",
+          "name": "Tails (plug or belt)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "pet_age.ears_paws_hood_gear",
+          "name": "Ears / paws / hood gear",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "pet_age.caregiver_little_dynamic_dd_lg_md_lb_etc",
+          "name": "Caregiver / little dynamic (DD/lg, MD/lb, etc.)",
+          "mode": "remote",
+          "directional": true,
+          "description": "A nurturing caregiver-and-little dynamic between adults.",
+          "caution": "Adult personas only; no sexual content involving child characters.",
+          "ask": "both"
+        },
+        {
+          "id": "pet_age.age_play_adult_personas",
+          "name": "Age play (adult personas)",
+          "mode": "remote",
+          "directional": true,
+          "caution": "Adult personas only; minors are never depicted.",
+          "ask": "both"
+        },
+        {
+          "id": "pet_age.adult_baby_diaper_play_abdl",
+          "name": "Adult baby / diaper play (ABDL)",
+          "mode": "self",
+          "directional": true,
+          "caution": "Adults only.",
+          "ask": "both"
+        }
+      ]
+    },
+    {
+      "id": "bondage",
+      "name": "Bondage & Restraint",
+      "description": "Restricting movement.",
+      "gate_question": "Does bondage or restraint appeal to you, whether rope, cuffs, gags or being made to stay still?",
+      "items": [
+        {
+          "id": "bondage.bondage_light",
+          "name": "Bondage (light)",
+          "mode": "self",
+          "directional": true,
+          "caution": "When self-tying, always keep the means of release within reach and have safety shears nearby.",
+          "ask": "both"
+        },
+        {
+          "id": "bondage.bondage_heavy",
+          "name": "Bondage (heavy)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "bondage.chains",
+          "name": "Chains",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "bondage.bondage_mitts",
+          "name": "Bondage mitts",
+          "mode": "self",
+          "directional": true,
+          "description": "Mitts that stop the hands from gripping.",
+          "ask": "both"
+        },
+        {
+          "id": "bondage.rope_bondage_functional",
+          "name": "Rope bondage (functional)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "bondage.shibari_kinbaku_decorative_japanese_rope",
+          "name": "Shibari / kinbaku (decorative Japanese rope)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "bondage.rope_harness_body_harness",
+          "name": "Rope harness / body harness",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "bondage.silk_scarves_neckties",
+          "name": "Silk scarves / neckties",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "bondage.leather_cuffs",
+          "name": "Leather cuffs",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "bondage.metal_cuffs_handcuffs_manacles",
+          "name": "Metal cuffs / handcuffs / manacles",
+          "mode": "self",
+          "directional": true,
+          "caution": "Self-locking cuffs: keep a spare key reachable, or use timed release.",
+          "ask": "both"
+        },
+        {
+          "id": "bondage.hands_in_front",
+          "name": "Hands in front",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "bondage.hands_behind_back",
+          "name": "Hands behind back",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "bondage.hands_over_head",
+          "name": "Hands over head",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "bondage.knees_elbows_ankles_tied",
+          "name": "Knees / elbows / ankles tied",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "bondage.wrist_to_ankle_hogtie",
+          "name": "Wrist-to-ankle / hogtie",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "Watch circulation and breathing; never leave unattended.",
+          "ask": "receiving"
+        },
+        {
+          "id": "bondage.spreader_bars",
+          "name": "Spreader bars",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "bondage.tied_to_bed",
+          "name": "Tied to bed",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "bondage.tied_to_a_chair",
+          "name": "Tied to a chair",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "bondage.tape_bondage",
+          "name": "Tape bondage",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "bondage.under_bed_restraint_system",
+          "name": "Under-bed restraint system",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "bondage.predicament_bondage",
+          "name": "Predicament bondage",
+          "mode": "in_person",
+          "directional": true,
+          "description": "A restraint that forces a choice between two uncomfortable outcomes.",
+          "ask": "receiving"
+        },
+        {
+          "id": "bondage.mummification_wrapping_cling_film_tape",
+          "name": "Mummification / wrapping (cling film, tape)",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "Leave the airway clear; risk of overheating.",
+          "ask": "receiving"
+        },
+        {
+          "id": "bondage.sleep_sacks_bondage_bags",
+          "name": "Sleep sacks / bondage bags",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "bondage.encasement_vacuum_bed_latex_bag",
+          "name": "Encasement (vacuum bed, latex bag)",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "Leave the airway clear; never leave unattended.",
+          "ask": "receiving"
+        },
+        {
+          "id": "bondage.coffin_enclosed_box",
+          "name": "Coffin / enclosed box",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "Ventilation and constant supervision.",
+          "ask": "receiving"
+        },
+        {
+          "id": "bondage.grope_box",
+          "name": "Grope box",
+          "mode": "in_person",
+          "directional": true,
+          "description": "A box that confines the body while leaving parts exposed.",
+          "ask": "receiving"
+        },
+        {
+          "id": "bondage.straitjacket",
+          "name": "Straitjacket",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "bondage.armbinders",
+          "name": "Armbinders",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "bondage.hoods",
+          "name": "Hoods",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "Leave the airway clear.",
+          "ask": "receiving"
+        },
+        {
+          "id": "bondage.gags_cloth",
+          "name": "Gags (cloth)",
+          "mode": "self",
+          "directional": true,
+          "caution": "With a gag on, agree on a non-verbal safe signal.",
+          "ask": "both"
+        },
+        {
+          "id": "bondage.gags_ball_bit",
+          "name": "Gags (ball / bit)",
+          "mode": "self",
+          "directional": true,
+          "caution": "With a gag on, agree on a non-verbal safe signal.",
+          "ask": "both"
+        },
+        {
+          "id": "bondage.gags_ring_spider_open_mouth_dental",
+          "name": "Gags (ring / spider / open mouth / dental)",
+          "mode": "self",
+          "directional": true,
+          "caution": "With a gag on, agree on a non-verbal safe signal.",
+          "ask": "both"
+        },
+        {
+          "id": "bondage.gags_phallic",
+          "name": "Gags (phallic)",
+          "mode": "self",
+          "directional": true,
+          "caution": "With a gag on, agree on a non-verbal safe signal.",
+          "ask": "both"
+        },
+        {
+          "id": "bondage.gags_tape",
+          "name": "Gags (tape)",
+          "mode": "self",
+          "directional": true,
+          "caution": "With a gag on, agree on a non-verbal safe signal.",
+          "ask": "both"
+        },
+        {
+          "id": "bondage.hand_over_mouth",
+          "name": "Hand-over-mouth",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "bondage.blindfolds",
+          "name": "Blindfolds",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "bondage.long_term_multi_day_bondage",
+          "name": "Long-term / multi-day bondage",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "bondage.public_bondage_under_clothing",
+          "name": "Public bondage under clothing",
+          "mode": "self",
+          "directional": true,
+          "caution": "Never involve people who have not consented.",
+          "ask": "both"
+        },
+        {
+          "id": "bondage.suspension_partial",
+          "name": "Suspension (partial)",
+          "mode": "in_person",
+          "directional": true,
+          "description": "Requires a trained rigger.",
+          "ask": "receiving"
+        },
+        {
+          "id": "bondage.suspension_full_inverted",
+          "name": "Suspension (full / inverted)",
+          "mode": "in_person",
+          "directional": true,
+          "description": "Requires a trained rigger.",
+          "ask": "receiving"
+        },
+        {
+          "id": "bondage.cages_cells_locked_inside",
+          "name": "Cages / cells (locked inside)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "bondage.stocks_pillory",
+          "name": "Stocks / pillory",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "bondage.st_andrews_cross_wall_mounting",
+          "name": "St. Andrew's cross / wall mounting",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "bondage.bondage_furniture_bench_horse_a_frame",
+          "name": "Bondage furniture (bench, horse, A-frame)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "bondage.queening_stool",
+          "name": "Queening stool",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "bondage.timed_lock_ice_lock_self_bondage",
+          "name": "Timed lock / ice lock self-bondage",
+          "mode": "self",
+          "directional": true,
+          "caution": "High risk; keep a backup means of release and never combine with breath restriction.",
+          "ask": "both"
+        }
+      ]
+    },
+    {
+      "id": "sensation",
+      "name": "Sensation & Sensory Play",
+      "description": "Heightening or depriving the senses.",
+      "gate_question": "Are you drawn to sensation play: blindfolds, ice, wax, feathers, e-stim and the like?",
+      "items": [
+        {
+          "id": "sensation.sensation_play_general",
+          "name": "Sensation play (general)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "sensation.sensory_deprivation",
+          "name": "Sensory deprivation",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "sensation.full_sensory_deprivation_scenes",
+          "name": "Full sensory deprivation scenes",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sensation.earplugs_headphones_deprivation",
+          "name": "Earplugs / headphones (deprivation)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "sensation.temperature_play_ice",
+          "name": "Temperature play: ice",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "sensation.cupping_pressure_suction",
+          "name": "Cupping (pressure / suction)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "sensation.temperature_play_wax",
+          "name": "Temperature play: wax",
+          "mode": "self",
+          "directional": true,
+          "caution": "Use low-temperature candles only, and test the heat first.",
+          "ask": "both"
+        },
+        {
+          "id": "sensation.feather_fur_play",
+          "name": "Feather / fur play",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "sensation.textured_fabrics_silk_velvet",
+          "name": "Textured fabrics (silk, velvet)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "sensation.tickling",
+          "name": "Tickling",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sensation.wartenberg_wheel_pinwheel",
+          "name": "Wartenberg wheel / pinwheel",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "sensation.light_scratching",
+          "name": "Light scratching",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "sensation.nipple_play_pulls_tugs_twists",
+          "name": "Nipple play (pulls, tugs, twists)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "sensation.nipple_suction",
+          "name": "Nipple suction",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "sensation.electrostimulation_tens_e_stim",
+          "name": "Electrostimulation (TENS / e-stim)",
+          "mode": "self",
+          "directional": true,
+          "caution": "Keep current below the waist only; never across the chest or heart, and never with a pacemaker.",
+          "ask": "both"
+        },
+        {
+          "id": "sensation.violet_wand",
+          "name": "Violet wand",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sensation.vibration_play",
+          "name": "Vibration play",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "sensation.massage_oils_sensual_massage",
+          "name": "Massage oils / sensual massage",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sensation.body_writing",
+          "name": "Body writing",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "sensation.hot_oils_warming_lube",
+          "name": "Hot oils / warming lube",
+          "mode": "self",
+          "directional": true,
+          "description": "Use body-safe products.",
+          "ask": "both"
+        },
+        {
+          "id": "sensation.figging_ginger",
+          "name": "Figging (ginger)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "sensation.biting_play",
+          "name": "Biting (play)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sensation.hickies_love_bites",
+          "name": "Hickies / love bites",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        }
+      ]
+    },
+    {
+      "id": "impact",
+      "name": "Impact Play",
+      "description": "Striking for sensation, pain or ritual.",
+      "gate_question": "Is impact play something you're drawn to: spanking, paddles, crops, floggers or canes?",
+      "items": [
+        {
+          "id": "impact.spanking_hand",
+          "name": "Spanking (hand)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "impact.over_the_knee_spanking",
+          "name": "Over-the-knee spanking",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "impact.hairbrush_spanking",
+          "name": "Hairbrush spanking",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "impact.paddles",
+          "name": "Paddles",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "impact.riding_crops",
+          "name": "Riding crops",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "impact.floggers",
+          "name": "Floggers",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "impact.canes_incl_evil_stick",
+          "name": "Canes (incl. evil stick)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "impact.whips_single_tail",
+          "name": "Whips (single-tail)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "impact.strapping_belts",
+          "name": "Strapping / belts",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "impact.face_slapping",
+          "name": "Face slapping",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "impact.body_slapping",
+          "name": "Body slapping",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "impact.genital_slapping",
+          "name": "Genital slapping",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "impact.breast_slapping_spanking",
+          "name": "Breast slapping / spanking",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "impact.punching_thudding_body",
+          "name": "Punching / thudding (body)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "impact.beating_light",
+          "name": "Beating (light)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "impact.beating_heavy",
+          "name": "Beating (heavy)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "impact.wrestling_play_fighting",
+          "name": "Wrestling / play fighting",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "impact.trampling",
+          "name": "Trampling",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "impact.kicking",
+          "name": "Kicking",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        }
+      ]
+    },
+    {
+      "id": "pain",
+      "name": "Pain & Torment",
+      "description": "Pain as a goal in itself.",
+      "gate_question": "Beyond impact, does pain itself appeal to you, things like clamps, pinching, CBT or breast torture?",
+      "items": [
+        {
+          "id": "pain.light_pain",
+          "name": "Light pain",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "pain.moderate_pain",
+          "name": "Moderate pain",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "pain.heavy_extreme_pain",
+          "name": "Heavy / extreme pain",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "pain.nipple_clamps",
+          "name": "Nipple clamps",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "pain.nipple_weights",
+          "name": "Nipple weights",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "pain.clothespins_clothes_pegs",
+          "name": "Clothespins / clothes pegs",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "pain.zipper_clothes_pin_zipper",
+          "name": "Zipper (clothes-pin zipper)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "pain.genital_clamps",
+          "name": "Genital clamps",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "pain.breast_chest_bondage",
+          "name": "Breast / chest bondage",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "pain.breast_torture",
+          "name": "Breast torture",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "pain.cock_and_ball_torture_cbt",
+          "name": "Cock & ball torture (CBT)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "pain.gates_of_hell_cock_harness_of_rings",
+          "name": "Gates of Hell (cock harness of rings)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "pain.ball_busting",
+          "name": "Ball busting",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "pain.ball_stretching_weights",
+          "name": "Ball stretching / weights",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "pain.clit_torture_spanking",
+          "name": "Clit torture / spanking",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "pain.labia_clamps_weights",
+          "name": "Labia clamps / weights",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "pain.pussy_cock_whipping",
+          "name": "Pussy / cock whipping",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "pain.crotch_rope_riding_the_horse",
+          "name": "Crotch rope / riding the \"horse\"",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "pain.hair_pulling",
+          "name": "Hair pulling",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "pain.scratching_pain",
+          "name": "Scratching (pain)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "pain.biting_pain",
+          "name": "Biting (pain)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "pain.pinching",
+          "name": "Pinching",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "pain.abrasion",
+          "name": "Abrasion",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "pain.stress_positions",
+          "name": "Stress positions",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "pain.painful_sex",
+          "name": "Painful sex",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "pain.water_torture_dripping_cold_water",
+          "name": "Water torture (dripping, cold water)",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "Not water-boarding or drowning, which are excluded.",
+          "ask": "receiving"
+        }
+      ]
+    },
+    {
+      "id": "edge",
+      "name": "Edge Play",
+      "description": "Higher-risk play that needs advanced skill, education and careful negotiation.",
+      "gate_question": "Edge play covers higher-risk things like breath play, knives, needles and fire. Is any of that something you want to discuss? Many people skip it entirely.",
+      "items": [
+        {
+          "id": "edge.breath_play",
+          "name": "Breath play",
+          "mode": "in_person",
+          "directional": true,
+          "description": "Restricting breathing for arousal.",
+          "caution": "Never do this alone. Solo breath play is a leading cause of accidental death, and the DOM must never direct it remotely.",
+          "ask": "receiving"
+        },
+        {
+          "id": "edge.choking_hand",
+          "name": "Choking (hand)",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "Never do this alone, and it must never be directed remotely.",
+          "ask": "receiving"
+        },
+        {
+          "id": "edge.smothering_face_sitting_breath_control",
+          "name": "Smothering / face-sitting breath control",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "Never do this alone, and it must never be directed remotely.",
+          "ask": "receiving"
+        },
+        {
+          "id": "edge.bagging",
+          "name": "Bagging",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "Extremely dangerous. Never do this alone, and it must never be directed remotely.",
+          "ask": "receiving"
+        },
+        {
+          "id": "edge.water_drowning_play",
+          "name": "Water / drowning play",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "Extremely dangerous. Never do this alone, and it must never be directed remotely.",
+          "ask": "receiving"
+        },
+        {
+          "id": "edge.knife_play_no_blood",
+          "name": "Knife play (no blood)",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "In person, with sterile technique and training only.",
+          "ask": "receiving"
+        },
+        {
+          "id": "edge.needle_play_temporary_piercing",
+          "name": "Needle play (temporary piercing)",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "In person, with sterile technique and training only.",
+          "ask": "receiving"
+        },
+        {
+          "id": "edge.blood_play",
+          "name": "Blood play",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "In person, with sterile technique and training only.",
+          "ask": "receiving"
+        },
+        {
+          "id": "edge.cutting",
+          "name": "Cutting",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "In person, with sterile technique and training only. Self-cutting is never part of this.",
+          "ask": "receiving"
+        },
+        {
+          "id": "edge.fire_play_incl_fire_cupping",
+          "name": "Fire play (incl. fire cupping)",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "Trained practitioners only.",
+          "ask": "receiving"
+        },
+        {
+          "id": "edge.gun_play_unloaded_replica",
+          "name": "Gun play (unloaded / replica)",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "Unloaded or replica only, with proper safety.",
+          "ask": "receiving"
+        },
+        {
+          "id": "edge.electrical_play_heavy_internal",
+          "name": "Electrical play (heavy / internal)",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "Trained practitioners only.",
+          "ask": "receiving"
+        },
+        {
+          "id": "edge.fear_edge_scenes",
+          "name": "Fear / edge scenes",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "edge.sounding_urethral",
+          "name": "Sounding (urethral)",
+          "mode": "self",
+          "directional": true,
+          "caution": "Sterile equipment and plenty of sterile lube.",
+          "ask": "both"
+        },
+        {
+          "id": "edge.edge_play_risk_taking_general",
+          "name": "Edge play (risk-taking, general)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        }
+      ]
+    },
+    {
+      "id": "marks",
+      "name": "Marks & Body Modification",
+      "description": "Temporary and permanent marking.",
+      "gate_question": "How do you feel about being marked, from temporary bruises to symbolic tattoos or piercings?",
+      "items": [
+        {
+          "id": "marks.marks_short_lasting",
+          "name": "Marks (short-lasting)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "marks.marks_long_lasting",
+          "name": "Marks (long-lasting)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "marks.bruising",
+          "name": "Bruising",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "marks.marks_visible_in_street_clothes",
+          "name": "Marks visible in street clothes",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "marks.marks_visible_in_a_swimsuit",
+          "name": "Marks visible in a swimsuit",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "marks.branding",
+          "name": "Branding",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "Permanent; professionals only.",
+          "ask": "receiving"
+        },
+        {
+          "id": "marks.scarification",
+          "name": "Scarification",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "Permanent; professionals only.",
+          "ask": "receiving"
+        },
+        {
+          "id": "marks.burns",
+          "name": "Burns",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "marks.play_piercing_temporary",
+          "name": "Play piercing (temporary)",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "In person, with sterile technique and training only.",
+          "ask": "receiving"
+        },
+        {
+          "id": "marks.permanent_piercing",
+          "name": "Permanent piercing",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "marks.tattoos_ownership_symbolic",
+          "name": "Tattoos (ownership / symbolic)",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "Permanent; this needs considered decision-making, not in-scene consent.",
+          "ask": "receiving"
+        },
+        {
+          "id": "marks.shaving_body_hair",
+          "name": "Shaving (body hair)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "marks.shaving_head_hair",
+          "name": "Shaving (head hair)",
+          "mode": "self",
+          "directional": true,
+          "caution": "Long-term change; negotiate it outside a scene.",
+          "ask": "both"
+        },
+        {
+          "id": "marks.hair_cutting_styling_control",
+          "name": "Hair cutting / styling control",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        }
+      ]
+    },
+    {
+      "id": "medical",
+      "name": "Medical Play",
+      "description": "Clinical scenes and tools.",
+      "gate_question": "Does medical play interest you, such as exams, speculums, enemas or clinical roleplay?",
+      "items": [
+        {
+          "id": "medical.medical_scenes_examinations",
+          "name": "Medical scenes / examinations",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "medical.examination_gloves",
+          "name": "Examination gloves",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "medical.speculums_vaginal",
+          "name": "Speculums (vaginal)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "medical.speculums_anal",
+          "name": "Speculums (anal)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "medical.enemas_cleansing",
+          "name": "Enemas (cleansing)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "medical.enemas_retention_training",
+          "name": "Enemas (retention / training)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "medical.catheterization",
+          "name": "Catheterization",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "Sterile technique and training only.",
+          "ask": "receiving"
+        },
+        {
+          "id": "medical.injections_saline",
+          "name": "Injections (saline)",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "Sterile technique and training only.",
+          "ask": "receiving"
+        },
+        {
+          "id": "medical.dilation",
+          "name": "Dilation",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "medical.medical_experimentation_fantasy",
+          "name": "Medical experimentation fantasy",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        }
+      ]
+    },
+    {
+      "id": "sex_acts",
+      "name": "Sex Acts",
+      "description": "General sexual activity.",
+      "gate_question": "Let's go through sex acts themselves: oral, penetration, positions and styles. Ready?",
+      "items": [
+        {
+          "id": "sex_acts.masturbation",
+          "name": "Masturbation",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "sex_acts.mutual_masturbation",
+          "name": "Mutual masturbation",
+          "mode": "self",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "sex_acts.dirty_talk",
+          "name": "Dirty talk",
+          "mode": "remote",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "sex_acts.hand_jobs_fingering",
+          "name": "Hand jobs / fingering",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.oral_sex_fellatio",
+          "name": "Oral sex (fellatio)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.oral_sex_cunnilingus",
+          "name": "Oral sex (cunnilingus)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.deep_throating",
+          "name": "Deep throating",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.face_fucking",
+          "name": "Face fucking",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.face_sitting",
+          "name": "Face sitting",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.69",
+          "name": "69",
+          "mode": "in_person",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "sex_acts.vaginal_sex",
+          "name": "Vaginal sex",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.penetration_general",
+          "name": "Penetration (general)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.strap_on_pegging",
+          "name": "Strap-on / pegging",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.rough_sex",
+          "name": "Rough sex",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.angry_sex",
+          "name": "Angry sex",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.gentle_slow_sex",
+          "name": "Gentle / slow sex",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.tantric_sex",
+          "name": "Tantric sex",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.breast_titty_fucking",
+          "name": "Breast / titty fucking",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.intercrural_frottage_grinding",
+          "name": "Intercrural / frottage / grinding",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.scissoring",
+          "name": "Scissoring",
+          "mode": "in_person",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "sex_acts.teabagging",
+          "name": "Teabagging",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.swallowing_cum",
+          "name": "Swallowing cum",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.facials",
+          "name": "Facials",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.cum_play",
+          "name": "Cum play",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.bukkake",
+          "name": "Bukkake",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.creampie_coming_inside",
+          "name": "Creampie / coming inside",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.breeding_impregnation_fantasy",
+          "name": "Breeding / impregnation fantasy",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "sex_acts.barebacking_unprotected_sex",
+          "name": "Barebacking / unprotected sex",
+          "mode": "in_person",
+          "directional": true,
+          "description": "Needs a discussion of real testing and birth control.",
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.safer_sex_practices_condoms_barriers",
+          "name": "Safer sex practices (condoms, barriers)",
+          "mode": "in_person",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "sex_acts.stealth_unaware_penetration_pre_consented_fantas",
+          "name": "Stealth / unaware penetration (pre-consented fantasy)",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "Pre-consented fantasy only.",
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.cock_warming",
+          "name": "Cock warming",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.spitroasting",
+          "name": "Spitroasting",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.double_penetration",
+          "name": "Double penetration",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.triple_penetration",
+          "name": "Triple penetration",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.vaginal_fisting",
+          "name": "Vaginal fisting",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.object_insertion",
+          "name": "Object insertion",
+          "mode": "self",
+          "directional": true,
+          "description": "Use body-safe objects only.",
+          "ask": "both"
+        },
+        {
+          "id": "sex_acts.clothed_sex",
+          "name": "Clothed sex",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.sex_against_a_wall_special_positions",
+          "name": "Sex against a wall / special positions",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.shower_bath_sex",
+          "name": "Shower / bath sex",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.car_sex",
+          "name": "Car sex",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.outdoor_sex",
+          "name": "Outdoor sex",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.mirror_sex",
+          "name": "Mirror sex",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.sex_swing_free_hanging",
+          "name": "Sex swing / free-hanging",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "sex_acts.stripping_disrobing",
+          "name": "Stripping / disrobing",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        }
+      ]
+    },
+    {
+      "id": "anal",
+      "name": "Anal Play",
+      "description": "Anal stimulation and penetration.",
+      "gate_question": "Is anal play something you enjoy or are curious about?",
+      "items": [
+        {
+          "id": "anal.anal_teasing",
+          "name": "Anal teasing",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "anal.anal_fingering",
+          "name": "Anal fingering",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "anal.anal_plugs_small",
+          "name": "Anal plugs (small)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "anal.anal_plugs_large",
+          "name": "Anal plugs (large)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "anal.plug_worn_for_long_periods",
+          "name": "Plug worn for long periods",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "anal.anal_plug_in_public_under_clothes",
+          "name": "Anal plug in public under clothes",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "anal.anal_sex",
+          "name": "Anal sex",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "anal.anal_toys_dildos",
+          "name": "Anal toys / dildos",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "anal.anal_vibrators",
+          "name": "Anal vibrators",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "anal.anal_hooks",
+          "name": "Anal hooks",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "anal.anal_spreading_gaping",
+          "name": "Anal spreading / gaping",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "anal.anal_fisting",
+          "name": "Anal fisting",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "anal.rimming",
+          "name": "Rimming",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "anal.douching_anal_hygiene_prep",
+          "name": "Douching / anal hygiene prep",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "anal.anal_training_progressive_sizes",
+          "name": "Anal training (progressive sizes)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "anal.prostate_play",
+          "name": "Prostate play",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        }
+      ]
+    },
+    {
+      "id": "toys",
+      "name": "Toys",
+      "description": "Devices and accessories.",
+      "gate_question": "Shall we go through toys: vibrators, dildos, plugs, machines and remote-controlled toys?",
+      "items": [
+        {
+          "id": "toys.dildos",
+          "name": "Dildos",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "toys.vibrators",
+          "name": "Vibrators",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "toys.magic_wand_e_g_hitachi",
+          "name": "Magic wand (e.g., Hitachi)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "toys.remote_app_controlled_vibrators",
+          "name": "Remote / app-controlled vibrators",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "toys.sex_machines_fucking_machine",
+          "name": "Sex machines / fucking machine",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "toys.sybian_ride_on_machines",
+          "name": "Sybian / ride-on machines",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "toys.strap_on_dildo_wearing",
+          "name": "Strap-on dildo (wearing)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "toys.strap_on_dildo_sucking_on",
+          "name": "Strap-on dildo (sucking on)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "toys.double_ended_dildos",
+          "name": "Double-ended dildos",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "toys.cock_rings",
+          "name": "Cock rings",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "toys.penis_pump",
+          "name": "Penis pump",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "toys.strokers_fleshlights",
+          "name": "Strokers / fleshlights",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "toys.ben_wa_kegel_balls",
+          "name": "Ben Wa / kegel balls",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "toys.suction_toys_clit_suction",
+          "name": "Suction toys / clit suction",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "toys.suction_cup_mounted_toys",
+          "name": "Suction-cup mounted toys",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "toys.inflatable_toys",
+          "name": "Inflatable toys",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "toys.love_dolls",
+          "name": "Love dolls",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "toys.mouth_nose_hooks",
+          "name": "Mouth / nose hooks",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        }
+      ]
+    },
+    {
+      "id": "body_worship",
+      "name": "Body Worship & Body Fetishes",
+      "description": "Adoration of the body or its parts.",
+      "gate_question": "Do you have body fetishes or enjoy worship, such as feet, boots, muscles, scent or particular body parts?",
+      "items": [
+        {
+          "id": "body_worship.body_worship_general",
+          "name": "Body worship (general)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "body_worship.foot_worship_foot_play",
+          "name": "Foot worship / foot play",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "body_worship.footjobs",
+          "name": "Footjobs",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "body_worship.boot_worship",
+          "name": "Boot worship",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "body_worship.high_heel_worship",
+          "name": "High heel worship",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "body_worship.ass_worship",
+          "name": "Ass worship",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "body_worship.breast_worship",
+          "name": "Breast worship",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "body_worship.nipple_breast_licking_and_kissing",
+          "name": "Nipple / breast licking & kissing",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "body_worship.tongue_worship_homage_with_tongue",
+          "name": "Tongue worship / homage with tongue",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "body_worship.cock_pussy_worship",
+          "name": "Cock / pussy worship",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "body_worship.muscle_worship",
+          "name": "Muscle worship",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "body_worship.hand_fetish",
+          "name": "Hand fetish",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "body_worship.hair_worship_hair_play",
+          "name": "Hair worship / hair play",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "body_worship.armpit_fetish",
+          "name": "Armpit fetish",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "body_worship.navel_belly_play",
+          "name": "Navel / belly play",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "body_worship.scent_fetish_olfactophilia",
+          "name": "Scent fetish (olfactophilia)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "body_worship.voice_fetish",
+          "name": "Voice fetish",
+          "mode": "remote",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "body_worship.glasses_fetish",
+          "name": "Glasses fetish",
+          "mode": "remote",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "body_worship.tattoo_piercing_scar_appreciation",
+          "name": "Tattoo / piercing / scar appreciation",
+          "mode": "remote",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "body_worship.body_hair_natural_hairy",
+          "name": "Body hair (natural / hairy)",
+          "mode": "remote",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "body_worship.shaved_smooth_body",
+          "name": "Shaved / smooth body",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "body_worship.lactation",
+          "name": "Lactation",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "body_worship.pregnancy_fetish",
+          "name": "Pregnancy fetish",
+          "mode": "remote",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "body_worship.size_difference_size_kink",
+          "name": "Size difference / size kink",
+          "mode": "remote",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "body_worship.fingers_in_mouth_oral_fixation",
+          "name": "Fingers in mouth / oral fixation",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "body_worship.licking_non_sexual",
+          "name": "Licking (non-sexual)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        }
+      ]
+    },
+    {
+      "id": "clothing",
+      "name": "Clothing, Appearance & Materials",
+      "description": "What is worn and what it is made of.",
+      "gate_question": "Do clothing or materials matter to you: lingerie, latex, leather, uniforms, heels?",
+      "items": [
+        {
+          "id": "clothing.lingerie",
+          "name": "Lingerie",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "clothing.stockings_nylons",
+          "name": "Stockings / nylons",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "clothing.high_heels",
+          "name": "High heels",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "clothing.corsets_shapewear",
+          "name": "Corsets / shapewear",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "clothing.leather_clothing",
+          "name": "Leather clothing",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "clothing.latex_rubber",
+          "name": "Latex / rubber",
+          "mode": "self",
+          "directional": true,
+          "caution": "Check for latex allergy.",
+          "ask": "both"
+        },
+        {
+          "id": "clothing.pvc",
+          "name": "PVC",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "clothing.spandex",
+          "name": "Spandex",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "clothing.uniforms",
+          "name": "Uniforms",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "clothing.formal_wear_suits",
+          "name": "Formal wear / suits",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "clothing.gloves_leather_latex_evening",
+          "name": "Gloves (leather, latex, evening)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "clothing.slutty_provocative_clothing_private",
+          "name": "Slutty / provocative clothing (private)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "clothing.slutty_provocative_clothing_public",
+          "name": "Slutty / provocative clothing (public)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "clothing.dressing_up_to_please_the_dom",
+          "name": "Dressing up to please the DOM",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "clothing.panties_underwear_fetish",
+          "name": "Panties / underwear fetish",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "clothing.makeup",
+          "name": "Makeup",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "clothing.masks_muzzles",
+          "name": "Masks / muzzles",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "clothing.harnesses_leather_elastic",
+          "name": "Harnesses (leather / elastic)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "clothing.fur_faux",
+          "name": "Fur (faux)",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "clothing.sneakers_athletic_wear",
+          "name": "Sneakers / athletic wear",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "clothing.jewellery",
+          "name": "Jewellery",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "clothing.leather_culture_community",
+          "name": "Leather culture / community",
+          "mode": "remote",
+          "directional": false,
+          "ask": "once"
+        }
+      ]
+    },
+    {
+      "id": "gender_play",
+      "name": "Gender Play & Feminization",
+      "description": "Playing with gender roles and presentation.",
+      "gate_question": "Is gender play something you're drawn to, such as cross-dressing, feminization or sissification?",
+      "items": [
+        {
+          "id": "gender_play.cross_dressing",
+          "name": "Cross-dressing",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "gender_play.forced_required_feminization",
+          "name": "Forced / required feminization",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "gender_play.sissification",
+          "name": "Sissification",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "gender_play.bimbofication",
+          "name": "Bimbofication",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "gender_play.verbal_feminization_masculinization",
+          "name": "Verbal feminization / masculinization",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "gender_play.drag_play",
+          "name": "Drag play",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "gender_play.gender_swap_fantasy",
+          "name": "Gender swap fantasy",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        }
+      ]
+    },
+    {
+      "id": "fluids",
+      "name": "Fluids & Messy Play",
+      "description": "Bodily fluids and messy substances.",
+      "gate_question": "Are you into fluids or messy play, like watersports, spit, cum play or wet & messy? It's fine to say no.",
+      "items": [
+        {
+          "id": "fluids.watersports_golden_showers",
+          "name": "Watersports / golden showers",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "fluids.swallowing_urine",
+          "name": "Swallowing urine",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "fluids.chamber_pot_use",
+          "name": "Chamber-pot use",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "fluids.serving_as_toilet",
+          "name": "Serving as toilet",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "Serious health risk where scat is involved.",
+          "ask": "receiving"
+        },
+        {
+          "id": "fluids.flatulence",
+          "name": "Flatulence",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "fluids.bladder_desperation_omorashi",
+          "name": "Bladder desperation / omorashi",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "fluids.spit_as_lube_play",
+          "name": "Spit (as lube / play)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "fluids.drool_drooling",
+          "name": "Drool / drooling",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "fluids.sweat",
+          "name": "Sweat",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "fluids.squirting_female_ejaculation",
+          "name": "Squirting / female ejaculation",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "fluids.cum_swapping_snowballing",
+          "name": "Cum swapping (snowballing)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "fluids.felching",
+          "name": "Felching",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "fluids.menstrual_play",
+          "name": "Menstrual play",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "fluids.tears",
+          "name": "Tears",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "fluids.wet_and_messy_wam_sploshing",
+          "name": "Wet & messy (WAM) / sploshing",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "fluids.food_play",
+          "name": "Food play",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "fluids.feeding_stuffing",
+          "name": "Feeding / stuffing",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "fluids.scat",
+          "name": "Scat",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "Serious health risk.",
+          "ask": "receiving"
+        },
+        {
+          "id": "fluids.vomit_emetophilia",
+          "name": "Vomit / emetophilia",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "Health risk.",
+          "ask": "receiving"
+        }
+      ]
+    },
+    {
+      "id": "exhibition",
+      "name": "Exhibitionism, Voyeurism & Media",
+      "description": "Being seen, watching, and recording.",
+      "gate_question": "Do being watched, watching, or photos and video appeal to you?",
+      "items": [
+        {
+          "id": "exhibition.exhibitionism_with_friends",
+          "name": "Exhibitionism (with friends)",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "Never involve people who have not consented.",
+          "ask": "receiving"
+        },
+        {
+          "id": "exhibition.exhibitionism_with_strangers_consenting",
+          "name": "Exhibitionism (with strangers, consenting)",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "Never involve people who have not consented.",
+          "ask": "receiving"
+        },
+        {
+          "id": "exhibition.dogging_sex_in_a_public_place_watched",
+          "name": "Dogging (sex in a public place, watched)",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "Legal risk; never involve people who have not consented.",
+          "ask": "receiving"
+        },
+        {
+          "id": "exhibition.public_play_public_sex",
+          "name": "Public play / public sex",
+          "mode": "in_person",
+          "directional": true,
+          "caution": "Never involve people who have not consented; know the local laws.",
+          "ask": "receiving"
+        },
+        {
+          "id": "exhibition.almost_getting_caught_risk",
+          "name": "Almost getting caught (risk)",
+          "mode": "self",
+          "directional": true,
+          "caution": "Never involve people who have not consented.",
+          "ask": "both"
+        },
+        {
+          "id": "exhibition.flashing_public_exposure",
+          "name": "Flashing / public exposure",
+          "mode": "self",
+          "directional": true,
+          "caution": "Legal risk; never involve people who have not consented.",
+          "ask": "both"
+        },
+        {
+          "id": "exhibition.voyeurism_watching_consensual",
+          "name": "Voyeurism (watching, consensual)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "exhibition.watching_porn_together_assigned",
+          "name": "Watching porn (together / assigned)",
+          "mode": "remote",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "exhibition.reading_erotica",
+          "name": "Reading erotica",
+          "mode": "remote",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "exhibition.erotic_photos_taken_of_you",
+          "name": "Erotic photos taken of you",
+          "mode": "self",
+          "directional": true,
+          "caution": "Agree on storage and deletion of any images.",
+          "ask": "both"
+        },
+        {
+          "id": "exhibition.being_filmed_sex_tapes",
+          "name": "Being filmed / sex tapes",
+          "mode": "self",
+          "directional": true,
+          "caution": "Agree on storage and deletion of any images.",
+          "ask": "both"
+        },
+        {
+          "id": "exhibition.modeling_for_erotic_photos",
+          "name": "Modeling for erotic photos",
+          "mode": "self",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "exhibition.cam_shows_performing_for_an_audience",
+          "name": "Cam shows (performing for an audience)",
+          "mode": "self",
+          "directional": true,
+          "caution": "Privacy and identity risks.",
+          "ask": "both"
+        },
+        {
+          "id": "exhibition.group_masturbation",
+          "name": "Group masturbation",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "exhibition.fetish_clubs_play_parties",
+          "name": "Fetish clubs / play parties",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "exhibition.munches_social_kink_meetups",
+          "name": "Munches (social kink meetups)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "exhibition.glory_hole",
+          "name": "Glory hole",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        }
+      ]
+    },
+    {
+      "id": "group",
+      "name": "Third Parties & Group Play",
+      "description": "Involving people beyond the DOM and SUB.",
+      "gate_question": "Are you interested in involving other people: threesomes, sharing, cuckolding or group play?",
+      "items": [
+        {
+          "id": "group.threesome_with_two_men",
+          "name": "Threesome (with two men)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "group.threesome_with_two_women",
+          "name": "Threesome (with two women)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "group.threesome_mixed",
+          "name": "Threesome (mixed)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "group.guest_star_couple_invites_a_third",
+          "name": "\"Guest star\" (couple invites a third)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "group.gangbang",
+          "name": "Gangbang",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "group.orgy_group_sex",
+          "name": "Orgy / group sex",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "group.swinging_swapping",
+          "name": "Swinging / swapping",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "group.same_room_sex_no_swapping",
+          "name": "Same-room sex (no swapping)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "group.cuckolding_cuckqueaning",
+          "name": "Cuckolding / cuckqueaning",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "group.hotwifing_hotwiving",
+          "name": "Hotwifing / hotwiving",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "group.given_away_to_another_dom_temporary",
+          "name": "Given away to another DOM (temporary)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "group.shared_with_others",
+          "name": "Shared with others",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "group.sloppy_seconds",
+          "name": "Sloppy seconds",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "group.harem_serving_with_other_subs",
+          "name": "Harem (serving with other SUBs)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "group.competitions_with_other_subs",
+          "name": "Competitions with other SUBs",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "group.supplying_partners_for_the_dom",
+          "name": "Supplying partners for the DOM",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "group.phone_sex_with_the_doms_friends",
+          "name": "Phone sex with the DOM's friends",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "group.non_monogamy_open_relationship",
+          "name": "Non-monogamy / open relationship",
+          "mode": "remote",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "group.polyamory",
+          "name": "Polyamory",
+          "mode": "remote",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "group.friends_with_benefits",
+          "name": "Friends with benefits",
+          "mode": "remote",
+          "directional": false,
+          "ask": "once"
+        },
+        {
+          "id": "group.including_others_in_a_scene",
+          "name": "Including others in a scene",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "group.watching_the_dom_with_others",
+          "name": "Watching the DOM with others",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        },
+        {
+          "id": "group.forced_required_bi_with_others",
+          "name": "Forced / required bi (with others)",
+          "mode": "in_person",
+          "directional": true,
+          "ask": "receiving"
+        }
+      ]
+    },
+    {
+      "id": "fantasy_surreal",
+      "name": "Fantasy & Surreal",
+      "description": "Fiction-only kinks for text and roleplay scenes.",
+      "gate_question": "Do fantasy or surreal kinks appeal to you, like monsters, tentacles, transformation or size play?",
+      "items": [
+        {
+          "id": "fantasy_surreal.monster_creature_play",
+          "name": "Monster / creature play",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "fantasy_surreal.tentacles",
+          "name": "Tentacles",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "fantasy_surreal.furry_anthro",
+          "name": "Furry / anthro",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "fantasy_surreal.aliens_xenophilia",
+          "name": "Aliens / xenophilia",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "fantasy_surreal.transformation_fantasy",
+          "name": "Transformation fantasy",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "fantasy_surreal.futanari",
+          "name": "Futanari",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "fantasy_surreal.size_play_giant_tiny_macro_micro",
+          "name": "Size play (giant / tiny, macro / micro)",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "fantasy_surreal.inflation_belly_bulge",
+          "name": "Inflation / belly bulge",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "fantasy_surreal.oviposition",
+          "name": "Oviposition",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "fantasy_surreal.vampire_play",
+          "name": "Vampire play",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "fantasy_surreal.knotting_omegaverse_a_b_o",
+          "name": "Knotting / omegaverse (A/B/O)",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "fantasy_surreal.robot_ai_doll_transformation",
+          "name": "Robot / AI / doll transformation",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "fantasy_surreal.body_swap",
+          "name": "Body swap",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "fantasy_surreal.male_pregnancy_mpreg_fantasy",
+          "name": "Male pregnancy (mpreg) fantasy",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "fantasy_surreal.stuck_in_a_wall_fantasy_kabeshiri",
+          "name": "Stuck-in-a-wall fantasy (kabeshiri)",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        },
+        {
+          "id": "fantasy_surreal.magic_mind_altering_spells",
+          "name": "Magic / mind-altering spells",
+          "mode": "remote",
+          "directional": true,
+          "ask": "both"
+        }
+      ]
+    }
+  ]
+}

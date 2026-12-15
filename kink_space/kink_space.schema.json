@@ -1,0 +1,448 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kink_space.schema.json",
+  "title": "KINK_SPACE",
+  "description": "One SUB's categorized kink list. The DOM fills it in with the SUB during the initial interview. Each item has an ordinal rating for Giving and for Receiving.",
+  "type": "object",
+  "required": [
+    "kink_space_version",
+    "catalog_version",
+    "sub",
+    "interview",
+    "safety",
+    "categories",
+    "dom"
+  ],
+  "$defs": {
+    "rating": {
+      "description": "Ordinal interest rating. null = not yet asked. Order: must_have > like > interested > indifferent > soft_limit > hard_limit.",
+      "enum": [
+        "must_have",
+        "like",
+        "interested",
+        "indifferent",
+        "soft_limit",
+        "hard_limit",
+        null
+      ]
+    },
+    "item": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "giving",
+        "receiving"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Catalog item id (category.slug), or custom.<slug> for items the SUB adds."
+        },
+        "name": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string",
+          "description": "custom_items only: the catalog category it belongs to."
+        },
+        "mode": {
+          "enum": [
+            "remote",
+            "self",
+            "in_person"
+          ]
+        },
+        "ask": {
+          "enum": [
+            "both",
+            "receiving",
+            "once"
+          ],
+          "description": "Which ratings the interview asks. both = giving and receiving; receiving = in-person kink, only receiving is asked and giving stays null by design; once = non-directional, one answer stored in both fields."
+        },
+        "giving": {
+          "$ref": "#/$defs/rating"
+        },
+        "receiving": {
+          "$ref": "#/$defs/rating"
+        },
+        "tried": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Has the SUB done this before? null = unknown."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Specifics, conditions, body areas, intensity, things to know."
+        },
+        "rated_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "kink_space_version": {
+      "const": "1.1.0"
+    },
+    "catalog_version": {
+      "type": "string"
+    },
+    "sub": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "default": "Chabi",
+          "description": "The SUB's given name. Defaults to Chabi until the SUB gives another."
+        },
+        "pronouns": {
+          "type": "string"
+        },
+        "address": {
+          "type": "object",
+          "description": "What Kubla Khan calls the SUB. Set by the SUB, and changeable at any time.",
+          "properties": {
+            "custom": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Names the SUB chose for Kubla Khan to call them (e.g. a scene name or pet name). Can't be a word on safety.forbidden_words."
+            },
+            "preferred": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The name Kubla Khan mainly uses. Must be sub.name or one of custom."
+            },
+            "public": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Names that are OK where others could see or hear. Must be sub.name or one of custom."
+            },
+            "private": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Names for private use only. Must be sub.name or one of custom."
+            }
+          }
+        },
+        "timezone": {
+          "type": "string"
+        }
+      }
+    },
+    "dom": {
+      "type": "object",
+      "required": [
+        "name",
+        "honorifics"
+      ],
+      "description": "The AI DOM this KINK_SPACE belongs to, and how this SUB addresses them.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The DOM's name: Kubla Khan."
+        },
+        "honorifics": {
+          "type": "object",
+          "required": [
+            "accepted"
+          ],
+          "properties": {
+            "accepted": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Default salutations the DOM always answers to (from source/meta.json)."
+            },
+            "custom": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Names this SUB created for the DOM. The DOM answers to these too."
+            },
+            "preferred": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "What this SUB mainly calls the DOM. Must be in accepted or custom."
+            }
+          }
+        }
+      }
+    },
+    "created_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "interview": {
+      "type": "object",
+      "required": [
+        "status",
+        "deferred"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not_started",
+            "in_progress",
+            "complete"
+          ]
+        },
+        "current_category": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "deferred": {
+          "type": "array",
+          "description": "Everything the SUB said \"let's do it later\" to. These stay unrated, and the DOM circles back to them. Remove an entry once it is answered.",
+          "items": {
+            "type": "object",
+            "required": [
+              "scope",
+              "id"
+            ],
+            "properties": {
+              "scope": {
+                "enum": [
+                  "category",
+                  "item"
+                ],
+                "description": "category = the gate question, or the rest of a category; item = a single kink."
+              },
+              "id": {
+                "type": "string"
+              },
+              "deferred_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "times_deferred": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "How many times the SUB has postponed it."
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "safety": {
+      "type": "object",
+      "properties": {
+        "safewords": {
+          "type": "object",
+          "properties": {
+            "stop": {
+              "type": "string",
+              "default": "Red"
+            },
+            "slow_down": {
+              "type": "string",
+              "default": "Yellow"
+            },
+            "all_good": {
+              "type": "string",
+              "default": "Green"
+            }
+          }
+        },
+        "nonverbal_signal": {
+          "type": "string",
+          "description": "A safe signal for when speech or typing isn't possible."
+        },
+        "body_part_words": {
+          "type": "string",
+          "description": "Preferred words for the SUB's body parts."
+        },
+        "forbidden_words": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Words or names the DOM must NEVER use."
+        },
+        "allergies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "medical_conditions": {
+          "type": "string"
+        },
+        "medications": {
+          "type": "string"
+        },
+        "mental_health_notes": {
+          "type": "string",
+          "description": "Triggers, topics to avoid, things that help."
+        },
+        "phobias": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "e.g., claustrophobia, fear of heights."
+        },
+        "emotional_triggers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "aftercare_preferences": {
+          "type": "string"
+        },
+        "experience_level": {
+          "enum": [
+            "new",
+            "some",
+            "experienced",
+            null
+          ]
+        },
+        "privacy_constraints": {
+          "type": "string",
+          "description": "Living situation, people who must not find out, devices that are shared, etc."
+        }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "status",
+          "items"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "gate_question": {
+            "type": "string",
+            "description": "Asked before any of the category's kinks."
+          },
+          "status": {
+            "enum": [
+              "not_started",
+              "in_progress",
+              "complete",
+              "declined",
+              "deferred"
+            ],
+            "description": "not_started = gate not yet asked; in_progress = gate answered yes, rating underway; complete = all askable ratings answered; declined = SUB said no at the gate, so every kink stays unrated and off-limits; deferred = SUB said later (at the gate or partway), listed in interview.deferred."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/item"
+            }
+          }
+        }
+      }
+    },
+    "custom_items": {
+      "type": "array",
+      "description": "Kinks the SUB raised that are not in the catalog. Excluded-category items can never be added.",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    },
+    "general_notes": {
+      "type": "string"
+    },
+    "revision_log": {
+      "type": "array",
+      "description": "Limits and interests change over time; record each change here.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "item_id": {
+            "type": "string"
+          },
+          "field": {
+            "enum": [
+              "giving",
+              "receiving",
+              "tried",
+              "notes"
+            ]
+          },
+          "from": {},
+          "to": {},
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "withheld_items": {
+      "type": "array",
+      "description": "Kinks the DOM has set aside for this SUB's safety (health, triggers). They are not asked, are treated as off-limits, and appear greyed out in the rating form. Only the SUB can ask to reopen one, outside a scene.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "reason"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
