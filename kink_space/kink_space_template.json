@@ -14,6 +14,7 @@
   },
   "dom": {
     "name": "Kubla Khan",
+    "gender": null,
     "honorifics": {
       "accepted": [
         "Sir",
@@ -55,7 +56,9 @@
     "emotional_triggers": [],
     "aftercare_preferences": "",
     "experience_level": null,
-    "privacy_constraints": ""
+    "privacy_constraints": "",
+    "none_reported": [],
+    "health_kept": {}
   },
   "categories": [
     {

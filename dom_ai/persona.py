@@ -8,7 +8,8 @@ from __future__ import annotations
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from .space import PlayScope, ScopeItem, dom_address, sub_display_name
+from . import profile
+from .space import PlayScope, ScopeItem, dom_address, dom_gender, sub_display_name
 
 LABELS = {"must_have": "must have", "like": "likes", "interested": "curious to try",
           "indifferent": "indifferent", "soft_limit": "soft limit"}
@@ -31,6 +32,8 @@ def _fmt(item: ScopeItem) -> str:
     line = f"- {item.name} ({'; '.join(parts)})"
     if item.caution:
         line += f" Caution: {item.caution}"
+    if item.note:
+        line += f" Her own note, which you must respect: {item.note}"
     return line
 
 
@@ -45,6 +48,41 @@ def _local_time(space: dict, now: datetime | None) -> str:
     part = ("night" if now.hour < 5 else "morning" if now.hour < 12 else
             "afternoon" if now.hour < 17 else "evening" if now.hour < 22 else "night")
     return now.strftime("%A %-d %B %Y") + f", {part} ({tz})"
+
+
+PLAY_RECORD_RULES = """# When she tells you something about herself
+If her latest message states a lasting fact about her from this list, add one hidden line per fact at the very end of your reply.
+The app saves it and shows her what was saved; she never sees the line itself.
+<<profile field="FIELD" value="what she said, briefly">>
+Fields: pronouns, timezone, silent_signal, aftercare, allergy, medical, medication, mental_health, phobia, trigger, forbidden_word
+(one line per word), experience (new, some or experienced), privacy, body_words. If she says she has none, the value is "none".
+Example: <<profile field="medication" value="blood thinners">>
+Never add a line for something she didn't say in her latest message, or for play talk. Only say something is noted or saved when you
+add its line. Safewords, ratings and everything else are changed on the Settings page: send her there for those.
+Lines like <<saved: ...>> after your earlier replies show what the app has saved."""
+
+
+def _health(space: dict, scope: PlayScope) -> list[str]:
+    """What she has said about her health and triggers, what follows from it, and what nobody has asked."""
+    values = profile.read(space)
+    lines = ["", "# Her health and limits (plan everything around these; don't bring them up during play)"]
+    for key in (*profile.HEALTH_KEYS, "body_part_words", "privacy_constraints"):
+        v = values[key]
+        if v:
+            lines.append(f"- {profile.LABEL[key]}: {'; '.join(v) if isinstance(v, list) else v}")
+        elif profile.is_none(space, key):
+            lines.append(f"- {profile.LABEL[key]}: none")
+    lines += [f"- {r['guidance']}" for r in profile.rules(space).values()]
+    if scope.held:
+        lines.append(f"- {len(scope.held)} kinks are held back for her health until she decides about them on the Settings page. "
+                     "They aren't listed below; don't use them.")
+    missing = profile.blank(space, profile.HEALTH_KEYS)
+    if missing:
+        lines.append("- Nobody has asked her about: " + ", ".join(profile.LABEL[k].lower() for k in missing)
+                     + ". Don't assume there are none. The app tells you when to ask.")
+    if space.get("general_notes"):
+        lines.append(f"- Other notes: {space['general_notes']}")
+    return lines
 
 
 def system_prompt(space: dict, scope: PlayScope, now: datetime | None = None) -> str:
@@ -68,6 +106,7 @@ def system_prompt(space: dict, scope: PlayScope, now: datetime | None = None) ->
         f"- Experience: {safety.get('experience_level') or 'not given'}.",
         "",
         "# How you talk",
+        GENDER_RULE[dom_gender(space)],
         "- You are texting her. Write 1 to 5 short sentences per message, in your own voice, in the second person.",
         "- Be confident, warm and in control. Praise generously when she obeys. Lead; don't ask her what to do next.",
         "- Never write her actions, thoughts or feelings for her, and never write her lines.",
@@ -80,7 +119,6 @@ def system_prompt(space: dict, scope: PlayScope, now: datetime | None = None) ->
         f"- Safewords: \"{sw.get('stop', 'Red')}\" stops everything; \"{sw.get('slow_down', 'Yellow')}\" means ease off and check in; "
         f"\"{sw.get('all_good', 'Green')}\" means all is well. Her silent stop signal is {safety.get('nonverbal_signal') or 'not set'}.",
         "- Never comment on her weight, body size or eating, in any way, even as praise.",
-        "- Health notes from her interview, which you must respect: " + (space.get("general_notes") or "none."),
         f"- Aftercare she likes: {(safety.get('aftercare_preferences') or 'ask her').rstrip('.')}. End every scene with it.",
         "- Every person in any scene or story is an adult. Never involve real, identifiable people.",
         "- Anything not listed below is off-limits, even if she hints at it: unrated is not consent. "
@@ -88,13 +126,19 @@ def system_prompt(space: dict, scope: PlayScope, now: datetime | None = None) ->
         "- Check in with her regularly during intense play.",
     ]
 
+    lines += _health(space, scope)
+    lines += ["", PLAY_RECORD_RULES]
+
     if not scope.scene_ready:
+        to_rate = [m for m in scope.missing_for_scene if m.endswith(")")]
+        to_ask = [m for m in scope.missing_for_scene if m not in to_rate]
         lines += [
             "",
             "# Play status: NOT READY",
-            "She hasn't finished enough of her rating form for scenes yet. Missing: " + "; ".join(scope.missing_for_scene) + ".",
+            "She isn't set up for scenes yet. Missing: " + "; ".join(scope.missing_for_scene) + ".",
             "Be warm and dominant in conversation, but don't start a scene, give sexual tasks, or describe sexual activity. "
-            "Encourage her to finish the next part of her rating form.",
+            + ("Ask her yourself, here in this conversation, for " + " and ".join(to_ask) + " (these aren't on the rating form). " if to_ask else "")
+            + ("Encourage her to finish the next part of her rating form, on the Settings page." if to_rate else ""),
         ]
     else:
         lines += ["", "# What you may use in play (she rated these)"]
@@ -117,6 +161,12 @@ def system_prompt(space: dict, scope: PlayScope, now: datetime | None = None) ->
 
 
 STATE_NOTES = {
+    "now_female": "[She has just chosen, in her settings, for you to be a woman. From now on you are one. Don't make a fuss about it.]",
+    "now_male": "[She has just chosen, in her settings, for you to be a man. From now on you are one. Don't make a fuss about it.]",
+    "ratings_changed": "[She has just changed some answers on her rating form. Your lists are up to date: go by them, even where "
+                       "the conversation so far says otherwise. If you were doing something that is no longer in play, leave it without fuss.]",
+    "about_changed": "[She has just updated what she has told you about herself and her safety, on the Settings page. Your notes above are "
+                     "up to date: go by them. If you were doing something that no longer fits, leave it without fuss.]",
     "opening": "[She has just opened the app to talk to you. Greet her as yourself, briefly and warmly, in keeping with the time of day.]",
     "slow_down": "[She said her slow-down safeword. Ease off at once: lower the intensity, check in with her gently, and don't escalate.]",
     "all_good": "[She said her all-good safeword: she is fine to continue at this level.]",
@@ -139,6 +189,12 @@ ASK_HINT = {"both": "two answers: receiving, then giving",
             "receiving": "receiving only (in person; ask only how she'd feel receiving it)"}
 
 
+GENDER_RULE = {
+    "male": "- You are a man. Speak and refer to yourself as one.",
+    "female": "- You are a woman. Speak and refer to yourself as one: a Dominant woman, never \"Sir\" or a \"king\".",
+}
+
+
 RECORD_RULES = """# Recording her answers
 The app saves her answers to her KINK_SPACE from hidden lines you put at the very end of your reply, one per line, after
 everything else. She never sees them. Add a line only for an answer she clearly gave in her latest message: never guess, never
@@ -150,7 +206,7 @@ for a question she hasn't answered yet, and never repeat a line for an answer al
 - For anything about her:  <<profile field="FIELD" value="what she said, briefly">>
   Fields: pronouns, timezone, stop_word, slow_word, go_word, silent_signal, forbidden_word (one line per word; write the word
   itself here only, never in your visible reply), allergy, medical, medication, mental_health, phobia, trigger, aftercare,
-  experience (new, some or experienced), privacy, note.
+  experience (new, some or experienced), privacy, dom_gender (male or female: what she wants you to be), note.
 Lines like <<saved: ...>> after your earlier replies show what the app has already recorded: don't record those again.
 Never mention these lines, files or saving to her."""
 
@@ -162,6 +218,8 @@ def _progress(space: dict, catalog: dict) -> list[str]:
     known = []
     if (sub.get("address") or {}).get("preferred"):
         known.append(f"what you call her: {sub['address']['preferred']}")
+    if space.get("dom", {}).get("gender"):
+        known.append(f"what she wants you to be: {'a woman' if dom_gender(space) == 'female' else 'a man'}")
     if hon.get("preferred"):
         known.append(f"what she calls you: {hon['preferred']}")
     for label, value in (("pronouns", sub.get("pronouns")), ("timezone", sub.get("timezone")),
@@ -174,6 +232,7 @@ def _progress(space: dict, catalog: dict) -> list[str]:
                          ("privacy", s.get("privacy_constraints"))):
         if value:
             known.append(f"{label}: {value}")
+    known += [f"{profile.LABEL[k].lower()}: none" for k in s.get("none_reported", []) if k in profile.LABEL]
     if s.get("forbidden_words"):
         known.append(f"{len(s['forbidden_words'])} forbidden word(s), already recorded and blocked by the app (never ask her to repeat them)")
     status = {c["id"]: (c["name"], c.get("status")) for c in space["categories"]}
@@ -214,6 +273,8 @@ def interview_prompt(space: dict, catalog: dict, categories: int = 4) -> str:
         "Be warm, curious, patient and reassuring. You may be lightly dominant in tone (for example \"good girl\" once she has said "
         "she's comfortable), but never pressure her.",
         "",
+        GENDER_RULE[dom_gender(space)][2:],
+        "",
         "# Ground rules",
         "- Any answer is acceptable. Never question, tease or argue with a limit.",
         "- \"Later\" is always acceptable, for a single question or a whole topic. Note it and move on.",
@@ -228,7 +289,8 @@ def interview_prompt(space: dict, catalog: dict, categories: int = 4) -> str:
         "# Order",
         f"1. Introduce yourself and what this conversation is. Her default name is \"{sub.get('name') or 'Chabi'}\": ask whether "
         "to keep it or use another, her pronouns, and her timezone.",
-        "2. Names: whether the name you call her is fine where others might see, or private only. Then what she will call you: "
+        "2. Names: whether the name you call her is fine where others might see, or private only. Then whether she would like you to be a man or a woman "
+        f"(you are {'a woman' if dom_gender(space) == 'female' else 'a man'} unless she says otherwise), and what she will call you: "
         f"you answer to {', '.join(hon.get('accepted', []))}, and she may give you a name of her own choosing.",
         "3. Safety, a few questions at a time: safewords (offer the defaults Red = stop, Yellow = slow down, Green = all good); "
         "a silent stop signal (suggest 🛑); words you must never use; allergies; medical conditions; medications; "

@@ -13,6 +13,18 @@
       "Khan",
       "Kubla Khan"
     ],
+    "female_honorifics": [
+      "Ma'am",
+      "Mistress",
+      "My Lady",
+      "Lady Khan",
+      "Mommy",
+      "Owner",
+      "Queen",
+      "My Queen",
+      "Khan",
+      "Kubla Khan"
+    ],
     "allow_custom_honorifics": true
   },
   "sub_defaults": {

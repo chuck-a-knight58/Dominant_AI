@@ -12,9 +12,11 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from . import profile
+
 KINK_SPACE_DIR = Path(__file__).resolve().parent.parent / "kink_space"
 CATALOG_PATH = KINK_SPACE_DIR / "kink_catalog.json"
-NEVER_REMOTE_MARKER = "never be directed remotely"
+NEVER_REMOTE = re.compile(r"never (be directed|direct it) remotely", re.IGNORECASE)
 PLAYABLE_MODES = ("remote", "self")
 OPEN_STATUSES = ("complete", "in_progress")
 
@@ -37,6 +39,7 @@ class ScopeItem:
     receiving: str | None  # rating key
     giving: str | None
     caution: str = ""
+    note: str = ""         # what she wrote about it on the rating form
 
 
 @dataclass
@@ -48,6 +51,7 @@ class PlayScope:
     supporting: list[ScopeItem] = field(default_factory=list)  # Indifferent: supporting element only
     ask_first: list[ScopeItem] = field(default_factory=list)   # Soft limits
     blocked: list[ScopeItem] = field(default_factory=list)     # withheld, hard limits, never-remote
+    held: list[ScopeItem] = field(default_factory=list)        # flagged for her health; waiting for her decision
     next_topic: str | None = None
     deferred_topics: list[str] = field(default_factory=list)
 
@@ -74,13 +78,32 @@ def sub_display_name(space: dict) -> str:
 
 
 def dom_display_name(space: dict) -> str:
-    """What the SUB calls the DOM, for labels: her chosen name, else his own."""
+    """What the SUB calls the DOM, for labels: her chosen name, else the DOM's own."""
     return space.get("dom", {}).get("honorifics", {}).get("preferred") or space.get("dom", {}).get("name") or "Kubla Khan"
+
+
+def dom_gender(space: dict) -> str:
+    """"male" or "female", as the SUB chose. Male until she says otherwise."""
+    return "female" if space.get("dom", {}).get("gender") == "female" else "male"
+
+
+def set_dom_gender(space: dict, catalog: dict, gender: str) -> None:
+    """Record her choice and swap the salutations the DOM answers to. Names she made up are kept;
+    a standard title that belongs to the other list ("Sir" for a woman) is cleared."""
+    if gender not in ("male", "female"):
+        raise ValueError("gender must be male or female")
+    dom = space.setdefault("dom", {})
+    hon = dom.setdefault("honorifics", {})
+    dom["gender"] = gender
+    hon["accepted"] = list(catalog["dom"]["female_honorifics" if gender == "female" else "honorifics"])
+    usable = {n.lower() for n in hon["accepted"] + hon.get("custom", [])}
+    if hon.get("preferred") and hon["preferred"].lower() not in usable:
+        hon["preferred"] = None
 
 
 def dom_address(space: dict) -> str:
     hon = space.get("dom", {}).get("honorifics", {})
-    return hon.get("preferred") or "Sir"
+    return hon.get("preferred") or ("Ma'am" if dom_gender(space) == "female" else "Sir")
 
 
 def play_scope(space: dict, catalog: dict | None = None) -> PlayScope:
@@ -88,6 +111,8 @@ def play_scope(space: dict, catalog: dict | None = None) -> PlayScope:
     values = rating_values(catalog)
     cat_items = catalog_items(catalog)
     withheld = {w["id"] for w in space.get("withheld_items", [])}
+    later = {d["id"] for d in space.get("interview", {}).get("deferred", []) if d.get("scope") == "item"}
+    waiting = profile.undecided(space)
     ready, missing = build.scene_readiness(catalog, space)
     phase, next_cid = build.next_category(catalog, space)
     names = {c["id"]: c["name"] for c in space["categories"]}
@@ -101,15 +126,18 @@ def play_scope(space: dict, catalog: dict | None = None) -> PlayScope:
             meta = cat_items.get(item["id"], {})
             caution = meta.get("caution", "") or ""
             si = ScopeItem(item["id"], item["name"], item.get("mode", meta.get("mode", "")),
-                           item.get("receiving"), item.get("giving"), caution)
+                           item.get("receiving"), item.get("giving"), caution,
+                           " ".join((item.get("notes") or "").split()))
             rated = [r for r in (si.receiving, si.giving) if r]
             if (item["id"] in withheld or "hard_limit" in rated
-                    or NEVER_REMOTE_MARKER in caution.lower()):
+                    or NEVER_REMOTE.search(caution)):
                 scope.blocked.append(si)
                 continue
-            if cat.get("status") not in OPEN_STATUSES or si.mode not in PLAYABLE_MODES or not rated:
-                continue  # unrated, deferred, declined or in-person: simply not in play
-            if "soft_limit" in rated:
+            if cat.get("status") not in OPEN_STATUSES or si.mode not in PLAYABLE_MODES or not rated or item["id"] in later:
+                continue  # unrated, deferred (even if rated before), declined or in-person: simply not in play
+            if item["id"] in waiting:
+                scope.held.append(si)
+            elif "soft_limit" in rated:
                 scope.ask_first.append(si)
             elif max(values[r] for r in rated) >= values["interested"]:
                 scope.core.append(si)

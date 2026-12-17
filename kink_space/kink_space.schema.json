@@ -161,6 +161,14 @@
           "type": "string",
           "description": "The DOM's name: Kubla Khan."
         },
+        "gender": {
+          "enum": [
+            "male",
+            "female",
+            null
+          ],
+          "description": "Whether this SUB wants a male or female DOM. Null: not asked yet, treated as male."
+        },
         "honorifics": {
           "type": "object",
           "required": [
@@ -338,6 +346,15 @@
             "experienced",
             null
           ]
+        },
+        "none_reported": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Questions the SUB answered with none (e.g. allergies). A blank field not listed here hasn't been asked."
+        },
+        "health_kept": {
+          "type": "object",
+          "description": "Kinks flagged for the SUB's health that the SUB chose to keep in play: item id -> the rules (dom_ai/config/health_risks.json) considered."
         },
         "privacy_constraints": {
           "type": "string",

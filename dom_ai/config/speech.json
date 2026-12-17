@@ -1,0 +1,25 @@
+{
+  "active": "kokoro",
+  "profiles": {
+    "kokoro": {
+      "backend": "kokoro",
+      "fallback": "mac",
+      "model_dir": "~/Models/kokoro",
+      "base_speed": 0.9,
+      "voice": "am_onyx",
+      "voice_female": "af_heart",
+      "notes": "Kokoro-82M (Apache-2.0), run locally. Install with ./setup_voice.sh. Until then the Mac voices are used."
+    },
+    "mac": {
+      "backend": "mac_say",
+      "rate": 160,
+      "voice": "Daniel (English (UK))",
+      "voice_female": "Moira",
+      "notes": "Voices built into macOS. Add better ones in System Settings > Accessibility."
+    },
+    "none": {
+      "backend": "none",
+      "notes": "No speech: the voice controls are hidden."
+    }
+  }
+}

@@ -16,9 +16,9 @@ never guessed.
 from __future__ import annotations
 
 import re
-from zoneinfo import available_timezones
 
-from .space import build
+from . import profile, questions
+from .space import build, dom_gender, set_dom_gender
 
 TAG = re.compile(r"[ \t]*<<\s*(topic|rate|profile)\b([^<>]*)>>[ \t]*\n?", re.IGNORECASE)
 FIELD = re.compile(r'\b(\w+)\s*=\s*["“”]([^"“”]{0,400})["“”]')
@@ -122,17 +122,13 @@ LABEL = {"stop_word": "Stop safeword", "slow_word": "Slow-down safeword", "go_wo
          "mental_health": "Mental-health notes", "note": "General note"}
 
 
+# Ordinary conversation records these only. Not safewords: a misheard one would be dangerous, and
+# in a scene they're said, not changed. Not ratings either: those come from the form or the interview.
+PLAY_FIELDS = {"pronouns", "timezone", "silent_signal", "forbidden_word", "allergy", "phobia", "trigger", "medical",
+               "medication", "mental_health", "aftercare", "privacy", "body_words", "experience"}
+NONE_WORDS = {"none", "na", "nothing", "no", "noallergies", "noknownallergies", "nophobias", "notriggers", "nonethatiknowof",
+              "noneknown", "nomedications", "nomedication", "nomedicalconditions", "noconditions", "nomentalhealthnotes"}
 PLACEHOLDERS = {"thatword", "theword", "thisword", "it", "that", "none", "na", "nothing", "no", "forbiddenword", "word"}
-
-
-def _timezone(value: str) -> str:
-    """'Denver' or 'america/denver' -> 'America/Denver'; anything else is kept as she said it."""
-    zones = available_timezones()
-    if value in zones:
-        return value
-    key = _norm(value)
-    hits = [z for z in zones if _norm(z) == key or _norm(z.split("/")[-1]) == key]
-    return sorted(hits)[0] if len(hits) >= 1 and len({h.split("/")[-1] for h in hits}) == 1 else value
 
 
 def _similar(a: str, b: str) -> bool:
@@ -151,8 +147,52 @@ def _experience(value: str) -> str | None:
     return None
 
 
+def grounded(field: str, value: str, text: str, pending: str | None = None) -> bool:
+    """Did her own message say this? Keeps the model's guesses out of her KINK_SPACE in ordinary conversation."""
+    low = text.lower()
+    if field == "silent_signal":
+        return profile.signal(value) in (profile.signal(text), value) and (value.lower() in low or "🛑" in profile.signal(text))
+    if field == "timezone" and profile.timezone(text):
+        return profile.timezone(text) == profile.timezone(value)
+    if _norm(value) in NONE_WORDS:
+        # "No" counts only for the question he just asked, or one her message names.
+        key = PROFILE[field][1]
+        return (key == pending or key in questions.BY_KEY and questions.came_up(key, text)) and re.search(r"\b(no|none|not|nothing|don'?t|never)\b", low) is not None
+    if field == "forbidden_word":
+        return re.search(r"(?<!\w)" + re.escape(value.lower()) + r"(?!\w)", low) is not None
+    if field == "experience":
+        return re.search(r"\b(new|beginner|first time|never|experience[ds]?|years|novice)\b", low) is not None
+    words = lambda t: {w[:4] for w in re.findall(r"[a-z]{3,}", t.lower())}
+    return bool(words(value) & words(text))
+
+
+def from_conversation(records: list[dict], text: str, pending: str | None = None) -> list[dict]:
+    """The records that may be saved outside the interview: facts about her that her message states."""
+    out = []
+    for r in records:
+        field = r.get("field", "").lower().strip()
+        field = ALIASES.get(field, field)
+        if r.get("kind") == "profile" and field in PLAY_FIELDS and r.get("value") and grounded(field, r["value"], text, pending):
+            out.append(r)
+    return out
+
+
 def apply_profile(space: dict, field: str, value: str) -> str | None:
     """Apply one profile answer. Returns a log line, or None if nothing changed."""
+    name = ALIASES.get(field.lower().strip(), field.lower().strip())
+    key = PROFILE[name][1] if name in PROFILE else None
+    if key in profile.NONE_ABLE and _norm(value) in NONE_WORDS:
+        if profile.is_none(space, key) or profile.read(space)[key]:
+            return None   # already known; "none" never erases something she told us before
+        profile.mark_none(space, key, True)
+        return f"{profile.LABEL[key]}: none"
+    line = _apply_profile(space, field, value)
+    if line and key in profile.NONE_ABLE:
+        profile.mark_none(space, key, False)
+    return line
+
+
+def _apply_profile(space: dict, field: str, value: str) -> str | None:
     field = ALIASES.get(field.lower().strip(), field.lower().strip())
     value = value.strip()[:300]
     if field not in PROFILE or not value:
@@ -169,11 +209,13 @@ def apply_profile(space: dict, field: str, value: str) -> str | None:
         target[key] = level
         return f"{label}: {level}"
     if field == "timezone":
-        value = _timezone(value)
+        value = profile.timezone(value) or value
+    if field == "silent_signal":
+        value = profile.signal(value)
     if field == "forbidden_word" and len(value.split()) > 3:
         return None
-    if how == "add" and _norm(value) in PLACEHOLDERS | {"noallergies", "nophobias", "notriggers", "nonethatiknowof"}:
-        return None   # "none" isn't an allergy, trigger or forbidden word
+    if how == "add" and _norm(value) in PLACEHOLDERS | NONE_WORDS:
+        return None   # "that word" isn't a forbidden word
     if how == "add":
         lst = target.setdefault(key, [])
         if value.lower() in (str(v).lower() for v in lst):
@@ -209,6 +251,14 @@ def apply(space: dict, catalog: dict, records: list[dict], prefer: list[str] | N
         kind = rec.get("kind")
         if kind == "profile":
             field = rec.get("field", "").lower().strip()
+            if field in ("dom_gender", "gender_of_dom"):
+                want = {"female": "female", "woman": "female", "male": "male", "man": "male"}.get(_norm(rec.get("value", "")))
+                if not want:
+                    skipped.append(f"DOM's gender '{rec.get('value', '')}'")
+                elif space.get("dom", {}).get("gender") != want:
+                    set_dom_gender(space, catalog, want)
+                    log.append(f"DOM is {dom_gender(space)}")
+                continue
             if ALIASES.get(field, field) not in PROFILE:
                 skipped.append(f"unknown profile field '{field}'")
                 continue

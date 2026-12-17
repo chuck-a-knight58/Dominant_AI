@@ -24,13 +24,13 @@
     },
     "skin_breaking": {
       "reason": "anything that breaks the skin or draws blood, unsafe with her blood thinner",
-      "applies_when": ["blood thinner", "breaks the skin"],
-      "patterns": ["blood", "bleed(s|ing)?", "needles?", "pierc(e|es|ed|ing)", "razors?", "blades?", "knife", "knives",
+      "applies_when": ["blood thinner", "blood-thinner", "anticoagul", "warfarin", "coumadin", "eliquis", "apixaban", "xarelto", "rivaroxaban", "plavix", "clopidogrel", "breaks the skin"],
+      "patterns": ["blood(?![- ](?:pressure|thinner))", "bleed(s|ing)?", "needles?", "pierc(e|es|ed|ing)", "razors?", "blades?", "knife", "knives",
                    "cut yourself", "cutting", "scars?", "scarification", "brand(ed|ing)"]
     },
     "breath": {
       "reason": "breath restriction, unsafe with her blood pressure and never directed remotely",
-      "applies_when": ["blood pressure", "breath restriction"],
+      "applies_when": ["blood pressure", "hypertension", "breath restriction"],
       "patterns": ["breath play", "chok(e|es|ed|ing)", "strangl(e|ed|ing)", "smother(ed|ing)?", "suffocat(e|ed|ing|ion)",
                    "hold your breath", "can'?t breathe", "hand (around|on) your (throat|neck)", "throat squeez(e|ing)"]
     }

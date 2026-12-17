@@ -129,6 +129,8 @@ def check_catalog(cat):
         errors.append("meta.json: startup_text is required")
     if not cat.get("dom", {}).get("honorifics"):
         errors.append("meta.json: dom.honorifics must list at least one salutation")
+    if not cat.get("dom", {}).get("female_honorifics"):
+        errors.append("meta.json: dom.female_honorifics must list at least one salutation")
     planned = [cid for ph in cat.get("interview_plan", {}).get("phases", []) for cid in ph["categories"]]
     for cid in set(planned) - cat_ids:
         errors.append(f"interview_plan references unknown category {cid}")
@@ -288,7 +290,7 @@ def build_template(cat):
         "sub": {"name": cat["sub_defaults"]["name"], "pronouns": "",
                 "address": {"custom": [], "preferred": None, "public": [], "private": []},
                 "timezone": ""},
-        "dom": {"name": cat["dom"]["name"],
+        "dom": {"name": cat["dom"]["name"], "gender": None,
                 "honorifics": {"accepted": list(cat["dom"]["honorifics"]), "custom": [], "preferred": None}},
         "created_at": None,
         "updated_at": None,
@@ -307,6 +309,8 @@ def build_template(cat):
             "aftercare_preferences": "",
             "experience_level": None,
             "privacy_constraints": "",
+            "none_reported": [],
+            "health_kept": {},
         },
         "categories": [
             {
@@ -402,6 +406,8 @@ def validate_space(cat, space):
             errors.append(f"withheld_items: unknown item {w.get('id')}")
         if not w.get("reason"):
             errors.append(f"withheld_items: {w.get('id')} needs a reason")
+    if space.get("dom", {}).get("gender") not in (None, "male", "female"):
+        errors.append("dom.gender must be male, female or null")
     errors += validate_honorifics(cat, space)
     errors += validate_sub_names(space)
     cat_ids = {c["id"] for c in cat["categories"]}
@@ -518,10 +524,8 @@ def now_iso():
     return datetime.datetime.now().astimezone().isoformat(timespec="seconds")
 
 
-def build_form(cat, space, space_path):
-    """Self-contained rating form for one SUB, prefilled from their KINK_SPACE."""
-    hon = space["dom"]["honorifics"]
-    addr = space["sub"]["address"]
+def form_state(space):
+    """What the SUB has answered so far, as the rating form shows it."""
     deferred_items = [d["id"] for d in space["interview"]["deferred"] if d.get("scope") == "item"]
     ratings = {}
     for c in space["categories"]:
@@ -530,7 +534,16 @@ def build_form(cat, space, space_path):
                 ratings[it["id"]] = {k: v for k, v in (("receiving", it.get("receiving")),
                                                          ("giving", it.get("giving") if it.get("ask") == "both" else None),
                                                          ("note", it.get("notes") or None)) if v}
-    data = {
+    return {"cats": {c["id"]: c["status"] for c in space["categories"]},
+            "ratings": ratings, "deferred_items": deferred_items}
+
+
+def form_data(cat, space, space_path):
+    """Everything the rating form needs: the topics and kinks to ask about, and the answers so far.
+    Used by the standalone form (build_form) and by the web app's Settings page."""
+    hon = space["dom"]["honorifics"]
+    addr = space["sub"]["address"]
+    return {
         "space_file": space_path.name,
         "state_stamp": space.get("updated_at") or "",
         "catalog_version": cat["catalog_version"],
@@ -545,10 +558,14 @@ def build_form(cat, space, space_path):
                                             "desc": i.get("description", ""), "caution": i.get("caution", "")}
                                            for i in c["items"]]}
                        for c in cat["categories"]},
-        "state": {"cats": {c["id"]: c["status"] for c in space["categories"]},
-                  "ratings": ratings, "deferred_items": deferred_items},
+        "state": form_state(space),
         "withheld": {w["id"]: w["reason"] for w in space.get("withheld_items", [])},
     }
+
+
+def build_form(cat, space, space_path):
+    """Self-contained rating form for one SUB, prefilled from their KINK_SPACE."""
+    data = form_data(cat, space, space_path)
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     page = FORM_TEMPLATE.read_text()
     assert "/*__DATA__*/null" in page, "data placeholder missing from form_page.html"
@@ -620,7 +637,8 @@ def import_answers(cat, space, answers, source="the rating form"):
         if changed:
             it["rated_at"] = now
             rated += 1
-        if it.get("receiving"):
+        # Answering it, or undoing Later, ends the deferral. Editing only its note doesn't.
+        if a.get("receiving") or a.get("later") is False:
             drop_deferral("item", iid)
     log.append(f"{rated} kinks rated or changed")
 

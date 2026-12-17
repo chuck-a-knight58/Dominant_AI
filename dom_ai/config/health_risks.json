@@ -1,0 +1,66 @@
+{
+  "notes": "Kinks to think twice about, given what the SUB said about her health and triggers. A rule applies when one of its words appears in the fields named in \"looks_in\". Its kinks stay out of play until the SUB decides, on the Settings page, to set each aside or keep it. A starting point, not medical advice.",
+  "rules": {
+    "bleeding": {
+      "title": "Blood thinners: bruising and bleeding",
+      "reason": "Blood thinners make bruising and bleeding easier to cause and harder to stop.",
+      "guidance": "She takes a blood thinner: nothing that could bruise, break the skin or cause a fall.",
+      "looks_in": ["medications", "medical_conditions"],
+      "applies_when": ["blood thinner", "blood-thinner", "anticoagul", "warfarin", "coumadin", "eliquis", "apixaban", "xarelto", "rivaroxaban", "pradaxa", "dabigatran", "plavix", "clopidogrel", "heparin", "hemophilia", "haemophilia", "bleeding disorder"],
+      "items": [
+        "discipline.maintenance_spankings", "distance.self_administered_impact_self_spanking", "impact.hairbrush_spanking",
+        "impact.paddles", "impact.riding_crops", "impact.genital_slapping", "impact.breast_slapping_spanking",
+        "pain.moderate_pain", "pain.nipple_clamps", "pain.nipple_weights", "pain.clothespins_clothes_pegs", "pain.genital_clamps",
+        "pain.breast_chest_bondage", "pain.breast_torture", "pain.cock_and_ball_torture_cbt", "pain.gates_of_hell_cock_harness_of_rings",
+        "pain.ball_stretching_weights", "pain.clit_torture_spanking", "pain.labia_clamps_weights",
+        "sensation.cupping_pressure_suction", "sensation.nipple_suction", "sensation.wartenberg_wheel_pinwheel",
+        "marks.marks_short_lasting", "medical.dilation", "edge.sounding_urethral", "toys.penis_pump",
+        "anal.anal_plugs_large", "anal.anal_spreading_gaping",
+        "impact.spanking_hand", "impact.over_the_knee_spanking", "impact.floggers", "impact.canes_incl_evil_stick",
+        "impact.whips_single_tail", "impact.strapping_belts", "impact.face_slapping", "impact.body_slapping",
+        "impact.punching_thudding_body", "impact.beating_light", "impact.beating_heavy", "impact.wrestling_play_fighting",
+        "impact.trampling", "impact.kicking",
+        "pain.heavy_extreme_pain", "pain.zipper_clothes_pin_zipper", "pain.ball_busting", "pain.pussy_cock_whipping",
+        "pain.crotch_rope_riding_the_horse", "pain.scratching_pain", "pain.biting_pain", "pain.pinching", "pain.abrasion", "pain.painful_sex",
+        "edge.knife_play_no_blood", "edge.needle_play_temporary_piercing", "edge.blood_play", "edge.cutting",
+        "marks.marks_long_lasting", "marks.bruising", "marks.marks_visible_in_street_clothes", "marks.marks_visible_in_a_swimsuit",
+        "marks.branding", "marks.scarification", "marks.burns", "marks.play_piercing_temporary", "marks.permanent_piercing",
+        "marks.tattoos_ownership_symbolic", "sensation.biting_play", "sensation.hickies_love_bites", "affection.neck_kissing_biting",
+        "medical.catheterization", "medical.injections_saline", "sex_acts.vaginal_fisting", "sex_acts.rough_sex",
+        "anal.anal_fisting", "anal.anal_hooks", "toys.mouth_nose_hooks", "bondage.suspension_partial", "bondage.suspension_full_inverted"
+      ]
+    },
+    "diet": {
+      "title": "Blood thinners or blood pressure: food rules",
+      "reason": "Changes in diet can affect some blood thinners and blood pressure; ask a doctor or pharmacist first.",
+      "guidance": "No rules about food, fasting or diet.",
+      "looks_in": ["medications", "medical_conditions"],
+      "applies_when": ["blood thinner", "blood-thinner", "anticoagul", "warfarin", "coumadin", "blood pressure", "hypertension", "diabet", "insulin"],
+      "items": ["protocol.diet_plan_food_rules", "protocol.having_food_chosen_for_you", "life_control.food_control"]
+    },
+    "blood_pressure": {
+      "title": "High blood pressure: strain, breath and circulation",
+      "reason": "Can put sudden strain on the heart and circulation with high blood pressure.",
+      "guidance": "She has high blood pressure: no breath holding or restriction, no straining or long held positions, no hard exercise; check in often.",
+      "looks_in": ["medical_conditions", "medications"],
+      "applies_when": ["blood pressure", "hypertension", "heart condition", "heart disease"],
+      "items": [
+        "pain.stress_positions", "sensation.electrostimulation_tens_e_stim", "life_control.sleep_deprivation", "protocol.exercise_required_assigned",
+        "edge.breath_play", "edge.choking_hand", "edge.smothering_face_sitting_breath_control", "edge.bagging", "edge.water_drowning_play",
+        "edge.electrical_play_heavy_internal", "sensation.violet_wand", "bondage.hand_over_mouth", "bondage.wrist_to_ankle_hogtie",
+        "bondage.mummification_wrapping_cling_film_tape", "bondage.encasement_vacuum_bed_latex_bag", "bondage.sleep_sacks_bondage_bags",
+        "bondage.suspension_partial", "bondage.suspension_full_inverted", "sex_acts.face_sitting", "sex_acts.face_fucking", "sex_acts.deep_throating"
+      ]
+    },
+    "weight": {
+      "title": "Weight trigger",
+      "reason": "Can bring up weight or body size, which is a trigger.",
+      "guidance": "Her weight and body size are a trigger: never mention them.",
+      "looks_in": ["emotional_triggers", "mental_health_notes"],
+      "applies_when": ["weight", "body size"],
+      "items": ["protocol.diet_plan_food_rules", "protocol.having_food_chosen_for_you", "life_control.food_control",
+                "humiliation.size_body_comparison_humiliation", "body_worship.size_difference_size_kink",
+                "body_worship.navel_belly_play", "fluids.feeding_stuffing"]
+    }
+  }
+}

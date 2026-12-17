@@ -111,6 +111,14 @@ def space_path_for(data: dict) -> Path:
     return path
 
 
+def when(updated_at: str | None) -> float:
+    """A saved time as a number, so times compare properly across clock changes."""
+    try:
+        return datetime.fromisoformat(updated_at or "").timestamp()
+    except ValueError:
+        return 0.0
+
+
 def list_sessions() -> list[dict]:
     out = []
     if not SESSIONS_DIR.exists():
@@ -127,6 +135,7 @@ def list_sessions() -> list[dict]:
         turns = sum(1 for m in d.get("display", []) if m.get("kind") == "sub")
         out.append({"id": d["id"], "mode": d.get("mode"), "space_file": d.get("space_file"),
                     "sub": d.get("names", {}).get("sub"), "dom": d.get("names", {}).get("dom"),
-                    "created_at": d.get("created_at"), "updated_at": d.get("updated_at"), "messages": turns})
-    out.sort(key=lambda s: s.get("updated_at") or "", reverse=True)
+                    "created_at": d.get("created_at"), "updated_at": d.get("updated_at"), "messages": turns,
+                    "opened": any(m.get("kind") == "dom" for m in d.get("display", []))})
+    out.sort(key=lambda s: when(s.get("updated_at")), reverse=True)
     return out

@@ -5,7 +5,7 @@
   python3 -m dom_ai models                           list model profiles
   python3 -m dom_ai chat    SPACE [--model PROFILE] [--transcript FILE]
   python3 -m dom_ai prompt  SPACE [--mode interview] print Kubla Khan's instructions for SPACE
-  python3 -m dom_ai web     [--port 8765] [--model PROFILE]   one-page web app at http://127.0.0.1:8765/
+  python3 -m dom_ai web     [--port 8765] [--model PROFILE] [--space NAME]   one-page web app at http://127.0.0.1:8765/
 
 SPACE is a KINK_SPACE file, e.g. kink_space/spaces/chabi.json.
 PROFILE defaults to "active" in dom_ai/config/models.json (or $DOM_AI_MODEL).
@@ -58,7 +58,7 @@ def cmd_prompt(args) -> int:
 
 def cmd_web(args) -> int:
     from . import web
-    return web.run(args.port, args.model)
+    return web.run(args.port, args.model, args.space)
 
 
 def cmd_chat(args) -> int:
@@ -107,6 +107,7 @@ def main(argv=None) -> int:
     s.add_argument("--mode", choices=("play", "interview"), default="play")
     s = sub.add_parser("web")
     s.add_argument("--port", type=int, default=8765)
+    s.add_argument("--space", help="KINK_SPACE to select when the page opens, e.g. wren")
     s.add_argument("--model", help="model profile name")
     s = sub.add_parser("chat")
     s.add_argument("space")

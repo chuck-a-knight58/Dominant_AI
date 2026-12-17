@@ -13,6 +13,9 @@ kink_space/sessions/
 # --- Third-party source material (copyrighted downloads) ------------------------
 Kink_Menus/
 
+# --- This user's own settings (Settings page) --------------------------------------
+dom_ai/config/settings.local.json*
+
 # --- Local model files ------------------------------------------------------------
 *.gguf
 

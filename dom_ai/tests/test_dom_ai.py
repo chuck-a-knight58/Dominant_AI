@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -54,8 +55,9 @@ _TMP = tempfile.TemporaryDirectory()
 
 def setUpModule():
     # Never write test sessions or test KINK_SPACEs into the real kink_space folders.
-    from dom_ai import store, web
+    from dom_ai import settings, store, web
     root = Path(_TMP.name)
+    settings.PATH = root / "settings.local.json"
     store.SESSIONS_DIR = root / "sessions"
     store.SPACES_DIR = web.SPACES_DIR = root / "spaces"
     store.SPACES_DIR.mkdir()
@@ -316,9 +318,9 @@ class TestNames(unittest.TestCase):
             self.assertEqual((d["sub"], d["dom"]), ("Chabi", "Kubla Khan"))
             sid = d["session"]
             self.assertEqual(call("/api/message", {"session": sid, "text": "please call me Little Bird"})["sub"], "Little Bird")
-            self.assertEqual(call("/api/rename", {"session": sid, "who": "dom", "name": "Daddy K"})["dom"], "Daddy K")
+            self.assertEqual(call("/api/settings", {"session": sid, "dom": "Daddy K"})["about"]["dom"], "Daddy K")
             with self.assertRaises(urllib.error.HTTPError):
-                call("/api/rename", {"session": sid, "who": "dom", "name": ""})
+                call("/api/settings", {"session": sid, "dom": ""})
         finally:
             srv.shutdown()
             srv.server_close()
@@ -415,7 +417,8 @@ class TestRecording(unittest.TestCase):
         space = blank_space()
         self.assertIsNotNone(apply_profile(space, "forbidden_word", "Chubby"))
         self.assertIsNone(apply_profile(space, "forbidden_word", "that word"))       # placeholder, not a word
-        self.assertIsNone(apply_profile(space, "allergy", "none"))
+        self.assertEqual(apply_profile(space, "allergy", "none"), "Allergies: none")     # an answer, not an allergy
+        self.assertEqual(space["safety"]["none_reported"], ["allergies"])
         self.assertEqual(space["safety"]["forbidden_words"], ["Chubby"])
         self.assertEqual(space["safety"]["allergies"], [])
         apply_profile(space, "timezone", "Denver")
@@ -461,6 +464,164 @@ class TestRecording(unittest.TestCase):
         self.assertIn("Already recorded", p)
         self.assertIn("aftercare: cuddles", p)
         self.assertIn(f"{first}: already rated", p)
+
+
+class TestAboutHer(unittest.TestCase):
+    """What she says about herself is saved in ordinary conversation too, and shapes what the DOM may do."""
+
+    def play(self, *replies, space=None):
+        return Session(SpaceFile(space or blank_space()).path, model=ScriptedModel(list(replies)))
+
+    def test_facts_saved_in_conversation(self):
+        sess = self.play('Good girl.\n<<profile field="silent_signal" value="stop sign emoji">>\n<<profile field="medical" value="controlled high blood pressure">>'
+                         '\n<<profile field="medication" value="blood thinners">>\n<<profile field="forbidden_word" value="fat">>'
+                         '\n<<profile field="allergy" value="none">>\n<<profile field="aftercare" value="praise and comfort">>'
+                         '\n<<profile field="stop_word" value="Banana">>\n<<profile field="phobia" value="spiders">>\n<<rate item="Praise" receiving="like">>')
+        out = sess.respond("Let's use the stop sign emoji as my silent signal. My doctor treats me for high blood pressure, which is controlled, "
+                           "with blood thinners. No allergies. Never say fat to me. For aftercare I want praise and comfort")
+        self.assertEqual([o.kind for o in out], ["dom", "notice"])
+        self.assertTrue(out[1].text.startswith("Saved about you"))
+        self.assertNotIn("fat", out[1].text.lower())
+        s = sess.space["safety"]
+        self.assertEqual((s["nonverbal_signal"], s["medications"], s["forbidden_words"]), ("🛑", "blood thinners", ["fat"]))
+        self.assertEqual(s["none_reported"], ["allergies"])
+        self.assertEqual(s["safewords"]["stop"], "Red")          # never changed from a conversation
+        self.assertEqual(s["phobias"], [])                        # she didn't say that
+        self.assertTrue(all(not i["receiving"] for c in sess.space["categories"] for i in c["items"]))
+        p = sess.system_prompt()
+        self.assertIn("Medications: blood thinners", p)
+        self.assertIn("Allergies: none", p)
+        self.assertIn("Nobody has asked her about: mental health notes, phobias", p)
+        self.assertEqual(sess.guard.check_output("With your blood pressure, we go slowly."), [])
+        self.assertTrue(sess.guard.check_output("I want to see blood."))
+        self.assertEqual(sess.respond("🛑")[0].kind, "safety")
+
+    def test_claiming_to_save_is_corrected(self):
+        line = '\n<<profile field="medication" value="blood thinners">>'
+        sess = self.play("I have noted that.", "Thank you for telling me." + line)
+        out = sess.respond("I take blood thinners")
+        self.assertEqual(out[0].text, "Thank you for telling me.")
+        self.assertEqual(sess.space["safety"]["medications"], "blood thinners")
+        sess = self.play("I have noted that.")                     # never adds the line: she is told
+        out = sess.respond("I take blood thinners")
+        self.assertIn("Nothing new was saved", out[1].text)
+        self.assertEqual(len(sess.model.calls), 2)
+        sess = self.play("You look good in red.")                  # ordinary talk: no retry, no notice
+        self.assertEqual(len(sess.respond("I am wearing my red dress")), 1)
+        self.assertEqual(len(sess.model.calls), 1)
+
+    def test_fact_survives_a_rejected_draft(self):
+        sess = self.play('Hello fatty.\n<<profile field="medication" value="blood thinners">>', "Thank you, Pet.", space=fictional_space())
+        sess.space["safety"]["medications"] = ""
+        sess.respond("I take blood thinners")
+        self.assertEqual(sess.space["safety"]["medications"], "blood thinners")
+
+    def test_unanswered_questions_are_raised_now_and_then(self):
+        from dom_ai import questions as q
+        space = blank_space()
+        space["safety"]["nonverbal_signal"] = "🛑"
+        sess = self.play("Good.", space=space)
+        note = lambda: "[App: one thing is still open" in sess.model.calls[-1][-1].content
+        for _ in range(q.FIRST_AFTER):
+            sess.respond("hello")
+            self.assertFalse(note())
+        sess.respond("hello")
+        self.assertTrue(note())                                        # due; but he held off (a scene)
+        self.assertIn("aftercare", sess.model.calls[-1][-1].content)
+        for _ in range(q.RETRY):
+            sess.respond("hello")
+            self.assertFalse(note())
+        sess.model.replies = ["Tell me, what do you need for aftercare?"]
+        sess.respond("hello")
+        self.assertEqual(sess.asker.pending, "aftercare_preferences")
+        sess = Session.restore(json.loads(json.dumps(sess.to_dict())), SpaceFile(space).path, model=ScriptedModel(
+            ['Lovely.\n<<profile field="aftercare" value="cuddles">>\n<<profile field="allergy" value="none">>']))
+        out = sess.respond("No idea... cuddles")                       # the pace survives a restart
+        self.assertIn("you just asked her", sess.model.calls[-1][-1].content)
+        self.assertEqual(sess.space["safety"]["aftercare_preferences"], "cuddles")
+        self.assertFalse(sess.space["safety"]["none_reported"])         # that "No" wasn't about allergies
+        sess.respond("Red")
+        for _ in range(q.EVERY):
+            sess.respond("hello")
+            self.assertFalse(note())
+        sess.respond("hello")
+        self.assertIn("medical conditions", sess.model.calls[-1][-1].content)
+
+    def test_no_questions_during_a_scene(self):
+        from dom_ai import questions as q
+        sess = self.play("Stay on your knees.", "Good.")
+        sess.asker.wait = 0
+        sess.respond("I am kneeling, Sir")
+        self.assertNotIn("still open", sess.model.calls[-1][-1].content)
+        self.assertEqual(sess.asker.wait, q.RETRY)
+        for _ in range(q.RETRY):
+            sess.respond("thank you")
+        sess.respond("thank you")                                       # the scene is over: asks now
+        self.assertIn("still open", sess.model.calls[-1][-1].content)
+        for calm in ("Are we ready for a scene yet?", "Good evening. How was work?", "I had to stop at the shop"):
+            self.assertFalse(q.in_scene([calm]), calm)
+
+    def test_no_answers_a_question(self):
+        from dom_ai import questions as q
+        self.assertTrue(q.plain_no("None, Sir."))
+        for unclear in ("no, not now", "No idea", "I'd rather not say", "no but I hate spiders", "Nothing but dentists"):
+            self.assertFalse(q.plain_no(unclear), unclear)
+        sess = self.play("That is good.")                                # recorded even if the model says nothing
+        sess.asker.pending = "phobias"
+        sess.respond("No, nothing")
+        self.assertEqual(sess.space["safety"]["none_reported"], ["phobias"])
+        self.assertNotIn("phobias", q.unanswered(sess.space))
+        self.assertIn("rating_form", q.unanswered(sess.space))
+
+    def test_health_holds_kinks_until_decided(self):
+        from dom_ai import profile
+        space, cat = fictional_space(), load_catalog()
+        ids = {i["id"] for c in cat["categories"] for i in c["items"]}
+        for rule in json.loads(profile.HEALTH_RISKS.read_text())["rules"].values():
+            self.assertEqual(set(rule["items"]) - ids, set())
+        iid = "distance.self_administered_impact_self_spanking"
+        where = lambda: [k for k in ("core", "held", "blocked") if iid in [i.id for i in getattr(play_scope(space, cat), k)]]
+        self.assertEqual(where(), ["held"])
+        profile.decide(space, {iid: "keep"})
+        self.assertEqual(where(), ["core"])
+        profile.decide(space, {iid: "aside"})
+        self.assertEqual(where(), ["blocked"])
+        profile.decide(space, {iid: "undecided"})
+        self.assertEqual(where(), ["held"])
+        profile.decide(space, {"edge.breath_play": "keep"})       # never directed remotely, whatever she chooses
+        self.assertIn("edge.breath_play", [i.id for i in play_scope(space, cat).blocked])
+        with self.assertRaises(ValueError):
+            profile.decide(space, {"affection.aftercare": "aside"})
+        from dom_ai.space import build
+        self.assertEqual(build.validate_space(cat, space)[0], [])
+        self.assertEqual(profile.rules(blank_space()), {})
+
+    def test_settings_answers(self):
+        import urllib.error
+        from dom_ai import store
+        app, call = api_server(self)
+        path = store.SPACES_DIR / "plover.json"
+        path.write_text(json.dumps(fictional_space()))
+        safety = lambda: json.loads(path.read_text())["safety"]
+        self.assertIsNone(call("/api/about?space=__new__")["fields"])
+        d = call("/api/about?space=plover.json")
+        self.assertIn("allergies", d["blank"])
+        put = lambda key, value: call("/api/about", {"space": "plover.json", "key": key, "value": value})
+        self.assertEqual(put("allergies", None)["none"], ["allergies"])
+        d = put("allergies", ["latex", " ", "latex"])
+        self.assertEqual((d["values"]["allergies"], d["none"]), (["latex"], []))
+        self.assertEqual(put("timezone", "Eastern")["values"]["timezone"], "America/New_York")
+        self.assertEqual(put("name_use", "public")["values"]["name_use"], "public")
+        put("nonverbal_signal", "stop sign")
+        self.assertEqual(safety()["nonverbal_signal"], "🛑")
+        for key, value in (("nonverbal_signal", "ok"), ("stop", "Yellow"), ("stop", ""), ("stop", None), ("experience_level", "x"), ("timezone", "Mars"),
+                           ("forbidden_words", ["Pet"]), ("allergies", "latex"), ("medications", "x" * 900), ("nope", "x")):
+            with self.assertRaises(urllib.error.HTTPError) as e:
+                put(key, value)
+            self.assertEqual(e.exception.code, 400, key)
+        d = call("/api/about", {"space": "plover.json", "review": {"impact.paddles": "aside"}})
+        self.assertIn("aside", [i["choice"] for g in d["review"] for i in g["items"] if i["id"] == "impact.paddles"])
+        self.assertIn("impact.paddles", call("/api/ratings?space=plover.json")["form"]["withheld"])
 
 
 class TestSaving(unittest.TestCase):
@@ -518,17 +679,298 @@ class TestSaving(unittest.TestCase):
         with self.assertRaises(urllib.error.HTTPError):
             call("/api/resume", {"session": "../../etc/passwd"})
 
+    def test_rating_form(self):
+        import urllib.error
+        from dom_ai import store
+        app, call = api_server(self)
+        path = store.SPACES_DIR / "ibis.json"
+        path.write_text(json.dumps(fictional_space()))
+        def rating(iid):
+            return next(i for c in json.loads(path.read_text())["categories"] for i in c["items"] if i["id"] == iid)
+        self.assertIsNone(call("/api/ratings?space=__new__")["form"])
+        f = call("/api/ratings?space=ibis.json")
+        self.assertEqual(f["form"]["state"]["ratings"]["orgasm.ruined_orgasms"]["receiving"], "soft_limit")
+        self.assertIn("edge.breath_play", f["form"]["withheld"])
+
+        # With no conversation open: saved to the file, backed up once however many answers.
+        for value in ("like", "must_have", "interested"):
+            call("/api/ratings", {"space": "ibis.json", "items": {"orgasm.ruined_orgasms": {"receiving": value, "later": False}}})
+        self.assertEqual(rating("orgasm.ruined_orgasms")["receiving"], "interested")
+        self.assertEqual(len(list(store.SPACES_DIR.glob(".ibis.backup-*"))), 1)
+
+        # With two open: both use the new answers, and neither writes the old ones back.
+        one, two = (call("/api/start", {"space": "ibis.json", "mode": "play"})["session"] for _ in range(2))
+        call("/api/ratings", {"session": one, "items": {"orgasm.ruined_orgasms": {"receiving": "hard_limit"},
+                                                         "edge.breath_play": {"receiving": "like"}}})
+        for sid in (one, two):
+            self.assertIn("orgasm.ruined_orgasms", [i.id for i in app.sessions[sid].scope.blocked])
+            call("/api/message", {"session": sid, "text": "hi"})
+        self.assertEqual(rating("orgasm.ruined_orgasms")["receiving"], "hard_limit")
+        self.assertIsNone(rating("edge.breath_play")["receiving"])             # withheld: can't be rated
+
+        # Later takes a rated kink out of play; a note alone doesn't bring it back; undoing does.
+        iid = "affection.using_real_names"
+        in_play = lambda: iid in [i.id for i in app.sessions[one].scope.core + app.sessions[one].scope.supporting]
+        self.assertTrue(in_play())
+        d = call("/api/ratings", {"session": one, "items": {iid: {"later": True}}})
+        self.assertIn(iid, d["state"]["deferred_items"])
+        self.assertFalse(in_play())
+        call("/api/ratings", {"session": one, "items": {iid: {"note": "only in private"}}})
+        self.assertFalse(in_play())
+        call("/api/ratings", {"session": one, "items": {iid: {"later": False}}})
+        self.assertTrue(in_play())
+        self.assertIn("only in private", app.sessions[one].system_prompt())
+        call("/api/ratings", {"session": one, "items": {"orgasm.ruined_orgasms": {"later": True}}})
+        self.assertIn("orgasm.ruined_orgasms", [i.id for i in app.sessions[one].scope.blocked])
+
+        # A topic refused goes out of play as a whole.
+        call("/api/ratings", {"session": one, "gates": {"affection": "no"}})
+        self.assertFalse(in_play())
+        for bad in ({"gates": {"nope": "yes"}}, {"gates": {"affection": []}}, {"items": {"nope.x": {}}}, {"items": {iid: {"receiving": {}}}},
+                    {"items": {iid: {"note": "x" * 2000}}}, {"items": {iid: {"notes": "x"}}}, {"items": []}):
+            with self.assertRaises(urllib.error.HTTPError) as e:
+                call("/api/ratings", {"session": one, **bad})
+            self.assertEqual(e.exception.code, 400)
+
+    def test_latest_conversation_first(self):
+        from dom_ai import store
+        a, b = (Session(TEMPLATE, model=ScriptedModel(["ok"])) for _ in range(2))
+        # b is later, though its text sorts first: the clocks went back in between
+        for sess, at in ((a, "2099-11-01T01:30:00-06:00"), (b, "2099-11-01T01:10:00.500000-07:00")):
+            sess.updated_at = at
+            store.save_session(sess)
+            self.addCleanup(store.session_path(sess.id).unlink)
+        self.assertEqual([s["id"] for s in store.list_sessions()[:2]], [b.id, a.id])
+
+    def test_default_space(self):
+        from dom_ai import store, web
+        (store.SPACES_DIR / "heron.json").write_text(json.dumps(fictional_space()))
+        self.assertEqual(web.find_space("Heron"), "heron.json")
+        self.assertEqual(web.find_space("heron.json"), "heron.json")
+        self.assertIsNone(web.find_space("nobody"))
+        app, call = api_server(self)
+        self.assertIsNone(call("/api/spaces")["default"])
+        app.default_space = "heron.json"
+        self.assertEqual(call("/api/spaces")["default"], "heron.json")
+
     def test_welcome_back_after_a_break(self):
         from dom_ai import store
         app, call = api_server(self)
         sid = call("/api/start", {"space": "__new__", "mode": "play"})["session"]
+        self.assertEqual(call("/api/welcome", {"session": sid})["outputs"], [])      # no break: nothing said
         sess = app.sessions.pop(sid)
         sess.updated_at = "2026-01-01T09:00:00+00:00"
         store.save_session(sess)
+        before = len(app.model.calls)
         r = call("/api/resume", {"session": sid})
-        self.assertEqual(len(r["outputs"]), 1)
-        self.assertTrue(r["events"][0]["greeted"])
+        self.assertEqual((r["outputs"], r["greet"], len(r["display"])), ([], True, 2))
+        self.assertEqual(len(app.model.calls), before)                                # shown without the model
+        self.assertEqual(len(call("/api/welcome", {"session": sid})["outputs"]), 1)
         self.assertIn("come back", app.model.calls[-1][-1].content)
+        self.assertEqual(call("/api/welcome", {"session": sid})["outputs"], [])      # only once
+
+    def test_reload_during_the_opening_message(self):
+        import threading
+        from dom_ai import store
+        app, call = api_server(self)
+        (store.SPACES_DIR / "teal.json").write_text(json.dumps(fictional_space()))
+        writing, go, chat = threading.Event(), threading.Event(), app.model.chat
+
+        def slow(*a, **k):
+            writing.set()
+            go.wait(5)
+            return chat(*a, **k)
+
+        app.model.chat = slow
+        got = []
+        ts = [threading.Thread(target=lambda: got.append(call("/api/start", {"space": "teal.json", "mode": "play", "auto": True})))
+              for _ in range(2)]
+        ts[0].start()
+        writing.wait(5)
+        ts[1].start()
+        go.set()
+        for t in ts:
+            t.join()
+        self.assertEqual(got[0]["session"], got[1]["session"])
+        self.assertEqual(sum("display" in g for g in got), 1)
+        new = call("/api/start", {"space": "teal.json", "mode": "play"})             # the button: always a new one
+        self.assertNotEqual(new["session"], got[0]["session"])
+        self.assertTrue(all(s["opened"] for s in call("/api/sessions")["sessions"] if s["space_file"] == "teal.json"))
+
+
+class TestSpeech(unittest.TestCase):
+    def test_spoken_text(self):
+        from dom_ai.speech import spoken_text as t
+        self.assertEqual(t("**Good evening**, Wren 🛑"), "Good evening, Wren.")
+        self.assertEqual(t("Two things:\n1. How are you?\n2. Are you ready?"), "Two things:\nHow are you?\nAre you ready?")
+        self.assertEqual(t("Rate these:\n\n1. a\n\n2. b\n\n3. c\n\n4. d\n\nTake your time."), "Rate these:\nTake your time.")
+        self.assertEqual(t("| a | b |\n|---|---|\n| c | d |"), "")
+        self.assertNotIn("[[", t("Hello [[volm 1]] there"))
+
+    def test_profiles_and_fallback(self):
+        from unittest import mock
+        from dom_ai.speech import SpeechError, kokoro, load_speech, mac_say
+        self.assertEqual(load_speech("none").voices(), [])
+        with self.assertRaises(SpeechError):
+            load_speech("nonsense")
+        with mock.patch.object(kokoro.KokoroEngine, "voices", return_value=[]):
+            e = load_speech("kokoro")                       # not installed: the Mac voices stand in
+        self.assertIsInstance(e, mac_say.MacSayEngine)
+        self.assertIn("setup_voice.sh", e.notice)
+
+    def test_onyx_is_the_default(self):
+        cfg = json.loads((KINK_SPACE_DIR.parent / "dom_ai/config/speech.json").read_text())
+        self.assertEqual((cfg["active"], cfg["profiles"]["kokoro"]["voice"]), ("kokoro", "am_onyx"))
+
+    def test_settings(self):
+        from dom_ai import settings
+        e = fake_speech()
+        settings.PATH.unlink(missing_ok=True)
+        s = settings.speech_settings(e)
+        self.assertEqual((s["on"], s["voice"], s["speed"]), (False, "m1", 1.0))
+        s = settings.update_speech(e, {"voice": "m2", "on": True, "speed": 1.1})
+        self.assertEqual((s["on"], s["voice"], s["speed"]), (True, "m2", 1.1))
+        before = settings.PATH.read_text()
+        for bad in ({}, {"x": 1}, {"voice": "zz"}, {"voice": ["m1"]}, {"shown": ["m1"]},
+                    {"speed": 9}, {"speed": True}, {"on": "yes"}, {"on": False, "speed": 9}, []):
+            with self.assertRaises(ValueError):
+                settings.update_speech(e, bad)
+        self.assertEqual(settings.PATH.read_text(), before)
+        other = fake_speech("other")                        # another engine has its own voice choices
+        self.assertEqual(settings.speech_settings(other)["voice"], "m1")
+        settings.update_speech(other, {"voice": "f1"})
+        self.assertEqual(settings.speech_settings(e)["voice"], "m2")
+        settings.PATH.write_text("not json")                # a damaged file means defaults, not a crash
+        self.assertEqual(settings.speech_settings(e)["voice"], "m1")
+        settings.PATH.unlink()
+
+    def test_only_his_checked_messages_can_be_spoken(self):
+        import urllib.error, urllib.request
+        from dom_ai import settings, web
+        settings.PATH.unlink(missing_ok=True)
+        app, call = api_server(self)
+        app.speech = fake_speech()
+        self.assertEqual(call("/api/settings")["speech"]["voice"], "m1")
+        call("/api/settings", {"speech": {"voice": "f2", "speed": 0.8}})
+        d = call("/api/start", {"space": "__new__", "mode": "play"})
+        sid = d["session"]
+        self.assertEqual([o["n"] for o in d["outputs"]], [0, 1])
+        stop = call("/api/message", {"session": sid, "text": "Red"})["outputs"]
+        self.assertEqual([(o["kind"], o["n"]) for o in stop], [("safety", 3)])
+        self.assertEqual(app.speak(sid, 1), b"RIFF")
+        self.assertEqual(app.speak(sid, 3), b"RIFF")
+        self.assertEqual([x[1:] for x in app.speech.said], [("f2", 0.8)] * 2)
+        for bad in (0, 2, 4, -1, "1", None, True):     # verse, her message, out of range, not a number
+            with self.assertRaises(ValueError):
+                app.speak(sid, bad)
+        app.preview("m1", 1.0)
+        self.assertEqual(app.speech.said[-1], (web.PREVIEW_TEXT, "m1", 1.0))
+        app.speech.broken = True
+        with self.assertRaises(urllib.error.HTTPError) as e:
+            call("/api/speak", {"session": sid, "n": 1})
+        self.assertEqual(e.exception.code, 503)
+        self.assertEqual(call("/api/message", {"session": sid, "text": "hi"})["outputs"][0]["kind"], "dom")  # chat unaffected
+        settings.PATH.unlink()
+
+
+class TestDomGender(unittest.TestCase):
+    def test_titles_follow_the_choice(self):
+        from dom_ai.space import dom_address, set_dom_gender
+        cat, s = load_catalog(), fictional_space()           # prefers "Sir"
+        set_dom_gender(s, cat, "female")
+        hon = s["dom"]["honorifics"]
+        self.assertIn("Mistress", hon["accepted"])
+        self.assertNotIn("Sir", hon["accepted"])
+        self.assertIsNone(hon["preferred"])
+        self.assertEqual(dom_address(s), "Ma'am")
+        hon["custom"], hon["preferred"] = ["Falconer"], "Falconer"
+        set_dom_gender(s, cat, "male")
+        self.assertEqual(dom_address(s), "Falconer")           # a name she made up is kept
+        from dom_ai.space import build
+        self.assertEqual(build.validate_space(cat, s)[0], [])
+        with self.assertRaises(ValueError):
+            set_dom_gender(s, cat, "king")
+
+    def test_model_is_told(self):
+        sess, model = make_session(["ok"])
+        self.assertIn("You are a man", sess.system_prompt())
+        sess.set_dom_gender("female", "settings")
+        self.assertIn("You are a woman", sess.system_prompt())
+        sess.respond("hi")
+        sess.respond("hi again")
+        self.assertIn("to be a woman", model.calls[0][-1].content)
+        self.assertNotIn("to be a woman", model.calls[1][-1].content)   # said once
+        sess.set_dom_gender("male", "settings")
+        sess.set_dom_gender("female", "settings")
+        self.assertEqual(sess.next_notes, [])
+
+    def test_interview_asks_and_records(self):
+        f = SpaceFile(blank_space())
+        sess = Session(f.path, model=ScriptedModel(['Good.\n<<profile field="dom_gender" value="a woman">>',
+                                                    'Good.\n<<profile field="dom_gender" value="woman">>']), mode="interview")
+        self.assertIn("a man or a woman", sess.system_prompt())
+        sess.respond("hm")
+        self.assertEqual(sess.dom_gender, "male")            # unclear: skipped, not guessed
+        sess.respond("I'd like you to be a woman")
+        self.assertEqual(sess.dom_gender, "female")
+        self.assertIn("Mistress", sess.system_prompt())
+
+    def test_settings_page(self):
+        import urllib.error
+        from dom_ai import settings, store
+        settings.PATH.unlink(missing_ok=True)
+        app, call = api_server(self)
+        app.speech = fake_speech()
+        self.assertIsNone(call("/api/settings?space=__new__")["about"])
+        from dom_ai import web
+        for page in ("index.html", "settings.html"):        # every file a page loads is served
+            html = (web.WEB_DIR / page).read_text()
+            for asset in re.findall(r'<(?:script src|link rel="stylesheet" href)="([^"]+)"', html):
+                self.assertIn(asset, web.ASSETS)
+                self.assertTrue((web.WEB_DIR / asset[1:]).is_file())
+        with self.assertRaises(urllib.error.HTTPError):
+            call("/api/settings", {"space": "__new__", "dom_gender": "female"})
+        path = store.SPACES_DIR / "gull.json"
+        path.write_text(json.dumps(fictional_space()))
+        d = call("/api/settings", {"space": "gull.json", "dom_gender": "female"})    # no session open
+        self.assertEqual((d["about"]["dom_gender"], d["speech"]["voice"]), ("female", "f1"))
+        self.assertEqual(json.loads(path.read_text())["dom"]["gender"], "female")
+        one = call("/api/start", {"space": "gull.json", "mode": "play"})
+        two = call("/api/start", {"space": "gull.json", "mode": "play"})
+        self.assertEqual(one["dom_gender"], "female")
+        call("/api/settings", {"session": one["session"], "sub": "Gull"})
+        self.assertEqual(app.sessions[two["session"]].sub_name, "Gull")              # both conversations follow
+        self.assertEqual(json.loads(path.read_text())["sub"]["address"]["preferred"], "Gull")
+        app.speak(one["session"], 1)
+        self.assertEqual(app.speech.said[-1][1], "f1")
+        call("/api/settings", {"session": one["session"], "speech": {"voice": "f2"}})
+        d = call("/api/settings", {"session": one["session"], "dom_gender": "male"})
+        self.assertEqual(d["speech"]["voice"], "m1")                                 # his voice wasn't touched
+        for bad in ({"dom_gender": "x"}, {"sub": "Piggy"}, {"sub": 3}, {"sub": "A", "dom": "B"}, {"nope": "x"}):
+            with self.assertRaises(urllib.error.HTTPError):
+                call("/api/settings", {"session": one["session"], **bad})
+        settings.PATH.unlink()
+
+
+def fake_speech(key="fake"):
+    from dom_ai.speech import SpeechEngine, SpeechError, Voice
+
+    class Fake(SpeechEngine):
+        broken = False
+
+        def voices(self):
+            return [Voice("f1", "F1", "female", "US"), Voice("f2", "F2", "female", "UK"),
+                    Voice("m1", "M1", "male", "US"), Voice("m2", "M2", "male", "UK")]
+
+        def synthesize(self, text, voice, speed=1.0):
+            if self.broken:
+                raise SpeechError("broken")
+            self.said.append((text, voice, speed))
+            return b"RIFF"
+
+    e = Fake(voice="m1", voice_female="f1")
+    e.key, e.said = key, []
+    return e
 
 
 if __name__ == "__main__":

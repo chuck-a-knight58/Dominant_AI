@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · Kubla Khan</title>
+<link rel="stylesheet" href="/theme.css">
+<style>
+  main.settings { display: block; max-width: 1000px; overflow-y: auto; }
+  main.settings .box { padding: 22px 26px; margin-bottom: 18px; }
+  .field { display: grid; grid-template-columns: 210px minmax(0, 320px) auto; gap: 12px; align-items: center; margin-bottom: 14px; }
+  .field label, .field > span { font: 15px var(--kai); color: #f0d9b0; }
+  .field input[type=text] { font: inherit; color: var(--text); background: #1b0c08; border: 1px solid var(--gold-soft); border-radius: 3px; padding: 7px 10px; width: 100%; }
+  .field button { justify-self: start; }
+  .field .choices { display: flex; gap: 22px; }
+  .field .choices label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  #answers { font-size: 13px; margin: -4px 0 0; }
+  .settings h2 { font: 600 19px var(--kai); letter-spacing: 2px; color: var(--gold); margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .settings h3 { font: 600 16px var(--kai); letter-spacing: 1px; color: var(--gold); margin: 0 0 8px; }
+  .settings p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .row label { font-size: 15px; }
+  input { accent-color: var(--gold); }
+  input[type=checkbox], input[type=radio] { width: 17px; height: 17px; margin: 0; cursor: pointer; }
+  input:disabled { cursor: default; }
+  input[type=range] { width: 240px; }
+  #sets { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin-top: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { font: 12px var(--kai); color: var(--muted); text-align: center; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  td { padding: 6px; text-align: center; border-bottom: 1px solid rgba(107,58,34,.45); }
+  tr.chosen td:first-child { color: var(--gold); font-weight: 700; }
+  td small { color: var(--muted); font-weight: 400; margin-left: 5px; }
+  td button { padding: 2px 10px; font-size: 12px; white-space: nowrap; }
+  /* about you, and the health list */
+  #youform, #healthlist { margin-top: 18px; }
+  .you { display: grid; grid-template-columns: 210px minmax(0, 1fr) 90px; gap: 6px 14px; align-items: start; padding: 10px 0; border-top: 1px solid rgba(107,58,34,.6); }
+  .you > label, .you > span { font: 15px var(--kai); color: #f0d9b0; padding-top: 6px; }
+  .you.blank > label:not(.none)::after, .you.blank > span::after { content: "not answered"; display: block; font-size: 12px; color: #ffb9a8; }
+  .you input[type=text], .you textarea { width: 100%; font: inherit; color: var(--text); background: #1b0c08; border: 1px solid var(--gold-soft); border-radius: 3px; padding: 7px 10px; }
+  .you textarea { min-height: 44px; resize: vertical; }
+  .you small { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+  .you .none { display: flex; gap: 7px; align-items: center; font-size: 13px; padding-top: 8px; }
+  .you .pills, .risk .pills { padding-top: 4px; }
+  .risks { margin-top: 20px; }
+  .risk { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 6px 0; border-top: 1px solid rgba(107,58,34,.6); font-size: 14px; }
+  .risk small { color: var(--muted); margin-left: 6px; }
+  .risks > button { margin-bottom: 8px; padding: 3px 10px; font-size: 12px; }
+  @media (max-width: 620px) { .you, .risk { grid-template-columns: 1fr; } }
+  /* rating form */
+  #rateform { margin-top: 18px; }
+  #rateform summary { cursor: pointer; }
+  #ratelegend { margin-bottom: 14px; font-size: 14px; }
+  #ratescale { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; margin: 8px 0 0; }
+  #ratescale dt { color: var(--gold); } #ratescale dd { margin: 0; color: var(--muted); }
+  input[type=search] { font: inherit; color: var(--text); background: #1b0c08; border: 1px solid var(--gold-soft); border-radius: 3px; padding: 6px 10px; width: 260px; }
+  #ratefound { color: var(--muted); font-size: 13px; }
+  .phase > p { margin: 0 0 10px; }
+  .phase { margin-top: 22px; }
+  .topic { border: 1px solid var(--line); border-radius: 3px; margin-bottom: 8px; background: #1b0c08; }
+  .topic > summary { padding: 9px 14px; font: 16px var(--kai); color: #f0d9b0; }
+  .topic > summary span { float: right; font-size: 13px; color: var(--muted); }
+  .topic.done > summary span { color: var(--ok); }
+  .topic .inside { padding: 4px 14px 14px; }
+  .topic .kinks { margin-top: 12px; }
+  .topic .gate { margin-bottom: 8px; color: var(--text); font-style: italic; }
+  .kink { padding: 12px 0; border-top: 1px solid rgba(107,58,34,.6); }
+  .kink p { margin: 2px 0 6px; font-size: 13px; }
+  .kink p.caution { color: #ffb9a8; }
+  .kink .where { float: right; font-size: 12px; color: var(--muted); }
+  .kink.withheld { opacity: .6; }
+  .kink textarea { width: 100%; min-height: 44px; padding: 6px 9px; margin-top: 8px; resize: vertical; background: #120807; }
+  .rate { display: grid; grid-template-columns: 110px 1fr; gap: 8px; align-items: center; margin: 5px 0; font-size: 13px; color: var(--muted); }
+  .pills { display: flex; flex-wrap: wrap; gap: 5px; }
+  .pills label { position: relative; cursor: pointer; }
+  .pills input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+  .pills span { display: block; padding: 4px 10px; border: 1px solid var(--line); border-radius: 3px; background: var(--wood); color: var(--text); }
+  .pills label:hover span { border-color: var(--gold); }
+  .pills input:checked + span { background: var(--gold); border-color: #f3d78a; color: #2a1206; font-weight: 700; }
+  .pills input[value=soft_limit]:checked + span { background: #d9803a; border-color: #f0b080; }
+  .pills input[value=hard_limit]:checked + span { background: var(--vermilion); border-color: #f0c9a0; color: #fff; }
+  .pills input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .kink button, .fill button { padding: 3px 10px; font-size: 12px; }
+  .kink button[aria-pressed=true] { background: var(--gold); color: #2a1206; }
+  .fill { padding: 10px 0; font-size: 13px; color: var(--muted); border-top: 1px solid rgba(107,58,34,.6); }
+  .fill .pills { margin-top: 6px; }
+  @media (max-width: 620px) { .rate { grid-template-columns: 1fr; gap: 3px; } }
+  #done { margin-left: auto; }
+  #saved { color: #f0d9b0; font: 14px var(--kai); margin-left: 10px; }
+  #saved.bad { color: #ffc9bd; }
+  #notice { display: none; padding: 10px 14px; border: 1px solid var(--gold-soft); border-radius: 3px; color: var(--text); }
+</style>
+</head>
+<body>
+<header>
+  <div class="plaque"><span class="seal" title="Shangdu (Xanadu)">上都</span><div><h1>Settings</h1><small>KUBLA KHAN</small></div></div>
+  <span id="saved" role="status"></span>
+  <button id="done" class="primary">Done</button>
+</header>
+<main class="settings">
+  <div class="box">
+    <h2>Names and Dom</h2>
+    <p id="aboutnone" hidden>Start a conversation first. These belong to a SUB, and this one is new.</p>
+    <div id="about" hidden>
+      <p id="aboutwho"></p>
+      <form class="field" data-name="sub"><label for="sub">What the Dom calls the SUB</label><input type="text" id="sub" maxlength="40" autocomplete="off"><button>Save</button></form>
+      <form class="field" data-name="dom"><label for="dom">What the SUB calls the Dom</label><input type="text" id="dom" maxlength="40" autocomplete="off"><button>Save</button></form>
+      <div class="field" role="radiogroup" aria-label="The Dom is"><span>The Dom is</span><div class="choices">
+        <label><input type="radio" name="gender" value="male"> Male</label>
+        <label><input type="radio" name="gender" value="female"> Female</label></div></div>
+      <p id="answers"></p>
+    </div>
+  </div>
+  <div class="box">
+    <h2>About you and safety</h2>
+    <p id="younone" hidden>Start a conversation first. These answers belong to a SUB, and this one is new.</p>
+    <div id="youbox" hidden>
+      <p id="youstate"></p>
+      <button id="youopen" aria-expanded="false" aria-controls="youform">Open</button>
+      <div id="youform" hidden></div>
+    </div>
+  </div>
+  <div class="box" id="healthbox" hidden>
+    <h2>Kinks to check for your health</h2>
+    <p>Based on your answers above, these could be risky. Each one stays out of play until you decide: <b>Set aside</b> rules it out, and <b>Keep</b> goes back to your own rating.
+       This is a starting list, not medical advice, so please ask your doctor or pharmacist. Some, like breath play and anything that breaks the skin, stay blocked even if kept.</p>
+    <p id="healthstate"></p>
+    <button id="healthopen" aria-expanded="false" aria-controls="healthlist">Open the list</button>
+    <div id="healthlist" hidden></div>
+  </div>
+  <div class="box" id="ratings">
+    <h2>Rating form</h2>
+    <p id="ratenone" hidden>Start a conversation first. The form belongs to a SUB, and this one is new.</p>
+    <div id="ratebox" hidden>
+      <p id="rateprogress"></p>
+      <p id="rateready"></p>
+      <button id="rateopen" aria-expanded="false" aria-controls="rateform">Open the rating form</button>
+      <div id="rateform" hidden>
+        <p id="rateintro"></p>
+        <details id="ratelegend"><summary>What the ratings mean</summary><dl id="ratescale"></dl></details>
+        <div class="row"><label for="ratefind">Find</label><input type="search" id="ratefind" placeholder="a topic or kink" autocomplete="off"><span id="ratefound" role="status"></span></div>
+        <div id="ratetopics"></div>
+      </div>
+    </div>
+  </div>
+  <div class="box">
+    <h2>Voice</h2>
+    <p id="notice"></p>
+    <div id="voicesettings" hidden>
+      <div class="row"><input type="checkbox" id="on"><label for="on">Speak replies as they arrive</label></div>
+      <div class="row"><label for="speed">Pace</label><input type="range" id="speed" step="0.05"><span id="speedtext"></span></div>
+      <p><b>Use</b> picks the voice<span id="voicefor"></span>.
+         Engine: <span id="engine"></span>, running on this machine.</p>
+      <div id="sets"></div>
+    </div>
+  </div>
+</main>
+<footer><strong>For entertainment purposes only.</strong> Changes are saved as you make them, on this machine only.</footer>
+<script src="/player.js"></script>
+<script>
+const TOKEN = "__TOKEN__";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const GROUPS = [["male", "Male voices"], ["female", "Female voices"], ["other", "Other voices"]];
+let speech = null, about = null, playing = null;
+const WHOSE = Object.fromEntries(["session", "space"].map(k => [k, new URLSearchParams(location.search).get(k) || ""]));
+
+async function call(path, body, signal) {
+  const opts = { headers: { "X-DomAI-Token": TOKEN }, signal };
+  if (body !== undefined) { opts.method = "POST"; opts.body = JSON.stringify(body); opts.headers["Content-Type"] = "application/json"; }
+  const r = await fetch(path, opts);
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || r.statusText);
+  return r;
+}
+
+function say(text, bad) { $("saved").textContent = text; $("saved").className = bad ? "bad" : ""; }
+
+// One save at a time, in order, so quick clicks can't overwrite each other.
+let queue = Promise.resolve();
+function save(makeChange) {
+  queue = queue.then(async () => {
+    say("Saving…");
+    try { ({ speech, about } = await (await call("/api/settings", { ...makeChange(), ...WHOSE })).json()); say("Saved"); }
+    catch (e) { say("Not saved: " + e.message, true); }
+    draw();
+  });
+  return queue;
+}
+
+function pace() {
+  const v = Number($("speed").value);
+  $("speedtext").textContent = v === 1 ? "normal" : Math.round(v * 100) + "% of normal";
+}
+
+function drawAbout() {
+  $("about").hidden = !about; $("aboutnone").hidden = !!about;
+  $("voicefor").textContent = about ? ` for a ${about.dom_gender} Dom (each has its own)` : "";
+  if (!about) return;
+  $("aboutwho").textContent = about.space_file ? `For ${about.sub}, saved in ${about.space_file}.` : `For ${about.sub}. Saving a change creates a new KINK_SPACE.`;
+  for (const k of ["sub", "dom"]) if (document.activeElement !== $(k)) $(k).value = about[k];
+  document.querySelectorAll("[name=gender]").forEach(r => { r.checked = r.value === about.dom_gender; });
+  $("answers").textContent = "Also answers to: " + about.answers_to.join(", ") + ".";
+}
+
+function draw() {
+  drawAbout();
+  $("notice").style.display = speech.notice || !speech.voices.length ? "block" : "none";
+  $("notice").textContent = speech.notice || "Speech isn't available: no voices were found.";
+  $("voicesettings").hidden = !speech.voices.length;
+  $("engine").textContent = speech.engine;
+  $("on").checked = speech.on;
+  [$("speed").min, $("speed").max] = speech.speed_range; $("speed").value = speech.speed; pace();
+  const focus = document.activeElement && document.activeElement.dataset.key;
+  $("sets").innerHTML = GROUPS.map(([g, title]) => {
+    const rows = speech.voices.filter(v => v.gender === g);
+    return !rows.length ? "" : `<section><h3>${title}</h3><table><tr><th>Voice</th><th>Use</th><th></th></tr>` + rows.map(v => {
+      const id = esc(v.id), mine = v.id === speech.voice;
+      return `<tr class="${mine ? "chosen" : ""}"><td>${esc(v.name)}<small>${esc(v.accent)}</small></td>
+        <td><input type="radio" name="voice" data-use="${id}" data-key="u${id}" aria-label="Use ${esc(v.name)}" ${mine ? "checked" : ""}></td>
+        <td><button data-try="${id}" data-key="t${id}">${playing && playing.id === v.id ? "■ Stop" : "▶ Try"}</button></td></tr>`;
+    }).join("") + "</table></section>";
+  }).join("");
+  if (focus) { const el = [...document.querySelectorAll("[data-key]")].find(e => e.dataset.key === focus); if (el) el.focus(); }
+}
+
+function label(id, text) { const b = [...document.querySelectorAll("[data-try]")].find(x => x.dataset.try === id); if (b) b.textContent = text; }
+
+function stop() {
+  const p = playing; playing = null;
+  if (!p) return;
+  p.abort.abort();
+  if (p.sound) p.sound.stop();
+  label(p.id, "▶ Try");
+}
+
+async function tryVoice(id) {
+  if (playing && playing.id === id) return stop();
+  stop();
+  const p = playing = { id, abort: new AbortController() };
+  label(id, "■ Stop");
+  try {
+    const blob = await (await call("/api/preview", { voice: id, speed: Number($("speed").value) }, p.abort.signal)).blob();
+    if (playing !== p) return;
+    const sound = await player.play(blob);
+    if (playing !== p) return sound.stop();
+    p.sound = sound;
+    sound.ended.then(() => { if (playing === p) stop(); });
+  } catch (e) { if (playing === p) { stop(); say("Couldn't play it: " + e.message, true); } }
+}
+
+$("sets").onclick = e => { const b = e.target.closest("[data-try]"); if (b) tryVoice(b.dataset.try); };
+$("sets").onchange = e => {
+  const { use } = e.target.dataset;
+  if (use) save(() => ({ speech: { voice: use } }));
+};
+document.querySelectorAll("form[data-name]").forEach(f => f.onsubmit = e => {
+  e.preventDefault();
+  const k = f.dataset.name, name = $(k).value.trim();
+  $(k).blur();
+  if (about && name !== about[k]) save(() => ({ [k]: name }));
+});
+document.querySelectorAll("[name=gender]").forEach(r => r.onchange = () => save(() => ({ dom_gender: r.value })));
+$("on").onchange = () => { const on = $("on").checked; save(() => ({ speech: { on } })); };
+$("speed").oninput = pace;
+$("speed").onchange = () => { const speed = Number($("speed").value); save(() => ({ speech: { speed } })); };
+$("done").onclick = async () => { stop(); await you.saved(); await Promise.all([queue, ratings.saved()]); if (you.unsaved() || ratings.unsaved()) return; window.close(); setTimeout(() => { location.href = "/"; }, 200); };   // opened directly: go to the app
+document.addEventListener("keydown", e => { if (e.key === "Escape") stop(); });
+call("/api/settings?" + new URLSearchParams(WHOSE)).then(r => r.json()).then(d => { ({ speech, about } = d); draw(); }).catch(e => say("Couldn't load settings: " + e.message, true));
+</script>
+<script src="/ratings.js"></script>
+<script src="/about.js"></script>
+</body>
+</html>
